@@ -403,33 +403,173 @@ details.hx[open]>summary.hx-h::after{content:"Hide"}
 .sect h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink-2)}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1100px){.g-2-1,.g-1-2,.g-3,.g-2{grid-template-columns:1fr}.kpis,.kpis.k5,.kpis.k4{grid-template-columns:repeat(3,1fr)}.kpi{border-bottom:1px solid var(--line-2)}.kpi:nth-child(3n){border-right:0}}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x .tbl{min-width:440px}
+.nav-btn,.sb-close,.sb-backdrop,.tabbar{display:none}
+.top .ttl{min-width:0}
+.top h1{overflow:hidden;text-overflow:ellipsis}
+.doc-grid,.q-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+@media (pointer:coarse){.btn-sm{height:32px}.btn{height:36px}.input{height:36px}.tab{padding-top:10px;padding-bottom:10px}}
+
+/* Large tablets and small laptops */
+@media (max-width:1100px){
+  .g-2-1,.g-1-2,.g-3,.g-2{grid-template-columns:1fr}
+  .kpis,.kpis.k5,.kpis.k4{grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);overflow:hidden}
+  .kpi{background:var(--surface);border:0}
+  .tbl-wrap .tbl.wide{min-width:760px}
+  .consult{grid-template-columns:1fr 300px;gap:18px}
+}
+
+/* Tablets and large phones: drawer menu, sticky top bar, page scroll */
 @media (max-width:860px){
-  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100vh}
-  .main{height:auto}
-  .sb{flex-direction:row;align-items:center;gap:6px;overflow-x:auto;padding:10px}
-  .brand{padding:0 8px 0 0}
-  .brand .t span,.today-card,.navgrp,.sb-foot,.nav a .cnt{display:none}
-  .nav{display:flex;gap:4px}
-  .nav a{padding:6px 10px}
-  .nav a.on::before{display:none}
-  .top{height:auto;flex-wrap:wrap;padding:10px 16px;gap:10px}
-  .search input{width:170px}
+  .app{display:block;height:auto;min-height:100vh;overflow:visible}
+  .main{height:auto;min-height:100vh}
+  .sb{position:fixed;top:0;left:0;bottom:0;width:min(288px,86vw);z-index:70;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 0 rgba(0,0,0,0)}
+  body.nav-open .sb{transform:none;box-shadow:12px 0 40px rgba(16,48,46,.35)}
+  .sb-backdrop{position:fixed;inset:0;background:rgba(16,48,46,.45);z-index:65}
+  body.nav-open .sb-backdrop{display:block}
+  .sb-close{display:grid;place-items:center;margin-left:auto;border:0;background:rgba(255,255,255,.08);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;flex:none}
+  .sb-close svg{width:16px;height:16px}
+  .brand{align-items:center}
+  .nav-btn{display:inline-flex;padding:0 8px;flex:none}
+  .nav-btn svg{width:20px;height:20px}
+  .top{position:sticky;top:0;z-index:20;height:auto;min-height:56px;flex-wrap:wrap;padding:8px 14px;gap:8px 10px}
+  .search input{width:190px}
   .content{padding:16px;overflow:visible}
-  .kpis,.kpis.k5,.kpis.k4{grid-template-columns:repeat(2,1fr)}
-  .kpi{border-right:0}
-  .form-grid,.form-grid.three,.two,.consult{grid-template-columns:1fr}
-  .c-side{border-left:0;padding-left:0}
-  .vitals{grid-template-columns:repeat(2,1fr)}
+  .form-grid.three{grid-template-columns:1fr 1fr}
+  .consult{grid-template-columns:1fr}
+  .c-side{border-left:0;padding-left:0;border-top:1px solid var(--line-2);padding-top:18px;margin-top:6px}
+  .vitals{grid-template-columns:repeat(3,1fr)}
   .bars .row{grid-template-columns:110px 1fr 70px}
-  .days{gap:4px}
-  .day{padding:6px}
+  .days{gap:5px}
+  .day{padding:6px 7px}
+  .kpis,.kpis.k5,.kpis.k4{grid-template-columns:repeat(2,1fr)}
+  body.nav-open{overflow:hidden}
+  .tbl-wrap .tbl.wide{min-width:700px}
+  .modal{width:min(720px,100%)}
+  .modal.lg,.modal.xl{width:100%}
+}
+
+/* Phones: cards instead of tables, full-screen dialogs, bottom tab bar */
+@media (max-width:640px){
+  body{font-size:14px}
+  .content{padding:14px 12px calc(28px + 66px)}
+  .top{padding:8px 10px}
+  .top .grow{display:none}
+  .top .ttl{flex:1}
+  .top .sub{white-space:normal}
+  .search{order:5;width:100%}
+  .search input{width:100%}
+  .search-dd{width:100%;left:0;right:0}
+  .user-sel select{max-width:160px;font-size:12.5px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,48,46,.08)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 4px;border-radius:8px;color:var(--ink-3);font-size:10.5px;text-decoration:none;cursor:pointer;position:relative;min-width:0}
+  .tabbar a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabbar a svg{width:20px;height:20px}
+  .tabbar a.on{color:var(--teal);background:var(--teal-tint)}
+  .tabbar a .cnt{position:absolute;top:2px;right:calc(50% - 20px);font-style:normal;font-size:10px;background:var(--red);color:#fff;padding:0 5px;border-radius:999px;line-height:16px}
+  .toasts{left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom))}
+  .toast{text-align:center}
+  .toolbar{gap:8px}
+  .toolbar .grow{display:none}
+  .toolbar .input{width:auto!important;flex:1 1 140px;min-width:0}
+  .toolbar .btn{flex:1 1 auto;justify-content:center}
+  .toolbar .chk{flex:1 1 100%}
+  .toolbar .pager{width:100%}
+  .kpi{padding:12px 14px}
+  .kpi .n{font-size:20px}
+  .panel-h{flex-wrap:wrap;gap:6px}
+  .days{gap:3px;margin-bottom:12px}
+  .day{padding:6px 3px;align-items:center;text-align:center}
+  .day .dn{font-size:15px}
+  .day .dc{font-size:10px}
+  .onduty{font-size:12px}
+  /* helper tables become cards */
+  .tbl-wrap .tbl,.tbl-wrap .tbl.wide{min-width:0}
+  .tbl-wrap .tbl thead{display:none}
+  .tbl-wrap .tbl,.tbl-wrap .tbl tbody,.tbl-wrap .tbl tfoot,.tbl-wrap .tbl tr{display:block}
+  .tbl-wrap .tbl tr{padding:10px 14px;border-bottom:1px solid var(--line-2)}
+  .tbl-wrap .tbl tbody tr:last-child{border-bottom:0}
+  .tbl-wrap .tbl tfoot tr{background:var(--surface-2);border-top:1px solid var(--line)}
+  .tbl-wrap .tbl td,.panel .tbl-wrap .tbl td:first-child,.panel .tbl-wrap .tbl td:last-child{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:3px 0;border:0;text-align:left;font-size:13.5px}
+  .tbl-wrap .tbl td::before{content:attr(data-h);color:var(--ink-3);font-size:12px;flex:none;width:92px;padding-top:1px}
+  .tbl-wrap .tbl td .cv{flex:1;min-width:0}
+  .tbl-wrap .tbl td.num .cv{text-align:right;font-variant-numeric:tabular-nums}
+  .tbl-wrap .tbl td:has(> .cv:empty){display:none}
+  .tbl-wrap .tbl td[data-h=""]::before,.tbl-wrap .tbl tfoot td:first-child::before{display:none}
+  .tbl-wrap .tbl tfoot td:first-child .cv{font-weight:600}
+  .tbl-wrap .tbl tr td:first-child .cv{font-weight:500}
+  .tbl-wrap .tbl td.acts-cell{display:block;padding:8px 0 2px}
+  .tbl-wrap .tbl td.acts-cell::before{display:none}
+  .tbl-wrap .tbl td.acts-cell .acts{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+  .tbl-wrap .tbl .msg-txt{white-space:normal;max-width:none}
+  .empty{padding:22px 12px}
+  /* editable line tables stack their fields */
+  .items-tbl thead{display:none}
+  .items-tbl,.items-tbl tbody{display:block}
+  .items-tbl tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line-2);align-items:end}
+  .items-tbl td{display:block;padding:0;border:0;min-width:0}
+  .items-tbl td:first-child{grid-column:1/-1}
+  .items-tbl td::before{content:attr(data-h);display:block;font-size:11px;color:var(--ink-3);margin-bottom:3px}
+  .items-tbl td:not([data-h])::before,.items-tbl td:first-child::before{display:none}
+  .items-tbl td.num{text-align:left;padding-bottom:8px}
+  .items-tbl .btn-sm{margin-bottom:2px}
+  .med-tbl td:nth-child(5){grid-column:1/4}
+  .rc-row td:nth-child(4){grid-column:1/3}
+  .rc-row td:nth-child(5){grid-column:3/5}
+  .form-grid,.form-grid.three{grid-template-columns:1fr}
+  .vitals{grid-template-columns:repeat(2,1fr)}
+  .tpl-row select,.tpl-row input{flex:1 1 100%}
+  .tpl-row .btn{flex:1 1 auto;justify-content:center}
+  /* dialogs go full screen */
+  .overlay{padding:0;align-items:stretch}
+  .modal,.modal.sm,.modal.lg,.modal.xl{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border-radius:0;animation:none}
+  .modal form{max-height:none;height:100%}
+  .modal-h{padding:12px 14px}
+  .modal-b{padding:14px}
+  .modal-f{padding:10px 14px calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+  .modal-f .left{width:100%;margin-right:0;flex-wrap:wrap}
+  .modal-f .btn{flex:1 1 auto;justify-content:center}
+  .modal-f .left .btn{flex:1 1 auto}
+  .inv-head{flex-wrap:wrap}
+  .inv-head .r{text-align:left}
+  .inv-tot{width:100%;margin-left:0}
+  .kv{grid-template-columns:100px 1fr}
+  .hx-b{grid-template-columns:76px 1fr}
+  .bars .row{grid-template-columns:92px 1fr 64px;font-size:12.5px}
+  .donut-wrap{justify-content:center}
+  .doc-stats{grid-template-columns:repeat(3,1fr)}
+  .ses-top .input{flex:1 1 120px}
+  .checks label{padding:6px 10px}
+  /* public pages */
+  .portal{padding:16px 14px 24px;border-radius:8px}
+  .p-top{flex-direction:column;gap:6px}
+  .p-doc{flex-wrap:wrap}
+  .p-doc .btn{width:100%;justify-content:center}
+  .p-h{font-size:19px}
+  .p-slots{grid-template-columns:repeat(3,1fr)}
+  .q-head{font-size:16px;flex-wrap:wrap;gap:4px}
+  .q-now b{font-size:19px}
+  .wl{width:100%;justify-content:space-between}
+  .note{font-size:12.5px}
+}
+
+/* Small phones */
+@media (max-width:400px){
+  .day .dc{display:none}
+  .day .dw{font-size:10.5px}
+  .kpi .n{font-size:18px}
+  .p-slots{grid-template-columns:repeat(2,1fr)}
+  .tabbar a span{font-size:10px}
+  .user-sel select{max-width:130px}
 }
 
 /* ---------- Print ---------- */
 @media print{
   body{background:#fff}
-  .sb,.top,.toolbar,.toasts,.acts,.pager,.tabs,.days,.onduty,.modal-f,.modal-h .x{display:none!important}
+  .sb,.top,.toolbar,.toasts,.acts,.pager,.tabs,.days,.onduty,.modal-f,.modal-h .x,.tabbar,.sb-backdrop,.nav-btn{display:none!important}
+  .tbl-wrap{overflow:visible}
   .app{display:block;height:auto;overflow:visible}
   .main{height:auto}
   .content{overflow:visible;padding:0}
@@ -448,6 +588,8 @@ details.hx[open]>summary.hx-h::after{content:"Hide"}
     <main class="content" id="view"></main>
   </div>
 </div>
+<div class="sb-backdrop" onclick="toggleNav(false)"></div>
+<nav class="tabbar" id="tabbar" aria-label="Quick navigation"></nav>
 <div id="modalRoot"></div>
 <div id="toastRoot" class="toasts" aria-live="polite"></div>
 <script>
@@ -532,6 +674,8 @@ const ICON = {
   cross: ic('<path d="M8 8l8 8M16 8l-8 8"/>'),
   heart: ic('<path d="M3 12h4l2-5 4 10 2-5h6"/>'),
   bell: ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>'),
+  menu: ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  more: ic('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
   flask: ic('<path d="M9 3h6M10 3v6L4.5 19a1 1 0 0 0 .9 1.5h13.2a1 1 0 0 0 .9-1.5L14 9V3"/><path d="M7 15h10"/>'),
   list: ic('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
 };
@@ -892,10 +1036,11 @@ function resolvePatient(v){ v = String(v || '').trim(); const m = v.match(/\((P-
 
 function table(cols, rows, opt = {}){
   if (!rows.length) return `<div class="empty">${opt.empty || 'Nothing to show yet.'}</div>`;
+  const lab = c => String(c.h || '').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
   const th = cols.map(c => `<th class="${c.num ? 'num' : ''}" ${c.w ? `style="width:${c.w}"` : ''}>${c.h}</th>`).join('');
-  const body = rows.map(r => `<tr>${r.map((cell, i) => `<td class="${cols[i].num ? 'num' : ''} ${cols[i].acts ? 'acts-cell' : ''}">${cell}</td>`).join('')}</tr>`).join('');
-  const foot = opt.foot ? `<tfoot><tr>${opt.foot.map((cell, i) => `<td class="${cols[i].num ? 'num' : ''}">${cell}</td>`).join('')}</tr></tfoot>` : '';
-  return `<table class="tbl ${opt.cls || ''}"><thead><tr>${th}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+  const body = rows.map(r => `<tr>${r.map((cell, i) => `<td class="${cols[i].num ? 'num' : ''} ${cols[i].acts ? 'acts-cell' : ''}" data-h="${lab(cols[i])}"><div class="cv">${cell}</div></td>`).join('')}</tr>`).join('');
+  const foot = opt.foot ? `<tfoot><tr>${opt.foot.map((cell, i) => `<td class="${cols[i].num ? 'num' : ''}" data-h="${lab(cols[i])}"><div class="cv">${cell}</div></td>`).join('')}</tr></tfoot>` : '';
+  return `<div class="tbl-wrap"><table class="tbl ${opt.cls || ''} ${cols.length >= 7 ? 'wide' : ''}"><thead><tr>${th}</tr></thead><tbody>${body}</tbody>${foot}</table></div>`;
 }
 const PAGE = 12;
 const slice = (rows, page, size = PAGE) => rows.slice((page - 1) * size, page * size);
@@ -953,7 +1098,7 @@ function formData(form){ const fd = new FormData(form); const o = {}; for (const
 function confirmDialog(title, msg, onYes, label = 'Delete'){
   openModal({ title, size: 'sm', body: `<p class="muted" style="margin:0">${msg}</p>`, footer: `<button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-danger-solid">${label}</button>`, onSubmit: () => { onYes(); } });
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if (document.body.classList.contains('nav-open')) toggleNav(false); else closeModal(); } });
 
 function toast(msg, kind = ''){ const el = document.createElement('div'); el.className = `toast ${kind}`; el.textContent = msg; $('#toastRoot').appendChild(el); setTimeout(() => el.classList.add('show'), 10); setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 250); }, 3200); }
 const ago = ts => { const s = Math.round((Date.now() - ts) / 1000); if (s < 60) return 'just now'; const m = Math.round(s / 60); if (m < 60) return `${m} min ago`; const h = Math.round(m / 60); if (h < 24) return `${h} hr ago`; return `${Math.round(h / 24)} d ago`; };
@@ -1307,7 +1452,7 @@ function openInvoiceModal(o = {}){
   } });
   recalcInvoice();
 }
-const invRow = it => `<tr><td><input class="input" list="svcList" name="item_desc[]" value="${esc(it.desc)}" placeholder="Type or pick a service" onchange="invServiceChanged(this)"></td><td><input class="input" type="number" name="item_qty[]" min="1" value="${it.qty}" oninput="recalcInvoice()"></td><td><input class="input" type="number" name="item_price[]" min="0" value="${it.price}" oninput="recalcInvoice()"></td><td class="num" data-amt>0</td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove line" onclick="this.closest('tr').remove();recalcInvoice()">${ICON.x}</button></td></tr>`;
+const invRow = it => `<tr><td data-h="Service"><input class="input" list="svcList" name="item_desc[]" value="${esc(it.desc)}" placeholder="Type or pick a service" onchange="invServiceChanged(this)"></td><td data-h="Qty"><input class="input" type="number" name="item_qty[]" min="1" value="${it.qty}" oninput="recalcInvoice()"></td><td data-h="Price"><input class="input" type="number" name="item_price[]" min="0" value="${it.price}" oninput="recalcInvoice()"></td><td class="num" data-h="Amount" data-amt>0</td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove line" onclick="this.closest('tr').remove();recalcInvoice()">${ICON.x}</button></td></tr>`;
 function addInvRow(){ $('#invItems').insertAdjacentHTML('beforeend', invRow({ desc: '', qty: 1, price: '' })); $('#invItems tr:last-child input').focus(); }
 function invServiceChanged(el){ const s = state.services.find(x => x.name.toLowerCase() === el.value.trim().toLowerCase()); const price = el.closest('tr').querySelector('[name="item_price[]"]'); if (s){ if (s.name === 'Consultation'){ const doc = byId(state.doctors, $('#modalForm [name=doctorId]').value); price.value = doc ? doc.fee : ''; } else if (s.price) price.value = s.price; } else { const it = state.inventory.find(x => x.name.toLowerCase() === el.value.trim().toLowerCase()); if (it) price.value = Math.round(it.unitCost * 1.25); } recalcInvoice(); }
 function invDoctorChanged(){ const doc = byId(state.doctors, $('#modalForm [name=doctorId]').value); if (!doc) return; $('#invItems').querySelectorAll('tr').forEach(tr => { if (tr.querySelector('[name="item_desc[]"]').value.trim().toLowerCase() === 'consultation') tr.querySelector('[name="item_price[]"]').value = doc.fee; }); recalcInvoice(); }
@@ -1584,7 +1729,7 @@ function renderSettings(){
   const head = `<div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${ui.setTab === k ? 'on' : ''}" onclick="go('settings',{setTab:'${k}'})">${l}</button>`).join('')}</div>`;
   let body = '';
   if (ui.setTab === 'profile') body = panel('Clinic profile', `<form onsubmit="saveProfile(event)"><div class="form-grid">${field('Clinic name', inp('clinicName', s.clinicName, 'required'))}${field('Tagline', inp('tagline', s.tagline, ''))}${field('Address', inp('address', s.address, ''), 'span2')}${field('Phone', inp('phone', s.phone, ''))}${field('Email', inp('email', s.email, 'type="email"'))}${field('Registration number', inp('regNo', s.regNo, ''))}</div><div style="margin-top:16px;display:flex;justify-content:flex-end"><button type="submit" class="btn btn-primary">Save changes</button></div></form>`);
-  else if (ui.setTab === 'hours') body = panel('Operating hours', `<form onsubmit="saveHours(event)"><table class="tbl hours-tbl"><thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Closed</th></tr></thead><tbody>${WEEK.map(w => `<tr><td>${DOW_LONG[DOW.indexOf(w)]}</td><td><input class="input" type="time" name="${w}_open" value="${s.hours[w].open}"></td><td><input class="input" type="time" name="${w}_close" value="${s.hours[w].close}"></td><td><input type="checkbox" name="${w}_closed" ${s.hours[w].closed ? 'checked' : ''}></td></tr>`).join('')}</tbody></table><div class="hint">Doctors keep their own consulting hours; these are the hours the front desk is open.</div><div style="margin-top:16px;display:flex;justify-content:flex-end"><button type="submit" class="btn btn-primary">Save hours</button></div></form>`, '', true) +
+  else if (ui.setTab === 'hours') body = panel('Operating hours', `<form onsubmit="saveHours(event)"><div class="scroll-x"><table class="tbl hours-tbl"><thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Closed</th></tr></thead><tbody>${WEEK.map(w => `<tr><td>${DOW_LONG[DOW.indexOf(w)]}</td><td><input class="input" type="time" name="${w}_open" value="${s.hours[w].open}"></td><td><input class="input" type="time" name="${w}_close" value="${s.hours[w].close}"></td><td><input type="checkbox" name="${w}_closed" ${s.hours[w].closed ? 'checked' : ''}></td></tr>`).join('')}</tbody></table></div><div class="hint">Doctors keep their own consulting hours; these are the hours the front desk is open.</div><div style="margin-top:16px;display:flex;justify-content:flex-end"><button type="submit" class="btn btn-primary">Save hours</button></div></form>`, '', true) +
     `<div style="height:16px"></div>` + panel('Closed dates', `${table([{ h: 'Date' }, { h: 'Reason' }, { h: 'Bookings that day', num: true }, { h: '', acts: true }], s.holidays.slice().sort((a, b) => a.date.localeCompare(b.date)).map(h => { const n = state.appointments.filter(a => a.date === h.date && a.status === 'Scheduled').length; return [fmtDay(h.date), esc(h.name), n ? `<span style="color:var(--red)">${n}</span>` : '0', `<div class="acts">${btn('Remove', `removeHoliday('${h.date}')`, 'danger')}</div>`]; }), { empty: 'No closed dates. Weekly closures come from the hours above.' })}<form onsubmit="addHoliday(event)" style="display:flex;gap:8px;margin-top:14px;max-width:520px;padding:0 16px 16px"><input class="input" type="date" name="date" required min="${TODAY_ISO}" style="width:170px"><input class="input" name="name" placeholder="Reason, e.g. public holiday" required><button type="submit" class="btn">Add closed date</button></form>`, '', true);
   else if (ui.setTab === 'billing') body = `<div class="grid g-1-2">${panel('Billing settings', `<form onsubmit="saveBilling(event)"><div class="form-grid" style="grid-template-columns:1fr">${field('Currency', `<select class="input" name="currency">${opts([['₹', 'Indian rupee (₹)'], ['$', 'US dollar ($)'], ['€', 'Euro (€)'], ['£', 'Pound sterling (£)']].map(([id, name]) => ({ id, name })), s.currency)}</select>`)}${field('Default tax rate %', `<input class="input" type="number" name="taxRate" min="0" max="100" value="${s.taxRate}">`)}${field('Invoice number prefix', inp('invoicePrefix', s.invoicePrefix, 'required'))}${field('Payment due within (days)', `<input class="input" type="number" name="paymentTermsDays" min="0" value="${s.paymentTermsDays}">`)}${field('Expenses need approval from', `<input class="input" type="number" name="approvalThreshold" min="0" value="${s.approvalThreshold}">`)}</div><div style="margin-top:16px;display:flex;justify-content:flex-end"><button type="submit" class="btn btn-primary">Save settings</button></div></form>`)}${panel('Service catalogue', table([{ h: 'Service' }, { h: 'Category' }, { h: 'Price', num: true }, { h: '', acts: true }], state.services.map(x => [esc(x.name), esc(x.category), x.price ? money(x.price) : '<span class="muted">Set per doctor or item</span>', `<div class="acts">${btn('Edit', `openServiceModal(${x.id})`, 'ghost')}${x.name === 'Consultation' || x.name === 'Medicines' ? '' : btn('Delete', `deleteService(${x.id})`, 'danger')}</div>`])), btn(`${ICON.plus} Add service`, 'openServiceModal()'), true)}</div>`;
   else if (ui.setTab === 'rooms') body = panel('Consulting rooms and areas', `<div class="rooms">${s.rooms.map((r, i) => `<span>${esc(r)}<button type="button" aria-label="Remove ${esc(r)}" onclick="removeRoom(${i})">${ICON.x}</button></span>`).join('')}</div><form onsubmit="addRoom(event)" style="display:flex;gap:8px;margin-top:16px;max-width:420px"><input class="input" name="room" placeholder="New room or area name" required><button type="submit" class="btn">Add</button></form><div class="hint">Rooms in use by a doctor cannot be removed.</div>`) +
@@ -1705,7 +1850,7 @@ function historyList(visits, o = {}){
   }).join('')}</div>`;
 }
 
-const medRow = m => `<tr class="med-row"><td><input class="input" name="med_name" list="medList" value="${esc(m.name)}" placeholder="Medicine and strength" aria-label="Medicine" onchange="checkAlerts()"></td><td><input class="input" name="med_dose" value="${esc(m.dose)}" placeholder="1 tablet" aria-label="Dose"></td><td><input class="input" name="med_freq" list="freqList" value="${esc(m.freq)}" placeholder="1-0-1" aria-label="Frequency"></td><td><input class="input" name="med_dur" list="durList" value="${esc(m.duration)}" placeholder="5 days" aria-label="Duration"></td><td><input class="input" name="med_note" value="${esc(m.note)}" placeholder="After food" aria-label="Instructions"></td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove medicine" onclick="this.closest('tr').remove()">${ICON.x}</button></td></tr>`;
+const medRow = m => `<tr class="med-row"><td data-h="Medicine"><input class="input" name="med_name" list="medList" value="${esc(m.name)}" placeholder="Medicine and strength" aria-label="Medicine" onchange="checkAlerts()"></td><td data-h="Dose"><input class="input" name="med_dose" value="${esc(m.dose)}" placeholder="1 tablet" aria-label="Dose"></td><td data-h="Frequency"><input class="input" name="med_freq" list="freqList" value="${esc(m.freq)}" placeholder="1-0-1" aria-label="Frequency"></td><td data-h="Duration"><input class="input" name="med_dur" list="durList" value="${esc(m.duration)}" placeholder="5 days" aria-label="Duration"></td><td data-h="Instructions"><input class="input" name="med_note" value="${esc(m.note)}" placeholder="After food" aria-label="Instructions"></td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove medicine" onclick="this.closest('tr').remove()">${ICON.x}</button></td></tr>`;
 function addMedRow(){ const tb = $('#medRows'); tb.insertAdjacentHTML('beforeend', medRow({ name: '', dose: '', freq: '', duration: '', note: '' })); fld(tb.lastElementChild, 'med_name').focus(); }
 const consultResults = (patientId, exceptAppt) => state.labOrders.filter(o => o.patientId === patientId && o.appointmentId !== exceptAppt && o.status === 'Result ready').sort((a, b) => b.resultOn.localeCompare(a.resultOn)).slice(0, 5);
 
@@ -2163,7 +2308,7 @@ function renderPurchaseOrders(){
   const tbl = table([{ h: 'Order' }, { h: 'Supplier' }, { h: 'Date' }, { h: 'Items' }, { h: 'Expected' }, { h: 'Value', num: true }, { h: 'Status' }, { h: '', acts: true }], rows.map(po => [`<a onclick="openPo(${po.id})"><b>${esc(po.number)}</b></a>`, esc(po.supplier), fmtDate(po.date), `${po.items.length} <span class="muted">lines</span>`, po.status === 'Received' ? `Received ${fmtDate(po.receivedOn)}` : fmtDate(po.expectedOn), money(poTotal(po)), pill(po.status, po.status === 'Received' ? 'green' : po.status === 'Sent' ? 'blue' : 'grey'), `<div class="acts">${canManageStock() && po.status === 'Draft' ? btn('Send to supplier', `poStatus(${po.id},'Sent')`) : ''}${canManageStock() && po.status === 'Sent' ? btn('Receive', `openReceiveModal(${po.id})`, 'primary') : ''}${btn('View', `openPo(${po.id})`, 'ghost')}</div>`]), { empty: 'No purchase orders yet.' });
   return toolbar + panel(`${plural(rows.length, 'purchase order')}`, tbl, '', true) + `<div class="hint">Receiving an order adds the stock as new batches and records the purchase as an expense (sent for approval when it is above the threshold).</div>`;
 }
-const poRow = l => { const i = l.itemId ? byId(state.inventory, l.itemId) : null; return `<tr class="po-row"><td><select class="input" name="po_item" required onchange="poItemChanged(this)">${opts(state.inventory, l.itemId, { empty: 'Select item', label: x => `${x.name} (${x.stock} ${x.unit} in stock)` })}</select></td><td><input class="input" type="number" name="po_qty" min="1" value="${l.qty || ''}" required oninput="poRecalc()"></td><td><input class="input" type="number" name="po_cost" min="0" value="${l.unitCost ?? (i ? i.unitCost : '')}" required oninput="poRecalc()"></td><td class="num" data-amt>${money((l.qty || 0) * (l.unitCost || 0))}</td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove line" onclick="this.closest('tr').remove();poRecalc()">${ICON.x}</button></td></tr>`; };
+const poRow = l => { const i = l.itemId ? byId(state.inventory, l.itemId) : null; return `<tr class="po-row"><td data-h="Item"><select class="input" name="po_item" required onchange="poItemChanged(this)">${opts(state.inventory, l.itemId, { empty: 'Select item', label: x => `${x.name} (${x.stock} ${x.unit} in stock)` })}</select></td><td data-h="Qty"><input class="input" type="number" name="po_qty" min="1" value="${l.qty || ''}" required oninput="poRecalc()"></td><td data-h="Unit cost"><input class="input" type="number" name="po_cost" min="0" value="${l.unitCost ?? (i ? i.unitCost : '')}" required oninput="poRecalc()"></td><td class="num" data-h="Amount" data-amt>${money((l.qty || 0) * (l.unitCost || 0))}</td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove line" onclick="this.closest('tr').remove();poRecalc()">${ICON.x}</button></td></tr>`; };
 function openPoModal(o = {}){
   let lines = [{ itemId: '', qty: '', unitCost: '' }], supplier = '';
   if (o.lowStock){ const low = state.inventory.filter(i => i.stock <= i.reorderLevel); lines = low.map(i => ({ itemId: i.id, qty: Math.max(i.reorderLevel * 2 - i.stock, i.reorderLevel), unitCost: i.unitCost })); const counts = groupSum(low, i => i.supplier, () => 1); supplier = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] || ''; }
@@ -2182,7 +2327,7 @@ function poStatus(id, status){ const po = byId(state.purchaseOrders, id); po.sta
 function openPo(id){ const po = byId(state.purchaseOrders, id); openModal({ title: `${esc(po.number)}, ${esc(po.supplier)}`, size: 'lg', body: `<div class="kv" style="margin-bottom:14px"><span>Status</span><span>${pill(po.status, po.status === 'Received' ? 'green' : po.status === 'Sent' ? 'blue' : 'grey')}</span><span>Ordered</span><span>${fmtDate(po.date)} by ${esc(po.createdBy)}</span><span>${po.status === 'Received' ? 'Received' : 'Expected'}</span><span>${fmtDate(po.status === 'Received' ? po.receivedOn : po.expectedOn)}</span>${po.notes ? `<span>Notes</span><span>${esc(po.notes)}</span>` : ''}</div>${table([{ h: 'Item' }, { h: 'Qty', num: true }, { h: 'Unit cost', num: true }, { h: 'Amount', num: true }], po.items.map(l => { const i = byId(state.inventory, l.itemId); return [esc(i?.name || 'Item'), `${l.qty} ${esc(i?.unit || '')}`, money(l.unitCost), money(l.qty * l.unitCost)]; }), { foot: ['Order value', '', '', money(poTotal(po))] })}`, footer: `<button type="button" class="btn btn-ghost left" onclick="window.print()">${ICON.printer} Print</button><button type="button" class="btn" onclick="closeModal()">Close</button>${canManageStock() && po.status === 'Draft' ? `<button type="button" class="btn btn-primary" onclick="poStatus(${po.id},'Sent');closeModal()">Send to supplier</button>` : ''}${canManageStock() && po.status === 'Sent' ? `<button type="button" class="btn btn-primary" onclick="openReceiveModal(${po.id})">Receive stock</button>` : ''}` }); }
 function openReceiveModal(id){
   const po = byId(state.purchaseOrders, id);
-  openModal({ title: `Receive ${esc(po.number)}`, size: 'lg', body: `<p class="muted">Confirm what arrived from ${esc(po.supplier)}. Each line becomes a batch with its own expiry.</p><table class="tbl items-tbl"><thead><tr><th>Item</th><th style="width:90px">Ordered</th><th style="width:90px">Received</th><th style="width:130px">Batch</th><th style="width:140px">Expiry</th></tr></thead><tbody>${po.items.map((l, idx) => { const i = byId(state.inventory, l.itemId); return `<tr class="rc-row" data-idx="${idx}"><td>${esc(i.name)}<div class="sub">${esc(i.unit)}</div></td><td>${l.qty}</td><td><input class="input" type="number" name="rc_qty" min="0" value="${l.qty}" required></td><td><input class="input" name="rc_batch" value="${batchNo()}" required></td><td><input class="input" type="date" name="rc_exp" value="${iso(addDays(TODAY, 365))}" required min="${TODAY_ISO}"></td></tr>`; }).join('')}</tbody></table><div class="form-grid" style="margin-top:14px">${field('Supplier invoice number', inp('ref', '', 'placeholder="Optional"'))}${field('Paid by', `<select class="input" name="method">${strOpts(EXP_MODES, 'Bank transfer')}</select>`)}</div><div class="hint">Value ${money(poTotal(po))} will be recorded as an expense under Pharmacy stock, Medical supplies or Lab consumables by item type${poTotal(po) >= state.settings.approvalThreshold && !isAdmin() ? ', and sent for approval' : ''}.</div>`, submitLabel: 'Receive and post expense', onSubmit: (d, form) => {
+  openModal({ title: `Receive ${esc(po.number)}`, size: 'lg', body: `<p class="muted">Confirm what arrived from ${esc(po.supplier)}. Each line becomes a batch with its own expiry.</p><table class="tbl items-tbl"><thead><tr><th>Item</th><th style="width:90px">Ordered</th><th style="width:90px">Received</th><th style="width:130px">Batch</th><th style="width:140px">Expiry</th></tr></thead><tbody>${po.items.map((l, idx) => { const i = byId(state.inventory, l.itemId); return `<tr class="rc-row" data-idx="${idx}"><td data-h="Item">${esc(i.name)}<div class="sub">${esc(i.unit)}</div></td><td data-h="Ordered">${l.qty}</td><td data-h="Received"><input class="input" type="number" name="rc_qty" min="0" value="${l.qty}" required></td><td data-h="Batch"><input class="input" name="rc_batch" value="${batchNo()}" required></td><td data-h="Expiry"><input class="input" type="date" name="rc_exp" value="${iso(addDays(TODAY, 365))}" required min="${TODAY_ISO}"></td></tr>`; }).join('')}</tbody></table><div class="form-grid" style="margin-top:14px">${field('Supplier invoice number', inp('ref', '', 'placeholder="Optional"'))}${field('Paid by', `<select class="input" name="method">${strOpts(EXP_MODES, 'Bank transfer')}</select>`)}</div><div class="hint">Value ${money(poTotal(po))} will be recorded as an expense under Pharmacy stock, Medical supplies or Lab consumables by item type${poTotal(po) >= state.settings.approvalThreshold && !isAdmin() ? ', and sent for approval' : ''}.</div>`, submitLabel: 'Receive and post expense', onSubmit: (d, form) => {
     let value = 0; const cats = new Map();
     form.querySelectorAll('.rc-row').forEach(tr => { const l = po.items[+tr.dataset.idx]; const i = byId(state.inventory, l.itemId); const qty = +fld(tr, 'rc_qty').value; if (qty > 0){ addBatch(i, { batchNo: fld(tr, 'rc_batch').value.trim(), qty, expiry: fld(tr, 'rc_exp').value, unitCost: l.unitCost }); state.movements.push({ id: uid(), ts: Date.now(), itemId: i.id, qty, reason: `Received ${po.number}`, by: currentUser().name }); const cat = i.category === 'Medicine' ? 'Pharmacy stock' : i.category === 'Lab' ? 'Lab consumables' : 'Medical supplies'; cats.set(cat, (cats.get(cat) || 0) + qty * l.unitCost); value += qty * l.unitCost; } });
     po.status = 'Received'; po.receivedOn = TODAY_ISO; po.ref = d.ref.trim();
@@ -2285,19 +2430,23 @@ const ROUTES = {
   portal: { title: 'Online booking', group: '', hidden: true, icon: 'calendar', render: renderPortal, sub: () => 'What patients see on the public booking page' },
   queue: { title: 'Waiting room', group: '', hidden: true, icon: 'clock', render: renderQueue, sub: () => 'Token display for the waiting area' },
 };
-function go(route, params){ if (params) Object.assign(ui, params); if (route && ROUTES[route]) ui.route = route; if (!can(ui.route)) ui.route = 'dashboard'; render(); $('#view').scrollTop = 0; }
+function go(route, params){ if (params) Object.assign(ui, params); if (route && ROUTES[route]) ui.route = route; if (!can(ui.route)) ui.route = 'dashboard'; toggleNav(false); render(); $('#view').scrollTop = 0; try { window.scrollTo(0, 0); } catch (e){} }
+function toggleNav(force){ const on = force === undefined ? !document.body.classList.contains('nav-open') : !!force; document.body.classList.toggle('nav-open', on); const b = $('#navBtn'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+const TAB_ORDER = ['dashboard', 'appointments', 'patients', 'billing', 'lab', 'expenses', 'messages', 'inventory', 'reports', 'doctors'];
 function renderNav(){
   const groups = []; for (const [k, r] of Object.entries(ROUTES)){ if (r.hidden || !can(k)) continue; let g = groups.find(x => x.name === r.group); if (!g){ g = { name: r.group, items: [] }; groups.push(g); } g.items.push([k, r]); }
   const todays = apptsOn(TODAY_ISO).filter(a => a.status !== 'Cancelled').length;
-  $('#sidebar').innerHTML = `<div class="brand"><div class="mark">${ICON.heart}</div><div class="t"><b>CareDesk</b><span>${esc(state.settings.clinicName)}</span></div></div>
+  $('#sidebar').innerHTML = `<div class="brand"><div class="mark">${ICON.heart}</div><div class="t"><b>CareDesk</b><span>${esc(state.settings.clinicName)}</span></div><button type="button" class="sb-close" aria-label="Close menu" onclick="toggleNav(false)">${ICON.x}</button></div>
     <div class="today-card"><div class="d">${fmtDay(TODAY_ISO).replace(/, \d{4}$/, '')}</div><div class="s">${plural(todays, 'appointment')}, ${state.doctors.filter(d => d.status === 'Active' && worksOn(d, DOW[TODAY.getDay()])).length} doctors in</div></div>
     <nav class="nav">${groups.map(g => `<div class="navgrp">${g.name}</div>${g.items.map(([k, r]) => { const n = r.count ? r.count() : 0; return `<a class="${ui.route === k ? 'on' : ''}" onclick="go('${k}')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')go('${k}')">${ICON[r.icon]}${r.title}${n ? `<span class="cnt">${n}</span>` : ''}</a>`; }).join('')}`).join('')}</nav>
     <div class="sb-links"><a onclick="go('portal')">${ICON.calendar}Patient booking page</a><a onclick="go('queue')">${ICON.clock}Waiting-room display</a></div>
     <div class="sb-foot">Demo build 0.9.4<br>Sample data, nothing is saved</div>`;
+  const tabs = TAB_ORDER.filter(k => can(k)).slice(0, 4);
+  $('#tabbar').innerHTML = tabs.map(k => { const r = ROUTES[k]; const n = r.count ? r.count() : 0; return `<a class="${ui.route === k ? 'on' : ''}" onclick="go('${k}')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')go('${k}')">${ICON[r.icon]}<span>${r.title}</span>${n ? `<i class="cnt">${n}</i>` : ''}</a>`; }).join('') + `<a onclick="toggleNav()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')toggleNav()">${ICON.more}<span>More</span></a>`;
 }
 function renderTop(){
   const r = ROUTES[ui.route]; const u = currentUser();
-  $('#topbar').innerHTML = `<div><h1>${r.title}</h1><div class="sub">${r.sub()}</div></div><div class="grow"></div>
+  $('#topbar').innerHTML = `<button type="button" class="btn btn-ghost nav-btn" id="navBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleNav()">${ICON.menu}</button><div class="ttl"><h1>${r.title}</h1><div class="sub">${r.sub()}</div></div><div class="grow"></div>
     <div class="search">${ICON.search}<input class="input" id="globalSearch" placeholder="Search patients, doctors, invoices" oninput="globalSearch(this.value)" onfocus="globalSearch(this.value)" onblur="setTimeout(hideSearch,180)" aria-label="Search"><div class="search-dd" id="searchDd" hidden></div></div>
     <div class="user-sel">${avatar(u.name, '#5E3FBF')}<select class="input" onchange="switchUser(this.value)" aria-label="Signed in as">${opts(state.users.filter(x => x.status === 'Active'), u.id, { label: x => `${x.name} (${x.role})` })}</select></div>`;
 }
