@@ -49,6 +49,7 @@ p{margin:0 0 10px}
 .nav a.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:#4FC3BB}
 .nav a svg{width:16px;height:16px;flex:none;opacity:.85}
 .nav a .cnt{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:999px}
+.sub.vit{color:var(--violet)}
 .sb-links{margin-top:auto;padding:14px 4px 0;display:flex;flex-direction:column;gap:2px}
 .sb-links a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:#9DBDB8;font-size:12.5px;text-decoration:none}
 .sb-links a:hover{background:rgba(255,255,255,.06);color:#fff}
@@ -823,6 +824,7 @@ function seedAppointments(){
     }
   }
   let tok = 0; for (const a of list.filter(x => x.date === TODAY_ISO && (x.status === 'Checked in' || x.status === 'Completed')).sort(byTime)) a.token = `T-${pad(++tok)}`;
+  for (const a of list.filter(x => x.date === TODAY_ISO && x.status === 'Checked in' && rand() < 0.6)) a.vitals = { bp: `${ri(108, 142)}/${ri(68, 92)}`, pulse: String(ri(64, 98)), temp: (97.6 + rand() * 2.4).toFixed(1), spo2: String(ri(95, 99)), weight: String(ri(48, 92)), takenBy: 'Anita George', takenAt: `${a.time.slice(0, 2)}:${pad(Math.min(59, +a.time.slice(3) + ri(2, 9)))}` };
   for (const a of list.filter(x => x.source === 'Online' && x.date > TODAY_ISO).sort((x, y) => x.date.localeCompare(y.date)).slice(0, 3)){ a.status = 'Awaiting approval'; a.approvedBy = ''; a.bookedAt = TODAY_ISO; }
   return list;
 }
@@ -933,6 +935,7 @@ function seedUsers(){
     ['Rekha Menon', 'Receptionist', 'rekha.menon@sunriseclinic.example'],
     ['Sarah Fernandes', 'Accountant', 'sarah.fernandes@sunriseclinic.example'],
     ['Deepa Kulkarni', 'Lab technician', 'deepa.kulkarni@sunriseclinic.example'],
+    ['Anita George', 'Nurse', 'anita.george@sunriseclinic.example'],
   ].map(([name, role, email]) => ({ id: uid(), name, role, email, status: 'Active' }));
 }
 
@@ -1164,7 +1167,7 @@ function renderDashboard(){
     ? barChart({ labels: keys.map(x => MONTHS[+x.slice(5) - 1]), series: [{ name: 'Billed', values: keys.map(billedIn), color: 'var(--teal)' }, { name: 'Expenses', values: keys.map(expensesIn), color: '#C6D2D8' }] })
     : barChart({ labels: weekDays.map(w => `${DOW[fromISO(w).getDay()]} ${+w.slice(8)}`), series: [{ name: 'Appointments', values: weekDays.map(w => apptsOn(w).filter(a => a.status !== 'Cancelled' && (!me || a.doctorId === me.id)).length), color: 'var(--teal)' }], height: 200, fmt: x => String(Math.round(x)), tip: x => String(x) });
   const upcoming = todays.filter(a => a.status !== 'Cancelled' && (!me || a.doctorId === me.id));
-  const sched = upcoming.length ? upcoming.slice(0, 9).map(a => `<div class="sched-row"><span class="t">${fmtTime(a.time)}</span><div class="who"><b>${esc(pname(a.patientId))}${a.token ? ` <span class="tok sm">${esc(a.token)}</span>` : ''}</b><span class="muted">${me ? esc(a.reason) : esc(dname(a.doctorId))}</span></div>${clinical && a.status === 'Checked in' ? btn('Consult', `openConsult(${a.id})`, 'primary') : pill(a.status)}</div>`).join('') + (upcoming.length > 9 ? `<div class="hint">${upcoming.length - 9} more today</div>` : '')
+  const sched = upcoming.length ? upcoming.slice(0, 9).map(a => `<div class="sched-row"><span class="t">${fmtTime(a.time)}</span><div class="who"><b>${esc(pname(a.patientId))}${a.token ? ` <span class="tok sm">${esc(a.token)}</span>` : ''}${a.vitals && a.status === 'Checked in' && canVitals() ? ` <span class="pill teal" title="${esc(vitalsLine(a.vitals))}">Vitals taken</span>` : ''}</b><span class="muted">${me ? esc(a.reason) : esc(dname(a.doctorId))}</span></div>${clinical && a.status === 'Checked in' ? btn('Consult', `openConsult(${a.id})`, 'primary') : (!clinical && canVitals() && a.status === 'Checked in' && !a.vitals ? btn('Record vitals', `openVitalsModal(${a.id})`, 'primary') : pill(a.status))}</div>`).join('') + (upcoming.length > 9 ? `<div class="hint">${upcoming.length - 9} more today</div>` : '')
     : `<div class="empty">No appointments today.<br><a onclick="openApptModal()">Book one</a></div>`;
   const bySpec = groupSum(state.appointments.filter(a => inMonth(a.date, THIS_MONTH) && a.status !== 'Cancelled'), a => byId(state.doctors, a.doctorId)?.specialtyId, () => 1);
   const specRows = state.specialties.map(s => ({ label: s.name, value: bySpec.get(s.id) || 0, color: s.color })).filter(r => r.value).sort((a, b) => b.value - a.value).slice(0, 8);
@@ -1177,6 +1180,7 @@ function renderDashboard(){
   for (const w of state.waitlist.filter(x => x.status === 'Waiting' && x.date >= TODAY_ISO)){ const doc = byId(state.doctors, w.doctorId); if (doc && freeSlots(doc, w.date) > 0) attn.push(['green', `${esc(w.name)} is waiting for ${esc(doc.name)} on ${fmtDate(w.date)} and a slot is now free`, `go('appointments',{apptDate:'${w.date}',apptDoctor:'${doc.id}'})`]); }
   const pendingOnline = state.appointments.filter(a => a.status === 'Awaiting approval'); if (pendingOnline.length && can('appointments')) attn.push(['amber', `${plural(pendingOnline.length, 'online booking request')} waiting for the desk to approve`, `go('appointments',{apptDate:'${pendingOnline.map(a => a.date).sort()[0]}',apptStatus:'',apptDoctor:''})`]);
   const online = todays.filter(a => a.source === 'Online' && a.status !== 'Awaiting approval').length; if (online) attn.push(['teal', `${plural(online, 'online booking')} today, check the details at the desk`, "go('appointments',{apptDate:TODAY_ISO})"]);
+  if (canVitals() && !clinical){ const nv = todays.filter(a => a.status === 'Checked in' && !a.vitals).length; if (nv) attn.push(['violet', `${plural(nv, 'waiting patient')} without vitals recorded`, "go('appointments',{apptDate:TODAY_ISO,apptStatus:'Checked in',apptDoctor:''})"]); }
   const noShows = todays.filter(a => a.status === 'No show').length;
   if (noShows) attn.push(['grey', `${plural(noShows, 'no-show')} today. Consider a reminder call.`, "go('appointments',{apptDate:TODAY_ISO,apptStatus:'No show'})"]);
   state.inventory.filter(i => i.stock <= i.reorderLevel).forEach(i => attn.push(['amber', `${esc(i.name)} is low: ${i.stock} ${i.unit} left, reorder at ${i.reorderLevel}`, "go('inventory')"]));
@@ -1218,7 +1222,7 @@ function renderAppointments(){
     `<b class="tn">${fmtTime(a.time)}</b><div class="sub">${a.duration} min${a.token ? `, <span class="tok sm">${esc(a.token)}</span>` : ''}</div>`,
     `<a onclick="openPatient(${p.id})"><b>${esc(p.name)}</b></a>${a.source === 'Online' ? ' ' + pill('Online') : ''}<div class="sub">${esc(p.code)}, ${age(p.dob)} ${p.gender === 'Female' ? 'F' : 'M'}</div>`,
     `${esc(doc.name)}<div class="sub">${esc(specName(doc.specialtyId))}, ${esc(roomFor(doc, a.date, a.time))}</div>`,
-    `${esc(a.reason)}${a.notes ? `<div class="sub">${esc(a.notes)}</div>` : ''}${a.record && canClinical() ? `<div class="sub">Dx: ${esc(a.record.diagnosis)}</div>` : ''}<div class="sub">${a.source === 'Online' ? `Booked online ${fmtDate(a.bookedAt || a.date)}${a.approvedBy ? `, approved by ${esc(a.approvedBy)}` : a.status === 'Awaiting approval' ? ', awaiting approval' : ''}` : `Booked ${fmtDate(a.bookedAt || a.date)} by ${esc(a.bookedBy || 'front desk')}`}</div>`,
+    `${esc(a.reason)}${a.notes ? `<div class="sub">${esc(a.notes)}</div>` : ''}${a.record && canClinical() ? `<div class="sub">Dx: ${esc(a.record.diagnosis)}</div>` : ''}${a.vitals && a.status === 'Checked in' && canVitals() ? `<div class="sub vit">Vitals: ${esc(vitalsLine(a.vitals))} <span class="muted">(${esc(a.vitals.takenBy)}, ${esc(a.vitals.takenAt)})</span></div>` : ''}<div class="sub">${a.source === 'Online' ? `Booked online ${fmtDate(a.bookedAt || a.date)}${a.approvedBy ? `, approved by ${esc(a.approvedBy)}` : a.status === 'Awaiting approval' ? ', awaiting approval' : ''}` : `Booked ${fmtDate(a.bookedAt || a.date)} by ${esc(a.bookedBy || 'front desk')}`}</div>`,
     `${pill(a.status)}${a.status === 'Scheduled' && a.confirmed ? ` <span class="tick" title="Confirmed by patient">${ICON.check}</span>` : ''}`, apptActions(a)]; });
   const summary = `${plural(rows.length, 'appointment')}` + (rows.length ? `, ${rows.filter(a => a.status === 'Completed').length} completed` : '');
   return toolbar + strip + duty + pendHtml + wlHtml + panel(`${fmtDay(d)} <span class="muted" style="font-weight:400">${summary}</span>`, table(cols, body, { empty: `No appointments on this day. <a onclick="openApptModal({date:'${d}'})">Book one</a>.` }), '', true);
@@ -1227,12 +1231,22 @@ function apptActions(a){
   const b = []; const past = a.date < TODAY_ISO;
   if (a.status === 'Awaiting approval'){ b.push(btn('Approve', `approveOnline(${a.id})`, 'primary'), btn('Decline', `declineOnline(${a.id})`, 'danger'), btn('Edit', `openApptModal({id:${a.id}})`, 'ghost')); }
   else if (a.status === 'Scheduled'){ if (!past) b.push(btn('Check in', `setApptStatus(${a.id},'Checked in')`)); if (a.date <= TODAY_ISO) b.push(btn('No show', `setApptStatus(${a.id},'No show')`, 'ghost')); if (can('messages') && !state.messages.some(m => m.ref === `appt:${a.id}` && m.type === 'Reminder')) b.push(btn('Remind', `sendReminders_one(${a.id})`, 'ghost')); b.push(btn('Edit', `openApptModal({id:${a.id}})`, 'ghost'), btn('Cancel', `setApptStatus(${a.id},'Cancelled')`, 'danger')); }
-  else if (a.status === 'Checked in'){ if (canClinical()) b.push(btn('Consult', `openConsult(${a.id})`, 'primary'), btn('Complete without record', `completeAppt(${a.id})`, 'ghost')); else b.push(btn('Complete visit', `completeAppt(${a.id})`, 'primary')); b.push(btn('No show', `setApptStatus(${a.id},'No show')`, 'ghost')); }
+  else if (a.status === 'Checked in'){ if (canClinical()) b.push(btn('Consult', `openConsult(${a.id})`, 'primary'), btn('Complete without record', `completeAppt(${a.id})`, 'ghost')); else { if (canVitals()) b.push(btn(a.vitals ? 'Edit vitals' : 'Record vitals', `openVitalsModal(${a.id})`, a.vitals ? 'ghost' : 'primary')); if (can('billing')) b.push(btn('Complete visit', `completeAppt(${a.id})`, a.vitals || !canVitals() ? 'primary' : '')); } b.push(btn('No show', `setApptStatus(${a.id},'No show')`, 'ghost')); }
   else if (a.status === 'Completed'){ const inv = invoiceFor(a.id); if (canClinical()) b.push(btn(a.record ? 'Record' : 'Add record', `openConsult(${a.id})`, a.record ? 'ghost' : '')); b.push(inv ? btn(`Invoice ${inv.number}`, `openInvoice(${inv.id})`, 'ghost') : btn('Create invoice', `openInvoiceModal({appointmentId:${a.id}})`)); }
   else if (a.status === 'Cancelled' || a.status === 'No show'){ b.push(btn('Rebook', `openApptModal({patientId:${a.patientId},doctorId:${a.doctorId}})`, 'ghost')); }
   return `<div class="acts">${b.join('')}</div>`;
 }
 function shiftApptDate(n){ go('appointments', { apptDate: iso(addDays(fromISO(ui.apptDate), n)) }); }
+const vitalsLine = v => v ? [v.bp && `BP ${v.bp}`, v.pulse && `pulse ${v.pulse}`, v.temp && `${v.temp} °F`, v.spo2 && `SpO2 ${v.spo2}%`, v.weight && `${v.weight} kg`].filter(Boolean).join(', ') : '';
+function openVitalsModal(id){
+  const a = byId(state.appointments, id), p = byId(state.patients, a.patientId), v = a.vitals || {};
+  const vit = (n, label, val, ph, hint) => field(label, `<input class="input" name="${n}" value="${esc(val ?? '')}" placeholder="${ph}" inputmode="decimal">`) ;
+  openModal({ title: `Vitals: ${esc(p.name)}`, body: `<p class="muted">${esc(a.token || '')} ${a.token ? ', ' : ''}${fmtTime(a.time)} with ${esc(dname(a.doctorId))}. ${v.takenBy ? `Last taken by ${esc(v.takenBy)} at ${esc(v.takenAt)}.` : 'Taken while the patient waits; the doctor sees these on the consultation screen.'}</p><div class="form-grid">${vit('bp', 'Blood pressure', v.bp, '120/80')}${vit('pulse', 'Pulse, per minute', v.pulse, '72')}${vit('temp', 'Temperature, °F', v.temp, '98.6')}${vit('spo2', 'SpO2, %', v.spo2, '98')}${vit('weight', 'Weight, kg', v.weight, '70')}${vit('height', 'Height, cm', v.height, '165')}${field('Note for the doctor', inp('note', v.note || '', 'placeholder="e.g. Says she has not eaten today"'), 'span2')}</div>`, submitLabel: 'Save vitals', onSubmit: d => {
+    const clean = k => String(d[k] || '').trim(); if (!['bp', 'pulse', 'temp', 'spo2', 'weight', 'height'].some(k => clean(k))){ modalError('Enter at least one reading.'); return false; }
+    a.vitals = { bp: clean('bp'), pulse: clean('pulse'), temp: clean('temp'), spo2: clean('spo2'), weight: clean('weight'), height: clean('height'), note: clean('note'), takenBy: currentUser().name, takenAt: new Date().toTimeString().slice(0, 5) };
+    log(`Vitals recorded for ${p.name}: ${vitalsLine(a.vitals)}`, 'appointments'); toast(`Vitals saved for ${p.name}`); render();
+  } });
+}
 
 /* ----- Patients ----- */
 function renderPatients(){
@@ -1425,7 +1439,7 @@ function openInvoiceModal(o = {}){
   const patientId = a?.patientId ?? o.patientId ?? '';
   const doctorId = a?.doctorId ?? o.doctorId ?? '';
   const items = a ? [{ desc: 'Consultation', qty: 1, price: byId(state.doctors, a.doctorId).fee }] : [{ desc: 'Consultation', qty: 1, price: '' }];
-  if (a?.record){ for (const n of [...a.record.procedures, ...a.record.tests]){ const svc = state.services.find(x => x.name.toLowerCase() === n.toLowerCase()); if (svc) items.push({ desc: svc.name, qty: 1, price: svc.price }); } if (a.record.medications.length) items.push({ desc: 'Medicines', qty: 1, price: '' }); }
+  if (a?.record){ for (const n of [...a.record.procedures, ...a.record.tests]){ const svc = state.services.find(x => x.name.toLowerCase() === n.toLowerCase()); if (svc) items.push({ desc: svc.name, qty: 1, price: svc.price }); } const unmatched = []; for (const m of a.record.medications){ const it = stockItemFor(m.name); if (it) items.push({ desc: it.name, qty: 1, price: sellPrice(it) }); else unmatched.push(m.name); } if (unmatched.length) items.push({ desc: unmatched.length === a.record.medications.length ? 'Medicines' : `Medicines (${unmatched.join(', ')})`, qty: 1, price: '' }); }
   const body = `<div class="form-grid three">
     ${field('Patient', patientPicker('patientQ', patientId))}
     ${field('Doctor', `<select class="input" name="doctorId" onchange="invDoctorChanged()">${opts(state.doctors, doctorId, { empty: 'Not applicable' })}</select>`)}
@@ -1446,7 +1460,7 @@ function openInvoiceModal(o = {}){
     const inv = { id: uid(), number: nextInvoiceNumber(), patientId: pt.id, doctorId: +d.doctorId || null, appointmentId: +d.appointmentId || null, date: d.date, items: lines, discount: +d.discount || 0, taxRate: +d.taxRate || 0, paid: 0, payments: [] };
     if (d.payment === 'paid'){ const t = invTotal(inv); inv.paid = t; inv.payments.push({ date: d.date, amount: t, method: d.method }); }
     state.invoices.push(inv);
-    const short = []; for (const l of lines){ const it = state.inventory.find(x => x.name.toLowerCase() === l.desc.toLowerCase()); if (it){ const got = deductStock(it, l.qty, `Billed on ${inv.number}`); if (got < l.qty) short.push(`${it.name} (${got} of ${l.qty} in stock)`); } }
+    const short = []; for (const l of lines){ const it = stockItemFor(l.desc); if (it){ const got = deductStock(it, l.qty, `Billed on ${inv.number}`); if (got < l.qty) short.push(`${it.name} (${got} of ${l.qty} in stock)`); } }
     log(`Invoice ${inv.number} created for ${pname(inv.patientId)} (${money(invTotal(inv))})`); toast(short.length ? `Invoice ${inv.number} saved. Stock was short for ${short.join(', ')}` : `Invoice ${inv.number} saved`, short.length ? 'warn' : '');
     render(); openInvoice(inv.id);
   } });
@@ -1454,7 +1468,10 @@ function openInvoiceModal(o = {}){
 }
 const invRow = it => `<tr><td data-h="Service"><input class="input" list="svcList" name="item_desc[]" value="${esc(it.desc)}" placeholder="Type or pick a service" onchange="invServiceChanged(this)"></td><td data-h="Qty"><input class="input" type="number" name="item_qty[]" min="1" value="${it.qty}" oninput="recalcInvoice()"></td><td data-h="Price"><input class="input" type="number" name="item_price[]" min="0" value="${it.price}" oninput="recalcInvoice()"></td><td class="num" data-h="Amount" data-amt>0</td><td><button type="button" class="btn btn-sm btn-ghost" aria-label="Remove line" onclick="this.closest('tr').remove();recalcInvoice()">${ICON.x}</button></td></tr>`;
 function addInvRow(){ $('#invItems').insertAdjacentHTML('beforeend', invRow({ desc: '', qty: 1, price: '' })); $('#invItems tr:last-child input').focus(); }
-function invServiceChanged(el){ const s = state.services.find(x => x.name.toLowerCase() === el.value.trim().toLowerCase()); const price = el.closest('tr').querySelector('[name="item_price[]"]'); if (s){ if (s.name === 'Consultation'){ const doc = byId(state.doctors, $('#modalForm [name=doctorId]').value); price.value = doc ? doc.fee : ''; } else if (s.price) price.value = s.price; } else { const it = state.inventory.find(x => x.name.toLowerCase() === el.value.trim().toLowerCase()); if (it) price.value = Math.round(it.unitCost * 1.25); } recalcInvoice(); }
+const normName = n => String(n || '').toLowerCase().replace(/[\s\-]+/g, '');
+const stockItemFor = name => { const k = normName(name); return k ? state.inventory.find(x => normName(x.name) === k) || null : null; };
+const sellPrice = it => Math.round(it.unitCost * 1.25);
+function invServiceChanged(el){ const s = state.services.find(x => x.name.toLowerCase() === el.value.trim().toLowerCase()); const price = el.closest('tr').querySelector('[name="item_price[]"]'); if (s){ if (s.name === 'Consultation'){ const doc = byId(state.doctors, $('#modalForm [name=doctorId]').value); price.value = doc ? doc.fee : ''; } else if (s.price) price.value = s.price; } else { const it = stockItemFor(el.value); if (it) price.value = sellPrice(it); } recalcInvoice(); }
 function invDoctorChanged(){ const doc = byId(state.doctors, $('#modalForm [name=doctorId]').value); if (!doc) return; $('#invItems').querySelectorAll('tr').forEach(tr => { if (tr.querySelector('[name="item_desc[]"]').value.trim().toLowerCase() === 'consultation') tr.querySelector('[name="item_price[]"]').value = doc.fee; }); recalcInvoice(); }
 function recalcInvoice(){
   const f = $('#modalForm'); if (!f || !$('#invItems')) return; let sub = 0;
@@ -1857,7 +1874,7 @@ const consultResults = (patientId, exceptAppt) => state.labOrders.filter(o => o.
 // Consultation screen: this visit's record on the left, patient summary and full history on the right.
 function openConsult(id){
   const a = byId(state.appointments, id); if (!a) return;
-  const p = byId(state.patients, a.patientId), doc = byId(state.doctors, a.doctorId), r = a.record || {}, v = r.vitals || {};
+  const p = byId(state.patients, a.patientId), doc = byId(state.doctors, a.doctorId), r = a.record || {}, pre = !a.record && a.vitals ? a.vitals : null, v = r.vitals || pre || {};
   const past = state.appointments.filter(x => x.patientId === p.id && x.id !== a.id && (x.date + x.time) < (a.date + a.time) && x.status !== 'Cancelled').sort(byDateDesc);
   const done = a.status === 'Completed';
   const vit = (n, label, val, ph) => `<div class="field"><label>${label}</label><input class="input" name="${n}" value="${esc(val ?? '')}" placeholder="${ph}"></div>`;
@@ -1866,7 +1883,7 @@ function openConsult(id){
   if (canClinical()) state.labOrders.filter(o => o.patientId === p.id && o.status === 'Result ready' && !o.seen).forEach(o => { o.seen = true; });
   const body = `<input type="hidden" name="apptRef" value="${a.id}"><input type="hidden" name="doctorRef" value="${doc.id}"><div class="consult"><div class="c-main">
     <div class="tpl-row"><select class="input" name="templateSel" onchange="applyTemplate(this.value)" aria-label="Apply a template">${templateOptions(doc)}</select><input class="input" name="favName" placeholder="Name this prescription to save it" aria-label="Favourite name">${btn('Save as favourite', 'saveFavourite()', 'ghost')}</div>
-    <div class="vitals">${vit('bp', 'BP', v.bp, '120/80')}${vit('pulse', 'Pulse', v.pulse, '72')}${vit('temp', 'Temp °F', v.temp, '98.6')}${vit('spo2', 'SpO2 %', v.spo2, '98')}${vit('weight', 'Weight kg', v.weight, '70')}</div>
+    <div class="vitals">${vit('bp', 'BP', v.bp, '120/80')}${vit('pulse', 'Pulse', v.pulse, '72')}${vit('temp', 'Temp °F', v.temp, '98.6')}${vit('spo2', 'SpO2 %', v.spo2, '98')}${vit('weight', 'Weight kg', v.weight, '70')}</div>${pre ? `<div class="hint">Vitals taken by ${esc(pre.takenBy)} at ${esc(pre.takenAt)} while the patient waited${pre.height ? `, height ${esc(pre.height)} cm` : ''}${pre.note ? `. Note: ${esc(pre.note)}` : ''}. Edit if you re-check them.</div>` : ''}
     <div class="form-grid" style="margin-top:12px">
       ${field('Presenting complaint', `<textarea class="input" name="complaint" rows="2">${esc(r.complaint ?? a.reason)}</textarea>`, 'span2')}
       ${field('Examination findings', `<textarea class="input" name="examination" rows="2" placeholder="What you observed">${esc(r.examination || '')}</textarea>`, 'span2')}
@@ -1900,7 +1917,7 @@ function saveRecord(d, form, id){
   const meds = [...form.querySelectorAll('.med-row')].map(r => ({ name: fld(r, 'med_name').value.trim(), dose: fld(r, 'med_dose').value.trim(), freq: fld(r, 'med_freq').value.trim(), duration: fld(r, 'med_dur').value.trim(), note: fld(r, 'med_note').value.trim() })).filter(m => m.name);
   const alerts = computeAlerts(p, meds.map(m => m.name));
   if (alerts.some(x => x.level === 'allergy') && !d.ackAlerts){ modalError('Review the allergy alert and tick the acknowledgement before saving.'); checkAlerts(); return false; }
-  a.record = { vitals: { bp: d.bp.trim(), pulse: d.pulse.trim(), temp: d.temp.trim(), spo2: d.spo2.trim(), weight: d.weight.trim() }, complaint: d.complaint.trim(), examination: d.examination.trim(), diagnosis: d.diagnosis.trim(), medications: meds, procedures: splitList(d.procedures), tests: splitList(d.tests), advice: d.advice.trim(), followUp: d.followUp, recordedBy: currentUser().name, recordedAt: new Date().toISOString(), alertsAcknowledged: alerts.length ? alerts.map(x => x.text) : [] };
+  a.record = { vitals: { bp: d.bp.trim(), pulse: d.pulse.trim(), temp: d.temp.trim(), spo2: d.spo2.trim(), weight: d.weight.trim(), height: a.vitals?.height || '', takenBy: a.vitals && [a.vitals.bp, a.vitals.pulse, a.vitals.temp, a.vitals.spo2, a.vitals.weight].join() === [d.bp, d.pulse, d.temp, d.spo2, d.weight].map(x => x.trim()).join() ? a.vitals.takenBy : currentUser().name }, complaint: d.complaint.trim(), examination: d.examination.trim(), diagnosis: d.diagnosis.trim(), medications: meds, procedures: splitList(d.procedures), tests: splitList(d.tests), advice: d.advice.trim(), followUp: d.followUp, recordedBy: currentUser().name, recordedAt: new Date().toISOString(), alertsAcknowledged: alerts.length ? alerts.map(x => x.text) : [] };
   syncLabOrders(a);
   if (a.record.followUp && state.settings.messaging.followUpReminders && !state.messages.some(m => m.ref === `fu:${a.id}`)) sendMessage({ patientId: p.id, type: 'Follow-up', text: fillTemplate(state.settings.messaging.templates.followUp, msgVars(a, { date: fmtDate(a.record.followUp) })), ref: `fu:${a.id}`, when: iso(addDays(fromISO(a.record.followUp), -1)), silent: true });
   log(`${currentUser().name} saved a visit record for ${p.name}: ${a.record.diagnosis}${alerts.length ? ' (alerts acknowledged)' : ''}`);
@@ -1931,12 +1948,13 @@ function openPrescription(id){
 /* ---------- 4c. Phase 2: roles, audit, messaging, online booking, queue, payment links, refunds, backup ---------- */
 const ALL_ROUTES = ['dashboard', 'appointments', 'patients', 'messages', 'doctors', 'specialties', 'lab', 'billing', 'expenses', 'reports', 'inventory', 'staff', 'audit', 'settings'];
 const HIDDEN_ROUTES = ['portal', 'queue'];
-const ROLE_FLAGS = [['clinical', 'See clinical records'], ['finance', 'See money figures'], ['stock', 'Manage stock and purchasing'], ['manage', 'Administer doctors, approvals, settings']];
+const ROLE_FLAGS = [['clinical', 'See clinical records'], ['vitals', 'Record vitals for waiting patients'], ['finance', 'See money figures'], ['stock', 'Manage stock and purchasing'], ['manage', 'Administer doctors, approvals, settings']];
 function seedRoles(){
   const R = (name, perms, flags, builtIn = true) => ({ name, perms, flags, builtIn });
   return [
-    R('Admin', ALL_ROUTES.slice(), { clinical: true, finance: true, stock: true, manage: true }),
-    R('Doctor', ['dashboard', 'appointments', 'patients', 'doctors', 'lab', 'inventory'], { clinical: true }),
+    R('Admin', ALL_ROUTES.slice(), { clinical: true, vitals: true, finance: true, stock: true, manage: true }),
+    R('Doctor', ['dashboard', 'appointments', 'patients', 'doctors', 'lab', 'inventory'], { clinical: true, vitals: true }),
+    R('Nurse', ['dashboard', 'appointments', 'patients', 'lab'], { vitals: true }, false),
     R('Receptionist', ['dashboard', 'appointments', 'patients', 'messages', 'doctors', 'billing'], {}),
     R('Accountant', ['dashboard', 'billing', 'expenses', 'reports', 'inventory'], { finance: true, stock: true }),
     R('Lab technician', ['dashboard', 'lab', 'inventory'], { stock: true }, false),
@@ -1946,6 +1964,7 @@ const roleOf = u => state.roles.find(r => r.name === u.role) || state.roles[0];
 const hasFlag = f => !!roleOf(currentUser()).flags[f];
 const isAdmin = () => hasFlag('manage');
 const canClinical = () => hasFlag('clinical');
+const canVitals = () => hasFlag('vitals') || hasFlag('clinical');
 const canManageStock = () => hasFlag('stock');
 const can = route => HIDDEN_ROUTES.includes(route) || roleOf(currentUser()).perms.includes(route);
 
