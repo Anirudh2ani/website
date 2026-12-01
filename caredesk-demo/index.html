@@ -920,6 +920,108 @@ body{background:var(--canvas)}.app{grid-template-columns:224px minmax(0,1fr)}.ma
 .plan-estimate>div{display:flex;align-items:center;gap:8px;color:#265840;font-weight:650}.plan-estimate strong{font-size:1.35rem;line-height:1.2}
 .plan-estimate p{margin:5px 0 0;font-size:.87rem;color:#47674f}
 
+
+.own-page{max-width:1450px;margin:auto}.own-head,.own-block-head,.own-actions,.own-item{display:flex;align-items:center;justify-content:space-between;gap:12px}.own-head{align-items:flex-end;flex-wrap:wrap;margin-bottom:21px}.own-eyebrow,.own-stat small,.own-block-head small{font-size:.8rem;color:#587168}.own-head h2{font-size:clamp(1.9rem,3.3vw,2.65rem);line-height:1.12;letter-spacing:-.055em;margin:6px 0}.own-head p{margin:0;font-size:1rem;color:#49685b}.own-head label,.cd-branch span{display:grid;gap:3px;font-size:.8rem;color:#4f695e}.own-head select{min-width:145px}
+.own-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.own-stat,.own-block{background:#fff;border:1px solid #dbe5df;border-radius:13px}
+.own-stat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px}.own-stat span{font-size:.88rem;color:#39594c}.own-stat strong{font-size:clamp(1.45rem,2.4vw,2rem);letter-spacing:-.04em}
+.own-block{margin:0 0 17px;overflow:hidden;padding:19px 21px}.own-block h3{margin:0;font-size:1.16rem;letter-spacing:-.025em}.own-block-head{margin-bottom:13px;flex-wrap:wrap}.own-scroll{overflow-x:auto}
+.own-table{width:100%;border-collapse:collapse;font-size:.88rem}.own-table td,.own-table th{padding:13px 7px;text-align:left;border-top:1px solid #e4eae7;white-space:nowrap}.own-table thead th{font-weight:550;color:#5d7368;background:#f6f9f7;font-size:.82rem}
+.own-link{border:0;background:transparent;color:#106444;cursor:pointer;padding:4px 0;font-size:.87rem;font-weight:650}.own-link:hover{text-decoration:underline}.own-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.own-recovery{background:#154e40;color:#fff;border-color:#154e40}.own-recovery small,.own-recovery span{color:#c9e1d2}
+.own-track{display:flex;gap:22px;flex-wrap:wrap}.own-track div,.own-revenue,.own-session{display:grid;gap:2px}.own-track strong{font-size:1.55rem}.own-track span,.own-revenue span,.own-session small{font-size:.83rem}
+.own-revenue{padding:13px 0;margin-top:12px;border-top:1px solid #497366}.own-revenue strong{font-size:1.45rem}.own-recovery .btn{background:#e2f6e9;color:#174432;border:0}
+.own-item{padding:13px 0;border-bottom:1px solid #e7eee8}.own-actions{justify-content:flex-start;flex-wrap:wrap;margin-top:15px}.own-insight{padding:14px;background:#edf6ef;border-radius:9px;margin-bottom:14px}.own-insight p{margin:5px 0 0}.own-check{display:flex;align-items:center;gap:9px;margin:12px}.own-session{min-width:107px;margin-bottom:5px}.cd-branch{cursor:pointer}.cd-branch select{border:0;background:transparent;font:650 .9rem var(--font);color:#164e35;padding:0;max-width:145px}
+@media(max-width:1000px){.own-stats{grid-template-columns:1fr 1fr}.own-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.own-block{padding:15px}.own-stats{gap:7px}.own-stat{padding:13px}.own-head h2{font-size:1.95rem}.own-track{gap:15px}}
+
+.rc-work{max-width:1460px;margin:0 auto;color:#173e35}.rc-work header h2{font-size:clamp(1.85rem,3vw,2.4rem);font-weight:650;letter-spacing:-.045em;margin:0}.rc-work p{font-size:.95rem;color:#506a61;margin:6px 0 12px;line-height:1.55}
+.rc-metrics{display:flex;flex-wrap:wrap;gap:10px;margin:19px 0}.rc-metric,.rc-panel{border:1px solid #d9e5dd;border-radius:13px;background:#fff}
+.rc-metric{padding:14px 18px;min-width:140px;flex:1}.rc-metric span,.rc-label{display:block;color:#537265;font-size:.82rem;font-weight:600}.rc-metric strong{display:block;font-size:1.56rem;letter-spacing:-.04em;margin-top:3px}
+.rc-grid{display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,1.6fr);gap:15px}
+.rc-panel{padding:18px 20px;align-self:start}.rc-panel h3,.rc-dialog h4{margin:0 0 5px;font-size:1.17rem;letter-spacing:-.025em}.rc-detail>h3{margin-top:5px;font-size:1.38rem}
+.rc-case{cursor:pointer;background:white;border:1px solid #dbe5de;border-radius:8px;text-align:left;display:grid;gap:4px;width:100%;padding:11px 12px;margin-top:9px;color:inherit}
+.rc-case[aria-pressed=true]{background:#eef7f0;border-color:#73a78e}.rc-case:hover{border-color:#6c9b7f}.rc-case span,.rc-case small,.rc-dialog small,.rc-log span{font-size:.83rem;color:#566d60}
+.rc-case small{color:#275f47}.rc-dialog{background:#f4f8f5;border:1px solid #dce8df;border-radius:10px;padding:15px 17px;margin:17px 0}
+.rc-dialog h4{margin-top:5px}.rc-acts{display:flex;gap:8px;flex-wrap:wrap}.rc-btn{cursor:pointer;background:#fff;border:1px solid #cbded0;border-radius:7px;padding:7px 11px;font-size:.87rem;font-weight:600;color:#23573e}.rc-btn:hover{border-color:#658b73}
+.rc-btn.rc-primary{background:#196548;border-color:#196548;color:#fff}.rc-dialog small{display:flex;align-items:center;gap:6px;margin-top:12px}.rc-dialog small svg{flex-shrink:0}
+.rc-log summary{cursor:pointer;font-weight:650;font-size:.94rem}.rc-log ol{padding:0 0 0 12px;margin:12px 0 2px 5px;border-left:1px solid #cbdfcf;list-style:none}
+.rc-log li{position:relative;padding:2px 0 8px 5px;display:grid;gap:1px}.rc-log li:before{content:'';position:absolute;left:-16px;top:8px;background:#5e9174;border:2px solid white;box-sizing:content-box;width:5px;height:5px;border-radius:50%}
+@media(max-width:780px){.rc-grid{grid-template-columns:1fr}.rc-metric{min-width:120px}.rc-panel{padding:14px 15px}}
+
+.ct-work { color:#143a33; max-width:90rem; }
+.ct-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 1rem; }
+.ct-head h2 { font-size:1.35rem; margin:0 0 .25rem; letter-spacing:-.03em; }
+.ct-head p,.ct-muted,.ct-compose small,.ct-meta>span:last-child { color:#536963; }
+.ct-head p,.ct-muted { margin:0; font-size:.94rem; }
+.ct-head select { max-width:11rem; }
+.ct-panel { border:1px solid #dbe5df; border-radius:14px; background:white; overflow:hidden; }
+.ct-tabs,.ct-actions,.ct-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
+.ct-tabs { padding:.8rem 1rem; border-bottom:1px solid #e0e9e3; }
+.ct-tab,.ct-btn { border:1px solid #cedbd5; border-radius:7px; padding:.45rem .75rem; color:#285a4c; background:white; cursor:pointer; font:inherit; font-size:.9rem; font-weight:600; }
+.ct-tab { border:0; background:transparent; }
+.ct-tab[aria-pressed=true] { background:#e5f1e9; color:#225e45; }
+.ct-tab small { margin-left:.25rem; font-size:.8rem; }
+.ct-primary { color:#fff; background:#165d4b; border-color:#165d4b; }
+.ct-btn:hover:not(.ct-primary),.ct-thread:hover { background:#f5f8f5; }
+.ct-thread { border:0; background:white; display:flex; align-items:center; gap:.85rem; width:100%; text-align:left; cursor:pointer; padding:.95rem 1.2rem; font:inherit; color:inherit; }
+.ct-thread + .ct-thread { border-top:1px solid #edf1ee; }
+.ct-monogram { display:grid; place-items:center; width:2.5rem; height:2.5rem; flex:none; border-radius:10px; background:#eef4ed; color:#33654d; font-weight:650; }
+.ct-thread-body { display:grid; min-width:0; flex:1; gap:.15rem; }
+.ct-thread-body>span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#4a6058; font-size:.93rem; }
+.ct-thread-body small,.ct-target small { color:#65786f; font-size:.8rem; }
+.ct-tag { padding:.22rem .5rem; background:#eaf2ef; color:#356354; border-radius:30px; font-size:.8rem; font-weight:600; }
+.ct-warm { background:#faeedb; color:#76531b; }
+.ct-empty { padding:2.8rem 1rem; text-align:center; color:#5b7067; }
+.ct-page,.ct-page>div { display:flex; align-items:center; justify-content:space-between; gap:.4rem; }
+.ct-page { padding:.75rem 1rem; border-top:1px solid #e5ebe7; color:#52665a; }
+.ct-meta { margin-bottom:.85rem; }
+.ct-log { max-height:20rem; overflow:auto; display:flex; flex-direction:column; gap:.45rem; background:#f6f8f5; padding:.75rem; border-radius:9px; }
+.ct-bubble { width:fit-content; max-width:86%; background:#fff; border:1px solid #e2e9e3; border-radius:9px; padding:.5rem .7rem; }
+.ct-bubble small { font-size:.77rem; color:#52645b; }
+.ct-bubble p { margin:.14rem 0 0; overflow-wrap:anywhere; }
+.ct-bubble.ct-out { align-self:flex-end; background:#e1efe5; }
+.ct-bubble.ct-note { background:transparent; border:0; }
+.ct-form { display:grid; grid-template-columns:1fr 1fr; gap:.65rem; margin:.8rem 0; }
+.ct-field { display:grid; gap:.35rem; min-width:0; margin:.3rem 0; }
+.ct-field>span { font-weight:600; }
+.ct-form .ct-field { margin:0; }
+.ct-actions { margin:.75rem 0; }
+.ct-compose { margin-top:1rem; padding-top:.75rem; border-top:1px solid #e2e9e3; }
+.ct-compose>div { display:flex; align-items:center; justify-content:space-between; }
+.ct-compose .ct-muted { margin:.5rem 0; }
+.ct-compose small { display:block; margin-top:.35rem; }
+.ct-note { background:#f1f6f0; border-radius:6px; padding:.7rem; margin:.65rem 0; }
+.ct-check { display:flex; align-items:flex-start; gap:.45rem; margin:.75rem 0; }
+.ct-check input { margin-top:.25rem; }
+.ct-target { white-space:nowrap; display:grid; gap:.1rem; }
+.ct-detail h3 { margin:.5rem 0 .15rem; }
+@media(max-width:600px) {
+  .ct-head { align-items:flex-start; }
+  .ct-head h2 { font-size:1.13rem; }
+  .ct-head .ct-btn { white-space:nowrap; }
+  .ct-tabs,.ct-thread { padding:.65rem .7rem; }
+  .ct-tab { font-size:.8rem; padding:.35rem; }
+  .ct-thread { gap:.45rem; }
+  .ct-monogram { width:1.9rem; height:1.9rem; font-size:.8rem; }
+  .ct-tag { font-size:.72rem; }
+  .ct-form { grid-template-columns:1fr; }
+}
+
+.desk-wrap{display:grid;gap:17px;max-width:1180px;margin:0 auto 24px;color:#162f2a}
+.desk-head,.desk-line,.desk-review,.desk-actions,.desk-voice-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.desk-head,.desk-review{justify-content:space-between}
+.desk-head h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em;line-height:1.12;margin:0}
+.desk-wrap p,.desk-hint{font-size:14px;line-height:1.55;color:#51675f;margin:6px 0 0}
+.desk-btn{border:1px solid #bfcfc5;background:white;color:#194d3c;border-radius:8px;min-height:37px;padding:7px 12px;font:600 14px/1.35 inherit;font-family:inherit;cursor:pointer;font-weight:600}
+.desk-btn:hover{background:#ecf5ee}.desk-btn.primary{background:#13634d;border-color:#13634d;color:white}.desk-btn.primary:hover{background:#0c503d}
+.desk-stats{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:8px}
+.desk-stats>div,.desk-panel,.desk-review{padding:16px 18px;border:1px solid #dbe4dc;border-radius:14px;background:white}
+.desk-stats dt{font-size:14px;color:#52675b}.desk-stats dd{margin:8px 0 0;font-size:clamp(20px,2.5vw,28px);font-weight:640;font-variant-numeric:tabular-nums}
+.desk-panel h3,.desk-review h3{margin:0 0 10px;font-size:19px;letter-spacing:-.025em}.desk-panel summary{font-size:16px;cursor:pointer;font-weight:600}.desk-panel h3 span,.desk-tag{font-size:12px;font-weight:600;background:#eaf3ec;border-radius:6px;padding:4px 8px;color:#27513d}
+.desk-over{max-width:100%;overflow-x:auto}.desk-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.desk-table th,.desk-table td{border-bottom:1px solid #e1e9e2;padding:11px 8px;vertical-align:middle}.desk-table th{font-size:13px;font-weight:550;color:#4d6157}.desk-table td small,.desk-line small,.desk-review small{display:block;font-size:13px;color:#52675b}.desk-line{border-top:1px solid #e0e8e1;padding:12px 0}.desk-line>:first-child{margin-right:auto}
+.desk-actions{margin-top:12px}.desk-hint:empty,.desk-feedback:empty{display:none}.desk-voice-controls label,.desk-command{display:grid;gap:6px;font-size:14px;font-weight:600}.desk-voice-controls{align-items:flex-end}.desk-command{margin-top:16px}.desk-command textarea{min-height:95px;resize:vertical;background:#f9fbf8;color:#172d24;border:1px solid #c5d4c8;border-radius:9px;padding:12px 14px;font:inherit}
+.desk-feedback{font-size:14px;margin-top:12px;color:#375d48}.desk-review{background:#edf6ee;margin-top:16px}.desk-review h3{margin:4px 0}.desk-review p{margin:0;overflow-wrap:anywhere}.desk-tag{white-space:nowrap}
+@media(max-width:650px){.desk-wrap{min-width:0}.desk-panel{padding:14px;min-width:0}.desk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-head{align-items:flex-start}.desk-line{gap:7px}.desk-table th,.desk-table td{padding:9px 5px}.desk-actions{gap:7px}.desk-review{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -1319,13 +1421,14 @@ function seedActivity(){
 /* ---------- 2. State and queries ---------- */
 let state = {};
 function seedAll(empty = false){
+  branchMaster=null; branchViews.clear(); ui.userId=null;
   _seed = 20260831; _id = 1000;
   state = { settings: seedSettings(), specialties: seedSpecialties(), services: seedServices(), roles: seedRoles(), users: seedUsers(), invoiceSeq: 0, creditSeq: 0, poSeq: 0, movements: [], waitlist: [] };
   state.doctors = seedDoctors(state.specialties);
   state.staff = seedStaff();
   state.inventory = seedInventory(); seedBatches();
   state.templates = seedTemplates();
-  if (empty){ state.patients = []; state.appointments = []; state.invoices = []; state.expenses = []; state.activity = []; state.messages = []; state.labOrders = []; state.files = []; state.purchaseOrders = []; return; }
+  if (empty){ state.patients = []; state.appointments = []; state.invoices = []; state.expenses = []; state.activity = []; state.messages = []; state.labOrders = []; state.files = []; state.purchaseOrders = []; branchInstall(state,false); return; }
   state.patients = seedPatients(320);
   state.appointments = seedAppointments();
   state.invoices = seedInvoices();
@@ -1336,6 +1439,7 @@ function seedAll(empty = false){
   state.files = seedFiles();
   state.purchaseOrders = seedPurchaseOrders();
   state.activity = seedActivity();
+  branchInstall(state,true);
 }
 
 const invSubtotal = inv => sum(inv.items.map(i => (Number(i.qty) || 0) * (Number(i.price) || 0)));
@@ -1350,7 +1454,7 @@ const specOf = doc => byId(state.specialties, doc.specialtyId);
 const apptsOn = d => state.appointments.filter(a => a.date === d);
 const inMonth = (d, key) => d.startsWith(key);
 const billedIn = key => sum(state.invoices.filter(i => inMonth(i.date, key)).map(invTotal));
-const collectedIn = key => sum(state.invoices.flatMap(i => i.payments).filter(p => inMonth(p.date, key)).map(p => p.amount));
+const collectedIn = key => sum(clinicCashEntries().filter(p => inMonth(p.date, key)).map(p => p.amount));
 const expensesIn = key => sum(state.expenses.filter(e => inMonth(e.date, key) && expenseCounts(e)).map(e => e.amount));
 const patientsSorted = () => state.patients.slice().sort((a, b) => a.name.localeCompare(b.name));
 const activeDoctors = () => state.doctors.filter(d => docStatus(d) === 'Active');
@@ -1650,7 +1754,7 @@ function openPatientModal(id){
   openModal({ title: p ? 'Edit patient' : 'Add patient', body, submitLabel: p ? 'Save changes' : 'Add patient', onSubmit: d => {
     const data = { name: d.name.trim(), gender: d.gender, dob: d.dob, bloodGroup: d.bloodGroup, phone: d.phone.trim(), email: d.email.trim(), address: d.address.trim(), allergies: d.allergies.trim(), consent: { whatsapp: !!d.cWa, sms: !!d.cSms } };
     if (p){ Object.assign(p, data); log(`${p.name}'s details updated`); toast('Patient updated'); render(); }
-    else { const np = { id: uid(), code: `P-${10001 + state.patients.length}`, registered: TODAY_ISO, notes: '', ...data }; state.patients.push(np); log(`New patient registered: ${np.name}`); toast(`${np.name} registered as ${np.code}`); go('patients', { patientQ: '', patientPage: 1 }); openPatient(np.id); }
+    else { const np = { id: uid(), code: nextGroupPatientCode(), registered: TODAY_ISO, notes: '', ...data }; state.patients.push(np); log(`New patient registered: ${np.name}`); toast(`${np.name} registered as ${np.code}`); go('patients', { patientQ: '', patientPage: 1 }); openPatient(np.id); }
   } });
 }
 
@@ -1799,7 +1903,9 @@ function openInvoiceModal(o = {}){
     if (!lines.length){ modalError('Add at least one line item with a description.'); return false; }
     const pt = resolvePatient(d.patientQ); if (!pt){ modalError('Pick a patient from the list.'); return false; }
     const inv = { id: uid(), number: nextInvoiceNumber(), patientId: pt.id, doctorId: +d.doctorId || null, appointmentId: +d.appointmentId || null, date: d.date, items: lines, discount: +d.discount || 0, taxRate: +d.taxRate || 0, paid: 0, payments: [] };
-    if (d.payment === 'paid'){ const t = invTotal(inv); inv.paid = t; inv.payments.push({ date: d.date, amount: t, method: d.method }); }
+    if(a && (pt.id!==a.patientId || +d.doctorId!==a.doctorId)){ modalError('A visit invoice must match its patient and doctor.'); return false; }
+    inv.branchId=a?branchOf(a):branchWriteId(); applyDepositCredits(inv);
+    if (d.payment === 'paid'){ const t=invBalance(inv); if(t>0){inv.paid+=t; inv.payments.push({ date: d.date, amount: t, method: d.method });} }
     state.invoices.push(inv);
     const short = []; for (const l of lines){ const it = stockItemFor(l.desc); if (it){ const got = deductStock(it, l.qty, `Billed on ${inv.number}`); if (got < l.qty) short.push(`${it.name} (${got} of ${l.qty} in stock)`); } }
     log(`Invoice ${inv.number} created for ${pname(inv.patientId)} (${money(invTotal(inv))})`); toast(short.length ? `Invoice ${inv.number} saved. Stock was short for ${short.join(', ')}` : `Invoice ${inv.number} saved`, short.length ? 'warn' : '');
@@ -1832,7 +1938,7 @@ function openInvoice(id){
     <div class="inv-tot"><span>Subtotal</span><span>${money(sub)}</span>${i.discount ? `<span>Discount ${i.discount}%</span><span>-${money(disc)}</span>` : ''}${i.taxRate ? `<span>Tax ${i.taxRate}%</span><span>${money(tax)}</span>` : ''}<span class="big">Total</span><span class="big">${money(invTotal(i))}</span><span>Paid</span><span>${money(i.paid)}</span><span>Balance due</span><span style="${bal ? 'color:var(--red);font-weight:600' : ''}">${money(bal)}</span></div>
     ${i.payments.length ? `<div class="sect"><h4>Payments and refunds</h4>${table([{ h: 'Date' }, { h: 'Method' }, { h: 'Reference' }, { h: 'Amount', num: true }], i.payments.map(x => [fmtDate(x.date), esc(x.method), x.type === 'refund' ? `Credit note ${esc(x.ref)}, ${esc(x.reason)}` : esc(x.ref || ''), x.amount < 0 ? `<span style="color:var(--red)">${money(x.amount)}</span>` : money(x.amount)]))}</div>` : ''}${i.paymentLink ? `<div class="hint">Payment link ${i.paymentLink.status === 'Paid' ? 'paid' : 'sent'} ${fmtDate(i.paymentLink.sentOn)}: ${esc(i.paymentLink.url)}</div>` : ''}</div>`;
   const msgBtns = can('messages') || isAdmin() ? `${btn('Send invoice', `sendInvoiceMsg(${i.id})`, 'ghost')}${bal && (!i.paymentLink || i.paymentLink.status !== 'Sent') ? btn('Send payment link', `sendPaymentLink(${i.id})`, 'ghost') : ''}${bal && i.paymentLink?.status === 'Sent' ? btn('Simulate patient paying the link', `simulateLinkPayment(${i.id})`, 'ghost') : ''}` : '';
-  openModal({ title: 'Invoice', size: 'lg', body, footer: `<div class="left acts"><button type="button" class="btn btn-ghost" onclick="window.print()">${ICON.printer} Print</button>${msgBtns}${i.paid > 0 && (isAdmin() || hasFlag('finance')) ? btn('Refund', `openRefundModal(${i.id})`, 'danger') : ''}</div><button type="button" class="btn" onclick="closeModal()">Close</button>${bal ? `<button type="button" class="btn btn-primary" onclick="openPaymentModal(${i.id})">Record payment</button>` : ''}` });
+  openModal({ title: 'Invoice', size: 'lg', body, footer: `<div class="left acts"><button type="button" class="btn btn-ghost" onclick="window.print()">${ICON.printer} Print</button>${msgBtns}${i.appointmentId && contactCanFollowups() && byId(state.appointments,i.appointmentId)?.record?.followUp ? btn('Book follow-up',`openCheckoutFollowup(${i.appointmentId})`,'ghost') : ''}${i.paid > 0 && (isAdmin() || hasFlag('finance')) ? btn('Refund', `openRefundModal(${i.id})`, 'danger') : ''}</div><button type="button" class="btn" onclick="closeModal()">Close</button>${bal ? `<button type="button" class="btn btn-primary" onclick="openPaymentModal(${i.id})">Record payment</button>` : ''}` });
 }
 function openPaymentModal(id){
   const i = byId(state.invoices, id); const bal = invBalance(i);
@@ -1978,7 +2084,7 @@ function renderReports(){
 function exportReport(){ if (lastCsv) downloadCsv(`${ui.repTab}-${ui.repPeriod}.csv`, lastCsv.headers, lastCsv.rows); }
 function repFinancial(r){
   const inv = state.invoices.filter(i => inRange(i.date, r)), exp = state.expenses.filter(e => inRange(e.date, r) && expenseCounts(e));
-  const pays = state.invoices.flatMap(i => i.payments).filter(p => inRange(p.date, r));
+  const pays = clinicCashEntries().filter(p => inRange(p.date, r));
   const billed = sum(inv.map(invTotal)), collected = sum(pays.map(p => p.amount)), spent = sum(exp.map(e => e.amount)), net = billed - spent;
   const k = kpis([['Billed', money(billed), plural(inv.length, 'invoice')], ['Collected', money(collected), `${pct(collected, billed)}% of billed`], ['Expenses', money(spent), plural(exp.length, 'entry', 'entries')], ['Net', money(net), `${pct(net, billed)}% margin`, net < 0 ? 'red' : 'green'], ['Outstanding from period', money(sum(inv.map(invBalance))), plural(inv.filter(i => invBalance(i) > 0).length, 'open invoice')]], 'k5');
   const b = buckets(r);
@@ -1989,16 +2095,17 @@ function repFinancial(r){
   return k + `<div class="grid g-2-1">${panel('Billed, collected and spent', chart)}${panel('Breakdown', tbl, '', true)}</div>`;
 }
 function repCollections(r){
-  const pays = state.invoices.flatMap(i => i.payments.map(p => ({ ...p, inv: i }))).filter(p => inRange(p.date, r));
+  const pays = clinicCashEntries().filter(p => inRange(p.date, r));
+  const methods = [...new Set([...PAY_MODES, ...pays.map(p => p.method)])];
   const total = sum(pays.map(p => p.amount));
-  const byMethod = PAY_MODES.map(m => ({ label: m, value: sum(pays.filter(p => p.method === m).map(p => p.amount)), n: pays.filter(p => p.method === m).length })).filter(x => x.n);
+  const byMethod = methods.map(m => ({ label: m, value: sum(pays.filter(p => p.method === m).map(p => p.amount)), n: pays.filter(p => p.method === m).length })).filter(x => x.n);
   const b = buckets(r);
   const days = r.from === r.to || daysBetween(r.from, r.to) <= 31 ? [...new Set(pays.map(p => p.date))].sort().reverse().map(dt => ({ label: fmtDate(dt), test: d => d === dt })) : b;
-  const rows = days.map(x => { const inD = pays.filter(p => x.test(p.date)); return [x.label, ...PAY_MODES.map(m => sum(inD.filter(p => p.method === m).map(p => p.amount))), sum(inD.map(p => p.amount))]; });
-  lastCsv = { headers: ['Period', ...PAY_MODES, 'Total'], rows };
+  const rows = days.map(x => { const inD = pays.filter(p => x.test(p.date)); return [x.label, ...methods.map(m => sum(inD.filter(p => p.method === m).map(p => p.amount))), sum(inD.map(p => p.amount))]; });
+  lastCsv = { headers: ['Period', ...methods, 'Total'], rows };
   const cash = byMethod.find(x => x.label === 'Cash')?.value || 0; const refunds = -sum(pays.filter(p => p.amount < 0).map(p => p.amount));
-  const k = kpis([['Collected, net of refunds', money(total), plural(pays.filter(p => p.amount > 0).length, 'payment')], ['Cash in hand', money(cash), `${pct(cash, total)}% of collections`], ['Digital and bank', money(total - cash), 'UPI, card, link, transfer, cheque, insurance'], ['Refunds', money(refunds), plural(pays.filter(p => p.amount < 0).length, 'credit note')]], 'k4');
-  const tbl = table([{ h: r.from === r.to || daysBetween(r.from, r.to) <= 31 ? 'Date' : 'Period' }, ...PAY_MODES.map(m => ({ h: m, num: true })), { h: 'Total', num: true }], rows.map(x => [x[0], ...x.slice(1).map(v => v ? money(v) : '<span class="muted">0</span>')]), { foot: ['Total', ...PAY_MODES.map(m => money(sum(pays.filter(p => p.method === m).map(p => p.amount)))), money(total)], empty: 'No payments in this period.' });
+  const k = kpis([['Collected, net of refunds', money(total), plural(pays.filter(p => p.amount > 0).length, 'payment')], ['Cash in hand', money(cash), `${pct(cash, total)}% of collections`], ['Digital and bank', money(total - cash), 'Net non-cash receipts, including provider deposits'], ['Refunds', money(refunds), plural(pays.filter(p => p.amount < 0).length, 'refund')]], 'k4');
+  const tbl = table([{ h: r.from === r.to || daysBetween(r.from, r.to) <= 31 ? 'Date' : 'Period' }, ...methods.map(m => ({ h: m, num: true })), { h: 'Total', num: true }], rows.map(x => [x[0], ...x.slice(1).map(v => v ? money(v) : '<span class="muted">0</span>')]), { foot: ['Total', ...methods.map(m => money(sum(pays.filter(p => p.method === m).map(p => p.amount)))), money(total)], empty: 'No payments in this period.' });
   return k + `<div class="grid g-1-2">${panel('By payment method', hbars(byMethod))}${panel('Day-end summary', tbl, '', true)}</div><div class="note">Use this with the cash drawer at closing: the Cash column is what should be in hand for the day.</div>`;
 }
 function repOutstanding(){
@@ -2264,7 +2371,7 @@ function saveRecord(d, form, id){
   log(`${currentUser().name} saved a visit record for ${p.name}: ${a.record.diagnosis}${alerts.length ? ' (alerts acknowledged)' : ''}`);
   if (d._action === 'complete' && a.status !== 'Completed'){
     a.status = 'Completed'; a.inConsult = false; log(`${p.name} with ${dname(a.doctorId)}: completed`); render();
-    if (currentUser().role === 'Doctor') toast('Visit completed. The front desk can raise the invoice.');
+    if (currentUser().role === 'Doctor') { toast('Visit completed. The front desk can raise the invoice.'); if(a.record.followUp && contactCanFollowups()) openCheckoutFollowup(a.id); }
     else { toast('Visit completed'); openInvoiceModal({ appointmentId: a.id }); }
     return;
   }
@@ -2312,12 +2419,18 @@ function can(route) {
   if (route === 'workflows') return hasOpsWork();
   if (route === 'capacity') return role.perms.includes('appointments');
   if (route === 'assistant') return role.perms.includes('dashboard');
+  if (route === 'owner') return role.name==='Admin' && hasFlag('finance');
+  if (route === 'inbox') return contactCanInbox();
+  if (route === 'followups') return contactCanFollowups();
+  if (route === 'deposits') return role.perms.includes('billing') && hasFlag('finance');
+  if (route === 'voice') return role.perms.includes('appointments');
+  if (route === 'recovery') return role.perms.includes('appointments') && role.perms.includes('messages');
   if (route === 'overview') return role.name === 'Admin';
   return HIDDEN_ROUTES.includes(route) || role.perms.includes(route);
 }
 
 /* ----- Audit log ----- */
-function log(text, module){ state.activity.unshift({ ts: Date.now(), user: currentUser()?.name || 'System', module: module || ui?.route || 'system', text }); if (state.activity.length > 500) state.activity.length = 500; }
+function log(text, module, branchId){ state.activity.unshift({ ...(branchId?{branchId}:{}), ts: Date.now(), user: currentUser()?.name || 'System', module: module || ui?.route || 'system', text }); if (state.activity.length > 500) state.activity.length = 500; }
 function renderAudit(){
   const q = (ui.auditQ || '').toLowerCase();
   let rows = state.activity.filter(e => (!ui.auditUser || e.user === ui.auditUser) && (!ui.auditModule || e.module === ui.auditModule) && (!q || e.text.toLowerCase().includes(q)));
@@ -2335,11 +2448,11 @@ function exportAudit(){ downloadCsv(`audit-log-${TODAY_ISO}.csv`, ['When', 'User
 const MSG_TYPES = ['Reminder', 'Confirmation', 'Prescription', 'Invoice', 'Payment link', 'Follow-up', 'Lab result', 'Custom'];
 const fillTemplate = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
 function msgVars(a, extra = {}){ const p = byId(state.patients, a.patientId); return { patient: p ? p.name.split(' ')[0] : 'there', doctor: dname(a.doctorId), clinic: state.settings.clinicName, date: fmtDate(a.date), time: fmtTime(a.time), phone: state.settings.phone, ...extra }; }
-function sendMessage({ patientId, type, text, ref = '', channel, when, silent }){
+function sendMessage({ patientId, type, text, ref = '', channel, when, silent, branchId }){
   const p = byId(state.patients, patientId); if (!p) return null;
   const ch = channel || state.settings.messaging.channel;
   const consent = ch === 'WhatsApp' ? p.consent.whatsapp : p.consent.sms;
-  const m = { id: uid(), ts: Date.now(), sendOn: when || TODAY_ISO, channel: ch, to: p.phone, patientId, type, text, ref, status: !consent ? 'Blocked' : (when && when > TODAY_ISO) ? 'Queued' : 'Sent' };
+  const m = { id: uid(), ...(branchId?{branchId}:{}), ts: Date.now(), sendOn: when || TODAY_ISO, channel: ch, to: p.phone, patientId, type, text, ref, status: !consent ? 'Blocked' : (when && when > TODAY_ISO) ? 'Queued' : 'Sent' };
   state.messages.unshift(m);
   if (m.status === 'Sent') setTimeout(() => { m.status = rand() < 0.05 ? 'Failed' : 'Delivered'; if (m.status === 'Delivered' && m.type === 'Reminder' && rand() < 0.6){ const a = byId(state.appointments, m.ref.split(':')[1]); if (a) a.confirmed = true; } if (['messages','appointments','workflows','dashboard','assistant'].includes(ui.route)) renderView(); }, 1500);
   if (!silent && m.status === 'Blocked') toast(`${p.name} has not consented to ${ch} messages`, 'warn');
@@ -2391,7 +2504,7 @@ function renderQueue(){
 }
 
 /* ----- Waiting list ----- */
-function addToWaitlist({ patientId, name, phone, doctorId, date }){ state.waitlist.push({ id: uid(), patientId: patientId || null, name, phone, doctorId, date, addedOn: TODAY_ISO, status: 'Waiting' }); log(`${name} added to the waiting list for ${dname(doctorId)} on ${fmtDate(date)}`, 'appointments'); }
+function addToWaitlist({ patientId, name, phone, doctorId, date }){ state.waitlist.push({ id: uid(), branchId:currentBranch()==='all'?branchFor(doctorId,date,''):branchWriteId(), patientId: patientId || null, name, phone, doctorId, date, addedOn: TODAY_ISO, status: 'Waiting' }); log(`${name} added to the waiting list for ${dname(doctorId)} on ${fmtDate(date)}`, 'appointments'); }
 function waitlistFor(date, doctorId){ return state.waitlist.filter(w => w.status === 'Waiting' && w.date === date && (!doctorId || w.doctorId === +doctorId)); }
 function publicSlotAvailable(doc,date,time,bookings) {
   if (!doc || doc.status !== 'Active' || !date || !time) return false;
@@ -2403,7 +2516,7 @@ function freeSlots(doc, date) {
   const bookings = apptsOn(date);
   return slotsFor(doc, DOW[fromISO(date).getDay()]).filter(s => publicSlotAvailable(doc,date,s.time,bookings)).length;
 }
-function bookFromWaitlist(id){ const w = byId(state.waitlist, id); let p = w.patientId ? byId(state.patients, w.patientId) : resolvePatient(w.phone); if (!p){ p = { id: uid(), code: `P-${10001 + state.patients.length}`, name: w.name, gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: w.phone, email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, consent: { sms: false, whatsapp: false } }; state.patients.push(p); log(`Registered ${p.name} from the waiting list; complete their details`, 'patients'); } openApptModal({ patientId: p.id, doctorId: w.doctorId, date: w.date, waitlistId: w.id }); }
+function bookFromWaitlist(id){ const w = byId(state.waitlist, id); let p = w.patientId ? byId(state.patients, w.patientId) : resolvePatient(w.phone); if (!p){ p = { id: uid(), code: nextGroupPatientCode(), name: w.name, gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: w.phone, email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, consent: { sms: false, whatsapp: false } }; state.patients.push(p); log(`Registered ${p.name} from the waiting list; complete their details`, 'patients'); } openApptModal({ patientId: p.id, doctorId: w.doctorId, date: w.date, waitlistId: w.id }); }
 function removeFromWaitlist(id){ state.waitlist = state.waitlist.filter(w => w.id !== id); toast('Removed from waiting list'); render(); }
 
 /* ----- Online booking page (what patients see) ----- */
@@ -2416,7 +2529,7 @@ function renderPortal(){
   let body = '';
   if (st.step === 1) body = `<h2 class="p-h">Book an appointment</h2><p class="muted">Choose a specialty, then a doctor.</p><div class="p-chips">${['', ...state.specialties.map(x => x.id)].map(id => `<button class="p-chip ${String(st.specId) === String(id) ? 'on' : ''}" onclick="portalSet({specId:'${id}'})">${id === '' ? 'All specialties' : esc(specName(id))}</button>`).join('')}</div><div class="p-docs">${docs.map(d => { const na = nextAvail(d); return `<div class="p-doc">${avatar(d.name, specOf(d).color, 'lg')}<div class="p-doc-b"><b>${esc(d.name)}</b><div class="muted">${esc(specName(d.specialtyId))}, ${esc(d.qualification)}</div><div class="muted small">${d.sessions.map(se => `${esc(se.label)} ${fmtTime(se.start)} to ${fmtTime(se.end)}, ${se.days.join(' ')}`).join('; ')}</div><div class="small">${money(d.fee)} per visit${na ? `, next free ${na === TODAY_ISO ? 'today' : fmtDate(na)}` : ', no slots in the next 3 weeks'}</div></div>${btn('Choose', `portalSet({docId:${d.id},step:2,date:'${na || ''}'})`, 'primary')}</div>`; }).join('')}</div>`;
   else if (st.step === 2){ const doc = byId(state.doctors, st.docId); const days = [...Array(win)].map((_, i) => iso(addDays(TODAY, i))).filter(d => worksOn(doc, DOW[fromISO(d).getDay()]) && !closedOn(d) && !onLeave(doc, d)); const date = st.date || days[0] || ''; const dow = date ? DOW[fromISO(date).getDay()] : ''; const bookings = apptsOn(date); const slots = date ? slotsFor(doc,dow) : []; const taken = new Set(slots.filter(s => !publicSlotAvailable(doc,date,s.time,bookings)).map(s => s.time));
-    body = `<a onclick="portalSet({step:1})">Back to doctors</a><h2 class="p-h">${esc(doc.name)} <span class="muted" style="font-weight:400">${esc(specName(doc.specialtyId))}</span></h2><p class="muted">Pick a day, then a time.</p><div class="p-days">${days.map(d => `<button class="p-chip ${d === date ? 'on' : ''}" onclick="portalSet({date:'${d}',time:''})">${DOW[fromISO(d).getDay()]} ${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]}</button>`).join('') || '<span class="muted">No days available in the next three weeks.</span>'}</div>${date ? `<div class="p-slots">${slots.map(x => `<button class="p-slot ${taken.has(x.time) ? 'taken' : ''} ${st.time === x.time ? 'on' : ''}" ${taken.has(x.time) ? 'disabled' : ''} onclick="portalSet({time:'${x.time}',step:3})">${fmtTime(x.time)}</button>`).join('')}</div>${slots.every(x => taken.has(x.time)) ? `<div class="note">All slots on ${fmtDate(date)} are taken. <a onclick="portalSet({step:5})">Join the waiting list</a> and we will call you if one frees up.</div>` : ''}` : ''}`; }
+    body = `<a onclick="portalSet({step:1})">Back to doctors</a><h2 class="p-h">${esc(doc.name)} <span class="muted" style="font-weight:400">${esc(specName(doc.specialtyId))}</span></h2><p class="muted">Pick a day, then a time.</p><div class="p-days">${days.map(d => `<button class="p-chip ${d === date ? 'on' : ''}" onclick="portalSet({date:'${d}',time:''})">${DOW[fromISO(d).getDay()]} ${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]}</button>`).join('') || '<span class="muted">No days available in the next three weeks.</span>'}</div>${date ? `<div class="p-slots">${slots.map(x => `<button class="p-slot ${taken.has(x.time) ? 'taken' : ''} ${st.time === x.time ? 'on' : ''}" ${taken.has(x.time) ? 'disabled' : ''} onclick="portalSet({time:'${x.time}',step:3})">${fmtTime(x.time)} · ${branchName(branchFor(doc.id,date,x.time))}</button>`).join('')}</div>${slots.every(x => taken.has(x.time)) ? `<div class="note">All slots on ${fmtDate(date)} are taken. <a onclick="portalSet({step:5})">Join the waiting list</a> and we will call you if one frees up.</div>` : ''}` : ''}`; }
   else if (st.step === 3){ const doc = byId(state.doctors, st.docId); body = `<a onclick="portalSet({step:2})">Change time</a><h2 class="p-h">Your details</h2><p class="muted">${esc(doc.name)}, ${fmtDay(st.date)} at ${fmtTime(st.time)}. ${money(doc.fee)} payable at the clinic.${s.portal.approval === 'desk' ? ' The clinic confirms every request by message.' : ''}</p><form class="p-form" onsubmit="portalBook(event)"><div class="form-grid">${field('Full name', inp('name', '', 'required'))}${field('Mobile number', inp('phone', '', 'required placeholder="+91 ..."'))}${field('Reason for visit', inp('reason', '', 'required placeholder="e.g. Fever, follow-up"'), 'span2')}</div><label class="p-consent"><input type="checkbox" name="consent" value="1"> Send me appointment updates and prescriptions on WhatsApp</label><div class="hint">If you have visited before, we match you by mobile number so your history stays in one place.</div><button type="submit" class="btn btn-primary" style="margin-top:12px">Confirm booking</button></form>`; }
   else if (st.step === 4){ const a = byId(state.appointments, st.apptId); const pending = a.status === 'Awaiting approval'; body = `<h2 class="p-h">${pending ? 'Request received' : 'Booked'}</h2><p>${esc(pname(a.patientId))}, ${pending ? `your request for ${esc(dname(a.doctorId))} on <b>${fmtDay(a.date)}</b> at <b>${fmtTime(a.time)}</b> has reached the clinic. You will get a confirmation message once the desk approves it, usually within working hours.` : `you are booked with ${esc(dname(a.doctorId))} on <b>${fmtDay(a.date)}</b> at <b>${fmtTime(a.time)}</b>. A confirmation has been sent to your mobile.`}</p><p class="muted">Please arrive 10 minutes early. To cancel, call ${esc(s.phone)}.</p>${btn('Book another appointment', 'portalSet({step:1,docId:"",date:"",time:""})')}`; }
   else if (st.step === 5){ const doc = byId(state.doctors, st.docId); body = `<a onclick="portalSet({step:2})">Back</a><h2 class="p-h">Waiting list</h2><p class="muted">${esc(doc.name)} on ${fmtDay(st.date)}. We will call you if a slot frees up.</p><form class="p-form" onsubmit="portalWaitlist(event)"><div class="form-grid">${field('Full name', inp('name', '', 'required'))}${field('Mobile number', inp('phone', '', 'required'))}</div><button type="submit" class="btn btn-primary" style="margin-top:12px">Join waiting list</button></form>`; }
@@ -2424,17 +2537,42 @@ function renderPortal(){
   return `<div class="note">Preview of the public booking page at <b>${esc(s.clinicName.toLowerCase().replace(/[^a-z]+/g, ''))}.example/book</b>. Patients see this without signing in; bookings made here appear at the front desk tagged "Online". <a onclick="go('appointments')">Back to CareDesk</a></div><div class="portal"><div class="p-top"><div><b>${esc(s.clinicName)}</b><div class="muted small">${esc(s.tagline)}</div></div><div class="muted small">${esc(s.address)}<br>${esc(s.phone)}</div></div>${body}</div>`;
 }
 function portalSet(o){ Object.assign(ui.portal, o); renderView(); $('#view').scrollTop = 0; }
+function portalPhoneKey(phone) {
+  const digits=String(phone || '').replace(/[^0-9]/g,'').replace(/^00/,'');
+  if (/^91[0-9]{10}$/.test(digits)) return digits.slice(2);
+  if (/^0[0-9]{10}$/.test(digits)) return digits.slice(1);
+  return digits;
+}
+function nextGroupPatientCode() {
+  const patients=branchRawRecords('patients');
+  const used=new Set(patients.map(p=>p.code));
+  let number=10001+patients.length;
+  while (used.has('P-'+number)) number++;
+  return 'P-'+number;
+}
 function portalBook(ev){
   ev.preventDefault(); const d = formData(ev.target); const st = ui.portal; const doc = byId(state.doctors, st.docId);
   if (!publicSlotAvailable(doc,st.date,st.time,apptsOn(st.date))){ toast('Sorry, that slot was just taken. Please pick another.', 'warn'); portalSet({ step: 2, time: '' }); return; }
-  let p = state.patients.find(x => x.phone.replace(/[^0-9]/g,'') === d.phone.replace(/[^0-9]/g,''));
-  if (!p){ p = { id: uid(), code: `P-${10001 + state.patients.length}`, name: d.name.trim(), gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: d.phone.trim(), email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, source: 'Online', consent: { sms: false, whatsapp: !!d.consent } }; state.patients.push(p); log(`${p.name} registered through online booking; details to be completed at the desk`, 'patients'); }
-  else { p.consent = { ...p.consent, whatsapp: !!d.consent }; }
+  const branchId=branchFor(doc.id,st.date,st.time), digits=portalPhoneKey(d.phone);
+  if (!branchVisible(branchId) || digits.length<7 || digits.length>15 || !d.name.trim() || !d.reason.trim()){
+    toast('Enter a valid name, mobile number and visit reason.','warn'); return;
+  }
+  const candidates=branchRawRecords('patients').filter(x=>portalPhoneKey(x.phone)===digits);
+  const nameKey=value=>String(value || '').trim().replace(/\s+/g,' ').toLowerCase();
+  const named=candidates.filter(x=>nameKey(x.name)===nameKey(d.name));
+  if(candidates.length && named.length!==1){ toast('Please contact reception to confirm the name on this mobile number.','warn'); return; }
+  let p=named[0];
+  const start=toMin(st.time), end=start+30;
+  const busy=p && branchRawRecords('appointments').some(a=>a.patientId===p.id && a.date===st.date && a.status!=='Cancelled' &&
+    start<toMin(a.time)+(+a.duration||30) && toMin(a.time)<end);
+  if(busy){toast('An appointment already overlaps this time. Please choose another slot.','warn');portalSet({step:2,time:''});return;}
+  if (!p){ p = { id: uid(), branchIds:[branchId], code: nextGroupPatientCode(), name: d.name.trim(), gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: d.phone.trim(), email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, source: 'Online', consent: { sms: false, whatsapp: !!d.consent } }; state.patients.push(p); log(`${p.name} registered through online booking; details to be completed at the desk`, 'patients',branchId); }
+  else { branchLinkPatient(p.id,branchId); p.consent = { ...p.consent, whatsapp: !!d.consent }; }
   const hold = state.settings.portal.approval === 'desk';
-  const a = { id: uid(), patientId: p.id, doctorId: doc.id, date: st.date, time: st.time, duration: 30, reason: d.reason.trim(), status: hold ? 'Awaiting approval' : 'Scheduled', notes: '', source: 'Online', bookedBy: 'Patient (online)', bookedAt: TODAY_ISO, approvedBy: '' };
+  const a = { id: uid(), branchId, patientId: p.id, doctorId: doc.id, date: st.date, time: st.time, duration: 30, reason: d.reason.trim(), status: hold ? 'Awaiting approval' : 'Scheduled', notes: '', source: 'Online', bookedBy: 'Patient (online)', bookedAt: TODAY_ISO, approvedBy: '' };
   state.appointments.push(a);
   if (hold) sendMessage({ patientId: p.id, type: 'Confirmation', text: fillTemplate(state.settings.messaging.templates.requestReceived, msgVars(a)), ref: `req:${a.id}`, silent: true }); else { a.approvedBy = 'Automatic'; sendConfirmation(a); }
-  log(`${p.name} ${hold ? 'requested' : 'booked'} online with ${doc.name}, ${fmtDate(a.date)} ${fmtTime(a.time)}`, 'appointments');
+  log(`${p.name} ${hold ? 'requested' : 'booked'} online with ${doc.name}, ${fmtDate(a.date)} ${fmtTime(a.time)}`, 'appointments',branchId);
   portalSet({ step: 4, apptId: a.id });
 }
 function portalWaitlist(ev){ ev.preventDefault(); const d = formData(ev.target); const p = resolvePatient(d.phone); addToWaitlist({ patientId: p?.id, name: d.name.trim(), phone: d.phone.trim(), doctorId: +ui.portal.docId, date: ui.portal.date }); portalSet({ step: 6 }); }
@@ -2443,7 +2581,7 @@ function approveOnline(id){ const a = byId(state.appointments, id); if (a.status
 function declineOnline(id){
   const a = byId(state.appointments, id); const p = byId(state.patients, a.patientId);
   openModal({ title: 'Decline online request', body: `<p class="muted">${esc(p.name)} asked for ${esc(dname(a.doctorId))} on ${fmtDay(a.date)} at ${fmtTime(a.time)}.</p><div class="form-grid">${field('Reason', `<select class="input" name="reason">${strOpts(['Doctor not available at that time', 'Please choose a different specialty', 'Duplicate request', 'Slot no longer available', 'Other'], 'Doctor not available at that time')}</select>`, 'span2')}${field('Note for the patient', inp('note', '', 'placeholder="Optional, added to the message"'), 'span2')}</div><div class="hint">The patient is told by message and asked to call or rebook. The slot is released.</div>`, submitLabel: 'Decline request', onSubmit: d => {
-    a.status = 'Cancelled'; a.cancelReason = d.reason; a.decidedBy = currentUser().name;
+    a.status = 'Cancelled'; recoveryCancelled(a); a.cancelReason = d.reason; a.decidedBy = currentUser().name;
     sendMessage({ patientId: p.id, type: 'Custom', text: fillTemplate(state.settings.messaging.templates.declined, msgVars(a, { reason: `${d.reason}.${d.note.trim() ? ' ' + d.note.trim() : ''}` })), ref: `req:${a.id}`, silent: true });
     log(`Online request declined for ${p.name}: ${d.reason}`, 'appointments'); toast(`Request declined, ${p.name} has been told`); render();
   } });
@@ -2454,7 +2592,7 @@ function sendPaymentLink(invId){ const i = byId(state.invoices, invId); const ur
 function simulateLinkPayment(invId){ const i = byId(state.invoices, invId); const amt = invBalance(i); if (!amt) return; i.paid += amt; i.payments.push({ date: TODAY_ISO, amount: amt, method: 'Payment link', ref: `pl_${ri(100000, 999999)}` }); i.paymentLink.status = 'Paid'; log(`${i.number}: ${money(amt)} received through the payment link`, 'billing'); toast(`${money(amt)} received through the payment link`); render(); openInvoice(invId); }
 const invRefunded = inv => -sum(inv.payments.filter(p => p.amount < 0).map(p => p.amount));
 function openRefundModal(invId){
-  const i = byId(state.invoices, invId); const max = i.paid;
+  const i = byId(state.invoices, invId); const max = nonDepositRefundable(i); if(max<=0){toast('Use Deposit reconciliation to refund deposited money.','warn'); return;}
   openModal({ title: 'Refund and credit note', body: `<p class="muted">${esc(i.number)} for ${esc(pname(i.patientId))}. ${money(i.paid)} received so far.</p><div class="form-grid">${field('Amount to refund', `<input class="input" type="number" name="amount" min="1" max="${max}" value="${max}" required>`)}${field('Refund by', `<select class="input" name="method">${strOpts(['Cash', 'UPI', 'Bank transfer', 'Card reversal'], 'UPI')}</select>`)}${field('Reason', `<select class="input" name="reason">${strOpts(['Service not provided', 'Billing error', 'Duplicate payment', 'Patient dissatisfied', 'Other'], 'Billing error')}</select>`, 'span2')}${field('Notes', inp('notes', '', 'placeholder="Optional"'), 'span2')}</div><div class="hint">A credit note is issued against the invoice and the refund appears as a negative entry in Collections.</div>`, submitLabel: 'Issue refund', onSubmit: d => {
     const amt = Math.min(max, +d.amount); if (!(amt > 0)){ modalError('Enter an amount greater than zero.'); return false; }
     const cn = `CN-${String(++state.creditSeq).padStart(4, '0')}`;
@@ -2464,9 +2602,9 @@ function openRefundModal(invId){
 }
 
 /* ----- Backup and restore ----- */
-function downloadBackup(){ const data = JSON.stringify({ app: 'CareDesk', version: 1, exportedAt: new Date().toISOString(), state }); try { const url = URL.createObjectURL(new Blob([data], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = `caredesk-backup-${TODAY_ISO}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); toast('Backup downloaded'); } catch (e){ toast('Download is not available in this preview', 'warn'); } log('Backup downloaded', 'settings'); }
+function downloadBackup(){ const data = JSON.stringify({ app: 'CareDesk', version: 1, exportedAt: new Date().toISOString(), state: branchMaster || state }); try { const url = URL.createObjectURL(new Blob([data], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = `caredesk-backup-${TODAY_ISO}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); toast('Backup downloaded'); } catch (e){ toast('Download is not available in this preview', 'warn'); } log('Backup downloaded', 'settings'); }
 function maxId(o, m = 0){ if (Array.isArray(o)) for (const x of o) m = maxId(x, m); else if (o && typeof o === 'object'){ if (typeof o.id === 'number') m = Math.max(m, o.id); for (const k in o) if (typeof o[k] === 'object') m = maxId(o[k], m); } return m; }
-function restoreBackup(input){ const f = input.files && input.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const obj = JSON.parse(r.result); if (obj.app !== 'CareDesk' || !obj.state?.patients) throw new Error('bad'); state = obj.state; _id = maxId(state) + 1; ui.userId = null; toast(`Backup from ${fmtDate(obj.exportedAt.slice(0, 10))} restored`); go('dashboard'); } catch (e){ toast('That file is not a CareDesk backup', 'err'); } }; r.readAsText(f); }
+function restoreBackup(input){ const f = input.files && input.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const obj = JSON.parse(r.result); if (obj.app !== 'CareDesk' || !obj.state?.patients) throw new Error('bad'); state = obj.state; _id = maxId(state) + 1; ui.userId = null; branchInstall(state,false); toast(`Backup from ${fmtDate(obj.exportedAt.slice(0, 10))} restored`); go('dashboard'); } catch (e){ toast('That file is not a CareDesk backup', 'err'); } }; r.readAsText(f); }
 
 /* ---------- 4d. Phase 2: templates, favourites, alerts, lab results, attachments ---------- */
 function seedTemplates(){
@@ -2723,7 +2861,26 @@ function exportAccounting(){
   const r = periodRange(ui.repPeriod); const rows = [];
   const ledgerFor = m => ({ Cash: 'Cash', UPI: 'Bank (UPI)', Card: 'Bank (card)', 'Bank transfer': 'Bank', Cheque: 'Bank', Insurance: 'Insurance receivable', 'Payment link': 'Bank (gateway)', 'Card reversal': 'Bank (card)' })[m] || 'Bank';
   for (const i of state.invoices.filter(x => inRange(x.date, r))){ const t = invTotal(i); rows.push([i.date, 'Sales', 'Patient receivables', t, '', `${i.number} ${pname(i.patientId)}`]); const consult = sum(i.items.filter(x => /consultation/i.test(x.desc)).map(x => x.qty * x.price)); if (consult) rows.push([i.date, 'Sales', 'Consultation income', '', consult, i.number]); if (t - consult) rows.push([i.date, 'Sales', 'Services and pharmacy income', '', t - consult, i.number]); }
-  for (const i of state.invoices) for (const p of i.payments.filter(x => inRange(x.date, r))){ if (p.amount >= 0){ rows.push([p.date, 'Receipt', ledgerFor(p.method), p.amount, '', `${i.number} ${p.method}`]); rows.push([p.date, 'Receipt', 'Patient receivables', '', p.amount, i.number]); } else { rows.push([p.date, 'Payment', 'Patient receivables', -p.amount, '', `Refund ${p.ref} on ${i.number}`]); rows.push([p.date, 'Payment', ledgerFor(p.method), '', -p.amount, `Refund ${p.ref}`]); } }
+  for (const i of state.invoices) {
+    for (const p of i.payments.filter(x => inRange(x.date, r))) {
+      const transfer = !!p.depositId;
+      const ledger = transfer ? 'Patient deposits' : ledgerFor(p.method);
+      const voucher = transfer ? 'Journal' : p.amount >= 0 ? 'Receipt' : 'Payment';
+      const amount = Math.abs(p.amount);
+      const note = [i.number, p.method, p.ref].filter(Boolean).join(' · ');
+      const debit = p.amount >= 0 ? ledger : 'Patient receivables';
+      const credit = p.amount >= 0 ? 'Patient receivables' : ledger;
+      rows.push([p.date, voucher, debit, amount, '', note]);
+      rows.push([p.date, voucher, credit, '', amount, note]);
+    }
+  }
+  for (const p of depositCashEntries().filter(x => inRange(x.date, r))) {
+    const incoming = p.amount >= 0, amount = Math.abs(p.amount);
+    const voucher = incoming ? 'Receipt' : 'Payment';
+    const note = p.ref + ' · ' + branchName(p.branchId);
+    rows.push([p.date, voucher, incoming ? 'Bank (gateway)' : 'Patient deposits', amount, '', note]);
+    rows.push([p.date, voucher, incoming ? 'Patient deposits' : 'Bank (gateway)', '', amount, note]);
+  }
   for (const e of state.expenses.filter(x => inRange(x.date, r) && x.status === 'Approved')){ rows.push([e.date, 'Payment', e.category, e.amount, '', `${e.description}, ${e.vendor}`]); rows.push([e.date, 'Payment', ledgerFor(e.method), '', e.amount, e.description]); }
   rows.sort((a, b) => a[0].localeCompare(b[0]));
   log(`Accounting journal exported for ${r.label}`, 'reports');
@@ -2739,7 +2896,7 @@ function deleteRole(name){ if (state.users.some(u => u.role === name)){ toast(`R
 /* ---------- 5. Appointment actions and booking form ---------- */
 function sendReminders_one(id){ const a = byId(state.appointments, id); const m = sendMessage({ patientId: a.patientId, type: 'Reminder', text: fillTemplate(state.settings.messaging.templates.reminder, msgVars(a)), ref: `appt:${a.id}` }); if (m && m.status !== 'Blocked') toast(`Reminder sent to ${pname(a.patientId)}`); render(); }
 function setApptStatus(id, status){
-  const a = byId(state.appointments, id); if (!a) return; a.status = status;
+  const a = byId(state.appointments, id); if (!a) return; a.status = status; if(status==='Cancelled') recoveryCancelled(a);
   if (status === 'Checked in') assignToken(a); if (status !== 'Checked in') a.inConsult = false;
   log(`${pname(a.patientId)} with ${dname(a.doctorId)}: ${status.toLowerCase()}`);
   toast(status === 'Cancelled' ? 'Appointment cancelled' : `Marked as ${status.toLowerCase()}`); render();
@@ -2750,6 +2907,7 @@ function openApptModal(o = {}){
   const patientId = a?.patientId ?? o.patientId ?? '', doctorId = a?.doctorId ?? o.doctorId ?? '', date = a?.date ?? o.date ?? (ui.route === 'appointments' ? ui.apptDate : TODAY_ISO);
   const docs = state.doctors.filter(d => d.status === 'Active' || d.id === doctorId);
   const body = `<div class="form-grid">
+    ${field('Clinic branch',`<select class="input" name="bookingBranch" onchange="refreshSlots()">${(currentBranch()==='all'?['all',...branchUserIds(currentUser())]:[currentBranch()]).map(id=>`<option value="${id}" ${id===(a?.branchId||o.branchId||currentBranch())?'selected':''}>${branchName(id)}</option>`).join('')}</select>`)}
     ${field('Patient', patientPicker('patientQ', patientId))}
     ${field('Doctor', `<select class="input" name="doctorId" required onchange="refreshSlots()">${opts(docs, doctorId, { empty: 'Select doctor', label: d => `${d.name}, ${specName(d.specialtyId)}` })}</select>`)}
     ${field('Date', `<input class="input" type="date" name="date" value="${date}" required onchange="refreshSlots()">`)}
@@ -2772,8 +2930,9 @@ function refreshSlots(selected){
   const all = slotsFor(doc, dow), ses = sessionsOn(doc, dow);
   const duration = +fld(f,'duration').value;
   const bookings = apptsOn(date);
-  const available = new Set(all.filter(s => scheduleSlotFits(doc,date,s.time,duration,ui.editingApptId,bookings)).map(s => s.time));
-  sel.innerHTML = '<option value="">Select time</option>' + ses.map(se => `<optgroup label="${esc(se.label)}, ${fmtTime(se.start)} to ${fmtTime(se.end)}, ${esc(se.room)}">${all.filter(x => x.session === se).map(({time:t}) => `<option value="${t}" ${available.has(t) ? '' : 'disabled'} ${t===selected && available.has(t) ? 'selected' : ''}>${fmtTime(t)}${available.has(t) ? '' : ' (unavailable)'}</option>`).join('')}</optgroup>`).join('');
+  const branch=fld(f,'bookingBranch').value;
+  const available = new Set(all.filter(s => (branch==='all' || branchFor(doc.id,date,s.time)===branch) && scheduleSlotFits(doc,date,s.time,duration,ui.editingApptId,bookings)).map(s => s.time));
+  sel.innerHTML = '<option value="">Select time</option>' + ses.map(se => `<optgroup label="${esc(se.label)}, ${fmtTime(se.start)} to ${fmtTime(se.end)}, ${esc(se.room)}">${all.filter(x => x.session === se).map(({time:t}) => `<option value="${t}" ${available.has(t) ? '' : 'disabled'} ${t===selected && available.has(t) ? 'selected' : ''}>${fmtTime(t)} · ${branchName(branchFor(doc.id,date,t))}${available.has(t) ? '' : ' (unavailable)'}</option>`).join('')}</optgroup>`).join('');
   hint.textContent = `${doc.name} on ${fmtDay(date)}. ${available.size} available start times for a ${duration}-minute visit.`;
 
 }
@@ -2784,14 +2943,25 @@ function saveAppt(d, id){
   if (onLeave(doc, d.date)){ modalError(`${doc.name} is on leave on ${fmtDate(d.date)}.`); return false; }
   if (!d.time){ modalError('Choose a time slot.'); return false; }
   if (!scheduleSlotFits(doc,d.date,d.time,+d.duration,id,apptsOn(d.date))){ modalError('The full visit no longer fits this slot. Choose another time or duration.'); return false; }
-  const data = { patientId: p.id, doctorId: doc.id, date: d.date, time: d.time, duration: +d.duration, reason: d.reason.trim(), notes: d.notes.trim() };
-  if (id){ Object.assign(byId(state.appointments, id), data); log(`Appointment updated for ${p.name}`); toast('Appointment updated'); }
+  const branchId=branchFor(doc.id,d.date,d.time);
+  if(!branchVisible(branchId) || (d.bookingBranch && d.bookingBranch!=='all' && d.bookingBranch!==branchId)) { modalError('Choose a slot at the selected branch.'); return false; }
+  const begin=toMin(d.time);
+  if(branchRawRecords('appointments').some(v=>v.id!==id&&v.patientId===p.id&&v.date===d.date&&v.status!=='Cancelled'&&begin<toMin(v.time)+(+v.duration||30)&&toMin(v.time)<begin+(+d.duration))){ modalError('This patient already has a visit during that time.');return false; }
+  branchLinkPatient(p.id,branchId);
+  const data = { branchId, patientId: p.id, doctorId: doc.id, date: d.date, time: d.time, duration: +d.duration, reason: d.reason.trim(), notes: d.notes.trim() };
+  if (id){ Object.assign(byId(state.appointments, id), data); branchViews.clear(); log(`Appointment updated for ${p.name}`); toast('Appointment updated'); }
   else { const na = { id: uid(), status: 'Scheduled', source: 'Front desk', bookedBy: currentUser().name, bookedAt: TODAY_ISO, ...data }; state.appointments.push(na); const m = sendConfirmation(na); log(`${p.name} booked with ${doc.name}, ${fmtDate(d.date)} ${fmtTime(d.time)}`); toast(`Booked for ${fmtDay(d.date)} at ${fmtTime(d.time)}${m && m.status !== 'Blocked' ? `, confirmation sent by ${m.channel}` : ''}`); if (ui.pendingWaitlist){ const w = byId(state.waitlist, ui.pendingWaitlist); if (w && w.doctorId === doc.id && w.date === d.date && (w.patientId ? w.patientId === p.id : w.phone === p.phone)) w.status = 'Booked'; ui.pendingWaitlist = null; } }
   ui.editingApptId = null; go('appointments', { apptDate: d.date, apptStatus: '' });
 }
 
 /* ---------- 6. Router, navigation, boot ---------- */
 const ROUTES = {
+  owner: {title:'Owner overview',group:'Workspace',icon:'chart',render:renderOwner},
+  recovery: {title:'Cancellation recovery',group:'Front desk',icon:'clock',render:renderRecovery},
+  inbox: {title:'Shared inbox',group:'Front desk',icon:'inbox',render:renderInbox},
+  followups: {title:'Follow-up checkout',group:'Front desk',icon:'calendar',render:renderFollowups},
+  deposits: {title:'Deposit reconciliation',group:'Clinic operations',icon:'coin',render:renderDeposits},
+  voice: {title:'Voice desk',group:'Workspace',icon:'voice',render:renderVoice},
   dashboard: { title: 'Today', group: 'Workspace', icon: 'grid', render: renderToday },
   workflows: { title: 'Work queue', group: 'Workspace', icon: 'inbox', render: renderWorkflows },
   assistant: { title: 'Clinic assistant', group: 'Workspace', icon: 'spark', render: renderAssistant },
@@ -2845,11 +3015,11 @@ function opsRows() {
   const delivery = new Map(state.messages.map(m => [m.id, m.status]));
   const attempted = new Set(book.history.filter(h => h.action === 'Approved' && delivery.get(h.messageId) !== 'Failed' && (h.kind !== 'balance' || iso(new Date(h.ts)) === TODAY_ISO)).map(h => h.key));
   const tomorrow = iso(addDays(TODAY, 1));
-  const record = (kind, id, patientId, ref, detail, body) => {
-    const patient = patients.get(patientId), key = kind + '-' + id;
+  const record = (kind, id, patientId, ref, detail, body, branchId) => {
+    const patient = patients.get(patientId), key = kind + '-' + id + (kind==='balance' ? '-'+branchId : '');
     if (!patient || attempted.has(key) || sent.has(OPS_RULES[kind].type + '|' + ref)) return;
     const channel = opsReadyChannel(patient);
-    rows.push({ kind, id, key, ref, patient, detail, body, channel, stage: book.deferred[key] ? 'deferred' : channel ? 'ready' : 'held' });
+    rows.push({ kind, id, key, ref, patient, detail, body, channel, branchId:branchId || branchOf(byId(state.appointments,id)), stage: book.deferred[key] ? 'deferred' : channel ? 'ready' : 'held' });
   };
   if (opsCanKind('reminder')) {
     const visits = apptsOn(tomorrow).filter(a => visible(a) && a.status === 'Scheduled' && !a.confirmed).sort(byTime);
@@ -2882,14 +3052,16 @@ function opsRows() {
     const overdue = new Map();
     for (const invoice of state.invoices) {
       if (!visible(invoice) || invBalance(invoice) <= 0 || daysBetween(invoice.date, TODAY_ISO) <= state.settings.paymentTermsDays) continue;
-      const arr = overdue.get(invoice.patientId) || [];
-      arr.push(invoice); overdue.set(invoice.patientId, arr);
+      const branchId=branchOf(invoice), groupKey=branchId+'|'+invoice.patientId;
+      if (!overdue.has(groupKey)) overdue.set(groupKey,{pid:invoice.patientId,branchId,invoices:[],total:0});
+      const group=overdue.get(groupKey);
+      group.invoices.push(invoice); group.total+=invBalance(invoice);
     }
-    const groups = [...overdue].map(([pid, invoices]) => ({ pid, invoices, total: sum(invoices.map(invBalance)) })).sort((a,b) => b.total - a.total || a.pid - b.pid);
+    const groups = [...overdue.values()].sort((a,b) => b.total - a.total || a.pid - b.pid);
     for (const g of groups) {
       const first = patients.get(g.pid)?.name.split(' ')[0] || 'there';
-      record('balance', g.pid, g.pid, 'balance:' + g.pid + ':' + TODAY_ISO, money(g.total) + ' overdue · ' + plural(g.invoices.length, 'invoice'),
-        'Hi ' + first + ', our records show an outstanding balance of ' + money(g.total) + ' with ' + state.settings.clinicName + '. For a statement or a payment query, please call ' + state.settings.phone + '. Thank you.');
+      record('balance', g.pid, g.pid, 'balance:' + g.branchId + ':' + g.pid + ':' + TODAY_ISO, branchName(g.branchId) + ' · ' + money(g.total) + ' overdue · ' + plural(g.invoices.length, 'invoice'),
+        'Hi ' + first + ', our records show an outstanding balance of ' + money(g.total) + ' with ' + state.settings.clinicName + ' (' + branchName(g.branchId) + '). For a statement or a payment query, please call ' + state.settings.phone + '. Thank you.',g.branchId);
     }
   }
   return rows;
@@ -2919,8 +3091,8 @@ function opsChange(key, value) {
   go('workflows', { [key]: value, ...(key !== 'opsPage' ? { opsPage: 0 } : {}) });
 }
 function opsHistory(action, row, messageId) {
-  opsBook().history.unshift({ ts: Date.now(), action, kind: row.kind, key: row.key, name: row.patient.name, user: currentUser().name, channel: row.channel, messageId: messageId || null });
-  log(action + ' · ' + OPS_RULES[row.kind].name + ' · ' + row.patient.name, 'workflows');
+  opsBook().history.unshift({ ts: Date.now(), action, branchId:row.branchId||branchWriteId(), kind: row.kind, key: row.key, name: row.patient.name, user: currentUser().name, channel: row.channel, messageId: messageId || null });
+  log(action + ' · ' + OPS_RULES[row.kind].name + ' · ' + row.patient.name, 'workflows',row.branchId);
 }
 function opsDefer(key, restore) {
   const row = opsRows().find(r => r.key === key);
@@ -2962,7 +3134,7 @@ function opsApprove(preview, selected, edits = new Map()) {
     const row = current.get(snapshot.key);
     if (!row || !keys.has(row.key) || row.channel !== snapshot.channel || row.body !== snapshot.body || row.patient.phone !== snapshot.phoneAtReview) continue;
     const text = edits.get(row.key) || row.body;
-    const msg = sendMessage({ patientId: row.patient.id, type: OPS_RULES[row.kind].type, ref: row.ref, text, channel: row.channel, silent: true });
+    const msg = sendMessage({ patientId: row.patient.id, type: OPS_RULES[row.kind].type, ref: row.ref, text, channel: row.channel, silent: true, branchId:row.branchId });
     if (!msg || msg.status === 'Blocked') continue;
     opsHistory('Approved', row, msg.id); count++; current.delete(row.key);
   }
@@ -3018,7 +3190,7 @@ function opsRulesView(rows, rules) {
   }).join('') + '</div><p class="ops-caption">Rules prepare up to ' + OPS_BATCH_SIZE + ' drafts per run. Your team reviews each batch before simulated delivery.</p>';
 }
 function opsActivity() {
-  const events = opsBook().history.filter(e => opsCanKind(e.kind));
+  const events = opsBook().history.filter(e => opsCanKind(e.kind) && (!e.branchId ? currentBranch()==='all' : branchVisible(e.branchId)));
   const page = Math.max(0, Math.min(Number(ui.opsPage) || 0, Math.ceil(events.length / 12) - 1));
   const messages = new Map(state.messages.map(m=>[m.id,m]));
   const entries = events.slice(page * 12,(page+1)*12).map(e => {
@@ -3042,6 +3214,7 @@ function renderWorkflows() {
 /* CareDesk operations assistant. Structured facts always come from the current
    workspace. The optional browser model receives only those aggregate facts. */
 const asstTopics = {
+  ownerCash: {title:'Collections comparison',ask:'Why did collections change this week?',icon:'chart'},
   shift:     { title: 'Shift handoff', ask: 'Prepare my shift handoff', icon: 'list' },
   schedule:  { title: 'Appointments', ask: 'How busy is the clinic today?', icon: 'calendar' },
   missed:    { title: 'Missed visits', ask: 'How many visits were missed in the last 7 days?', icon: 'clock' },
@@ -3059,13 +3232,13 @@ let asstView = {};
 function asstPermissions() {
   const moneyAccess = can('billing') && hasFlag('finance');
   return {
-    shift: true, schedule: can('appointments'), missed: can('appointments'),
+    ownerCash: can('owner'), shift: true, schedule: can('appointments'), missed: can('appointments'),
     reminders: can('messages') && can('appointments'), finance: moneyAccess,
     balance: moneyAccess, lab: can('lab'), stock: can('inventory')
   };
 }
 function asstIdentity() {
-  return [currentUser().id, currentUser().role, JSON.stringify(asstPermissions()), doctorForUser(currentUser())?.id ?? '', canClinical()].join('|');
+  return [currentUser().id, currentUser().role, currentBranch(), JSON.stringify(asstPermissions()), doctorForUser(currentUser())?.id ?? '', canClinical()].join('|');
 }
 function asstContext() {
   const key = asstIdentity();
@@ -3113,6 +3286,7 @@ function asstIntent(q) {
 }
 function asstBuild(question) {
   const q = question.toLowerCase().trim();
+  if (can('owner') && /collection|collect|revenue/.test(q) && /fall|fell|down|declin|ris[e]|rose|chang|why|compare|dropped/.test(q)) return ownerAssistant(question);
   const topic = asstIntent(q);
   const access = asstPermissions();
   const empty = detail => ({title:'Ask about clinic operations', detail, evidence:[], actions:[], question});
@@ -3170,7 +3344,8 @@ function asstBuild(question) {
   if (topic === 'finance' || topic === 'balance' || (topic === 'shift' && access.finance)) {
     if (topic === 'finance' || topic === 'shift') {
       const billed = state.invoices.filter(i => inRange(i.date)).map(invTotal);
-      const paid = state.invoices.flatMap(i => i.payments || []).filter(p => inRange(p.date)).map(p => p.amount);
+      const paid = state.invoices.flatMap(i => i.payments || []).filter(p => inRange(p.date) && !p.depositId).map(p => p.amount);
+      paid.push(depositMetrics(currentBranch(),range.start,range.end).net);
       if (topic === 'finance') {
         fact('Billing','Invoices issued',billed.length);
         fact('Billing','Amount billed',money(sum(billed)));
@@ -3223,6 +3398,7 @@ function asstGo(index) {
   const result = asstBuild(view.question);
   const dest = result.actions[index]?.dest;
   const doctor = doctorForUser(currentUser());
+  if(dest==='owner-evidence'){ ownerCompare(result.branchId,result.ownerDates); return; }
   if (['reminder','recall','balance'].includes(dest)) { if (typeof opsOpenQueue === 'function') opsOpenQueue(dest); }
   else if (dest === 'appointments') go('appointments',{apptDate:result.range.start, apptDoctor:doctor ? String(doctor.id) : '', apptStatus:''});
   else if (dest === 'lab') go('lab',{labQ:'', labStatus:'', labPage:1, labMine:!!doctor});
@@ -3322,7 +3498,7 @@ function asstResultMarkup(result, view) {
 function renderAssistant() {
   const view = asstContext(), allowed = asstPermissions();
   asstDetectModel();
-  const starters = ['shift','missed','finance','reminders','lab','stock','schedule','balance'].filter(k => allowed[k]);
+  const starters = ['shift','ownerCash','missed','finance','reminders','lab','stock','schedule','balance'].filter(k => allowed[k]);
   const suggestion = k => '<button type="button" class="asst-suggestion" onclick="asstAsk(asstTopics[\''+k+'\'].ask)">'+ICON[asstTopics[k].icon]+'<span>'+esc(asstTopics[k].ask)+'</span></button>';
   return '<div class="asst-wrap"><section class="asst-intro"><div class="asst-mark">'+asstSpark+'</div><div><h2>Clinic assistant</h2><p>Ask about your clinic’s workload, or prepare a brief for the next shift.</p></div></section>'+
     '<form class="asst-card asst-compose" onsubmit="event.preventDefault();asstAsk(this.elements.question.value)"><label class="asst-label" for="asst-question">Ask a question</label><div class="asst-entry"><input id="asst-question" name="question" type="text" maxlength="240" autocomplete="off" required placeholder="How busy is the clinic today?" value="'+esc(view.input)+'" oninput="asstContext().input=this.value"><button type="submit" class="asst-submit">Ask assistant</button></div></form>'+
@@ -3444,8 +3620,8 @@ function todayMetrics(scope, visits, waiting, done) {
     cards.push(todayMetric('Waiting now', waiting.length, 'Checked in for a visit', 'clock', 'gold', "todaySetFilter('Waiting',true)"));
   }
   if (can('billing') && hasFlag('finance')) {
-    const receipts = scope.invoices.flatMap(i => i.payments).filter(p => p.date === TODAY_ISO);
-    cards.push(todayMetric('Collected today', money(sum(receipts.map(p => p.amount))), plural(receipts.length, 'payment') + ' recorded', 'wallet', 'mint', "go('billing',{invQ:'',invStatus:'',invPage:1})"));
+    const receipts = clinicCashEntries(scope.invoices).filter(p => p.date === TODAY_ISO);
+    cards.push(todayMetric('Collected today', money(sum(receipts.map(p => p.amount))), plural(receipts.length, 'cash movement') + ' recorded', 'wallet', 'mint', "go('billing',{invQ:'',invStatus:'',invPage:1})"));
     if (!can('appointments')) {
       const open = scope.invoices.filter(i => invStatus(i) === 'Overdue');
       cards.push(todayMetric('Overdue balance', money(sum(open.map(invBalance))), plural(open.length, 'overdue invoice'), 'receipt', 'gold', "go('billing',{invQ:'',invStatus:'Overdue',invPage:1})"));
@@ -3589,13 +3765,22 @@ function plannerDoctors() {
   return state.doctors.filter(doc => doc.status === 'Active' && (currentUser().role !== 'Doctor' || clinician) && (!clinician || doc.id === clinician.id));
 }
 
-function scheduleSlotFits(doc, date, time, duration, ignoreId, bookings) {
+function scheduleSlotFits(doc, date, time, duration, ignoreId, bookings, recoveryCaseId) {
+  if (recoverySlotHeld(doc?.id,date,time,duration,recoveryCaseId)) return false;
   if (!doc || !date || !time || !Number.isFinite(duration) || duration <= 0 || closedOn(date) || onLeave(doc, date)) return false;
   const day = DOW[fromISO(date).getDay()];
   const session = sessionAt(doc, day, time);
   const hours = state.settings.hours[day];
   const start = toMin(time), end = start + duration;
   if (!session || end > toMin(session.end) || (hours && (start < toMin(hours.open) || end > toMin(hours.close)))) return false;
+  const branchId=branchFor(doc.id,date,time);
+  if (branchMaster && !branchVisible(branchId)) return false;
+  const room=session.room;
+  const rawDay=branchMaster ? branchRawRecords('appointments') : bookings;
+  const conflicts=a => a.id !== ignoreId && a.date === date && a.status !== 'Cancelled' &&
+      start < toMin(a.time)+(+a.duration||30) && toMin(a.time)<end &&
+      (a.doctorId===doc.id || (room && branchOf(a)===branchId && sessionAt(branchRawRecords('doctors').find(d=>d.id===a.doctorId)||{sessions:[]},day,a.time)?.room===room));
+  if(branchMaster && rawDay.some(conflicts)) return false;
   return !bookings.some(a => a.id !== ignoreId && a.doctorId === doc.id && a.date === date &&
     a.status !== 'Cancelled' && start < toMin(a.time) + (+a.duration || 30) && toMin(a.time) < end);
 }
@@ -3604,7 +3789,7 @@ function plannerDay(date, doctors, byDate) {
   const dow = DOW[fromISO(date).getDay()];
   const closed = closedOn(date);
   const all = byDate.get(date) || [];
-  const onDuty = closed ? [] : doctors.filter(doc => worksOn(doc, dow) && !onLeave(doc, date));
+  const onDuty = closed ? [] : doctors.filter(doc => worksOn(doc, dow) && !onLeave(doc, date) && sessionsOn(doc,dow).some(s=>branchVisible(branchFor(doc.id,date,s.start))));
   const appointments = all.filter(a => a.status !== 'Cancelled');
   const slots = onDuty.map(doc => ({
     doc, slots: slotsFor(doc, dow).filter(s => scheduleSlotFits(doc, date, s.time, 30, null, all))
@@ -3620,7 +3805,7 @@ function plannerBook(docId, date, time) {
     toast('That time is no longer available. Choose another opening.', 'warn');
     renderView(); return;
   }
-  openApptModal({doctorId: doc.id, date, time});
+  openApptModal({doctorId: doc.id, date, time, branchId:branchFor(doc.id,date,time)});
 }
 
 function renderCapacity() {
@@ -3643,8 +3828,8 @@ function renderCapacity() {
     <i aria-hidden="true"><b style="width:${Math.round(d.appointments.length / max * 100)}%"></b></i>
     <small>${d.closed ? 'No slots' : d.openings + ' openings'}</small></button>`).join('');
   const rows = day.slots.map(({doc, slots}) => {
-    const times = slots.slice(0, 4).map(s => `<button type="button" class="plan-slot" onclick="plannerBook(${doc.id},'${day.date}','${s.time}')">${fmtTime(s.time)}</button>`).join('');
-    return `<div class="plan-row"><div>${avatar(doc.name, specOf(doc).color)}<div><b>${esc(doc.name)}</b><small>${esc(specName(doc.specialtyId))}</small></div></div><div class="plan-times">${times || '<small>Fully booked</small>'}</div><button class="plan-link" type="button" onclick="go('appointments',{apptDate:'${day.date}',apptDoctor:'${doc.id}',apptStatus:''})">View day</button></div>`;
+    const times = slots.slice(0, 4).map(s => `<button type="button" class="plan-slot" title="${branchName(branchFor(doc.id,day.date,s.time))}" onclick="plannerBook(${doc.id},'${day.date}','${s.time}')">${fmtTime(s.time)}</button>`).join('');
+    return `<div class="plan-row"><div>${avatar(doc.name, specOf(doc).color)}<div><b>${esc(doc.name)}</b><small>${esc(specName(doc.specialtyId))} · ${[...new Set(sessionsOn(doc,DOW[fromISO(day.date).getDay()]).map(s=>branchFor(doc.id,day.date,s.start)).filter(branchVisible))].map(branchName).join(" / ")}</small></div></div><div class="plan-times">${times || '<small>Fully booked</small>'}</div><button class="plan-link" type="button" onclick="go('appointments',{apptDate:'${day.date}',apptDoctor:'${doc.id}',apptStatus:''})">View day</button></div>`;
   }).join('');
   const forecast = plannerForecast(day.date, byDate, day.appointments.length, selected);
   const estimate = forecast
@@ -3722,6 +3907,7 @@ function plannerForecast(date, byDate, existingCount, doctors) {
 
 /* Workspace navigation. All destinations share one route and permission registry. */
 Object.assign(ICON, {
+  voice: ic('<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>'),
   grid: ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
   spark: ic('<path d="m11 4 1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9L11 4ZM19 3v4m-2-2h4"/>'),
   inbox: ic('<path d="m4.5 5-2 9v5h19v-5l-2-9z"/><path d="M3 14h5l1.5 2h5l1.5-2h5"/>'),
@@ -3730,14 +3916,15 @@ Object.assign(ICON, {
   clinic: ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M10 21v-5h4v5m-2-15v6m-3-3h6"/>')
 });
 const NAV_GROUPS = [
-  ['Workspace', ['dashboard','workflows','assistant']],
+  ['Workspace', ['owner','dashboard','assistant','voice']],
+  ['Front desk', ['inbox','recovery','followups','workflows']],
   ['Patient care', ['appointments','patients','messages','lab','doctors']],
-  ['Clinic operations', ['capacity','billing','inventory','expenses','reports']],
+  ['Clinic operations', ['capacity','billing','deposits','inventory','expenses','reports']],
   ['Administration', ['staff','specialties','audit','settings']]
 ];
 const navExpanded = new Map(NAV_GROUPS.map(([name]) => [name, name !== 'Administration']));
-const TAB_ORDER = ['dashboard','workflows','appointments','assistant','patients','billing'];
-const mobileLabels = {dashboard:'Today',workflows:'Work queue',assistant:'Assistant'};
+const TAB_ORDER = ['owner','dashboard','inbox','recovery','appointments','assistant','billing'];
+const mobileLabels = {owner:'Owner',inbox:'Inbox',recovery:'Recovery',dashboard:'Today',workflows:'Work queue',assistant:'Assistant'};
 function navGroupFor(route) {
   return NAV_GROUPS.find(([,keys]) => keys.includes(route))?.[0] || (route === 'overview' ? 'Workspace' : 'Patient access');
 }
@@ -3758,7 +3945,7 @@ function go(route, params) {
 }
 window.addEventListener('hashchange', () => {
   closeModal();
-  setPageRoute(location.hash.slice(1) || 'dashboard');
+  setPageRoute(location.hash.slice(1) || (can('owner')?'owner':'dashboard'));
 });
 function toggleNav(force) {
   const on = force === undefined ? !document.body.classList.contains('nav-open') : !!force;
@@ -3777,7 +3964,7 @@ function renderNav() {
   }).join('');
   $('#sidebar').innerHTML = `<div class="cd-brand"><div class="cd-brandmark" aria-hidden="true">${ICON.heart}</div><b>CareDesk</b>
     <button class="sb-close" type="button" aria-label="Close menu" onclick="toggleNav(false)">${ICON.x}</button></div>
-    <div class="clinic-switch">${ICON.clinic}<span>${esc(state.settings.clinicName)}</span></div>
+    ${branchPicker()}
     <nav class="nav cd-navigation" aria-label="Workspace sections">${groupHTML}</nav>
     <div class="cd-foot"><div class="cd-public"><a href="#portal" onclick="event.preventDefault();go('portal')">${ICON.external}Patient booking</a><a href="#queue" onclick="event.preventDefault();go('queue')">${ICON.clock}Waiting room</a></div>
     <div class="cd-demo" title="Sample clinic records. Reloading resets this demo."><b></b>Sample data <span>·</span> Session only</div></div>`;
@@ -3795,7 +3982,7 @@ function renderTop() {
 }
 function switchUser(id) {
   closeModal();
-  ui.userId = +id;
+  ui.userId = +id; ui.branchId='all'; ui.portal=null; branchViews.clear();
   const u = currentUser(), me = doctorForUser(u);
   ui.apptDoctor = me ? String(me.id) : '';
   ui.labMine = !!me;
@@ -3805,7 +3992,7 @@ function switchUser(id) {
   go(ui.route);
 }
 function renderView() { $('#view').innerHTML = ROUTES[ui.route].render(); }
-function render() { renderNav(); renderTop(); renderView(); }
+function render() { voiceRouteCleanup(); applyDepositCredits(); renderNav(); renderTop(); renderView(); }
 
 let currentHits = [], activeHit = -1;
 function globalSearch(input) {
@@ -3856,8 +4043,1297 @@ document.addEventListener('keydown', e=>{
 });
 
 
+/* One canonical ledger. The selected workspace exposes a view onto its records. */
+const BRANCHES = [{id:'noida',name:'Noida'},{id:'delhi',name:'South Delhi'}];
+const BRANCH_IDS = BRANCHES.map(b=>b.id);
+const BRANCH_COLLECTIONS = new Set(['appointments','patients','invoices','labOrders','messages','waitlist','expenses','inventory','movements','purchaseOrders','staff','files','activity']);
+let branchMaster = null;
+const branchViews = new Map();
+function branchRawRecords(key) { return (branchMaster || state)[key] || []; }
+function branchName(id) { return BRANCHES.find(b=>b.id===id)?.name || 'All branches'; }
+function branchUserIds(user) { return user?.branchIds?.filter(id=>BRANCH_IDS.includes(id)) || (user?.role === 'Admin' ? BRANCH_IDS : ['noida']); }
+function branchAllowed(id) { return branchUserIds(currentUser()).includes(id); }
+function currentBranch() {
+  const ids = branchUserIds(currentUser());
+  return ids.includes(ui.branchId) ? ui.branchId : ids.length>1 && (!ui.branchId || ui.branchId==='all') ? 'all' : ids[0];
+}
+function branchVisible(id) { return branchAllowed(id) && (currentBranch()==='all' || currentBranch()===id); }
+function branchWriteId() { const b=currentBranch(); return b && b!=='all' ? b : branchUserIds(currentUser())[0] || 'noida'; }
+
+function branchFor(doctorId,date,time) {
+  const doc = branchRawRecords('doctors').find(d=>d.id===+doctorId);
+  if (!doc || !date) return doc?.homeBranch || 'noida';
+  const day = DOW[fromISO(date).getDay()];
+  const session = time ? sessionAt(doc,day,time) : sessionsOn(doc,day)[0];
+  return session?.branches?.[day] || doc.homeBranch || 'noida';
+}
+function branchOf(row) {
+  if (!row) return branchWriteId();
+  if (BRANCH_IDS.includes(row.branchId)) return row.branchId;
+  if (row.appointmentId) {
+    const a=branchRawRecords('appointments').find(a=>a.id===row.appointmentId);
+    if (a) return a.branchId || branchFor(a.doctorId,a.date,a.time);
+  }
+  if (row.doctorId && row.date) return branchFor(row.doctorId,row.date,row.time);
+  return row.branchIds?.[0] || branchWriteId();
+}
+function branchAssign(key,row,initial) {
+  if (key==='patients') {
+    if (!row.branchIds?.length) row.branchIds=[initial ? (row.id%3===0?'delhi':'noida') : branchWriteId()];
+    return;
+  }
+  if (BRANCH_IDS.includes(row.branchId)) return;
+  const linked=key==='messages' && /^(appt|fu|req|missed|inv):([0-9]+)/.exec(row.ref||'');
+  if (linked) {
+    const ref=branchRawRecords(linked[1]==='inv'?'invoices':'appointments').find(r=>r.id===Number(linked[2]));
+    if(ref) row.branchId=branchOf(ref);
+  }
+  if (!row.branchId && row.itemId) row.branchId=branchRawRecords('inventory').find(r=>r.id===row.itemId)?.branchId;
+  if (!row.branchId && row.patientId && !row.appointmentId && !row.doctorId) row.branchId=branchRawRecords('patients').find(p=>p.id===row.patientId)?.branchIds?.[0];
+  if (!row.branchId) row.branchId=row.appointmentId || row.doctorId && row.date ? branchOf(row) : initial ? ((row.id || 0)%3===0?'delhi':'noida') : branchWriteId();
+  if (key==='appointments') branchLinkPatient(row.patientId,row.branchId);
+}
+function branchLinkPatient(patientId,id) {
+  const p=branchRawRecords('patients').find(p=>p.id===patientId);
+  if(p && !p.branchIds?.includes(id)) { p.branchIds=[...new Set([...(p.branchIds||[]),id])]; branchViews.delete('patients'); }
+}
+function branchRecordVisible(key,row,id) {
+  return key==='patients' ? row.branchIds?.includes(id) : row.branchId===id;
+}
+function branchDataView(raw) {
+  return new Proxy(raw,{
+    get(target,key) {
+      const rows=target[key];
+      if (!BRANCH_COLLECTIONS.has(key) || !Array.isArray(rows)) return rows;
+      const scope=currentBranch();
+      const latest=branchViews.get(key);
+      if (latest && latest.scope===scope && latest.source===rows && latest.length===rows.length) return latest.view;
+      const view=scope==='all' ? rows.slice() : rows.filter(row=>branchRecordVisible(key,row,scope));
+      for (const method of ['push','unshift']) Object.defineProperty(view,method,{value:(...added)=>{
+        for(const row of added){
+          branchAssign(key,row,false);
+          if(key==='appointments') branchLinkPatient(row.patientId,row.branchId);
+        }
+        rows[method](...added); branchViews.delete(key);
+        if(key==='activity' && rows.length>500) rows.length=500;
+        return Array.prototype[method].apply(view,added);
+      }});
+      branchViews.set(key,{scope,source:rows,length:rows.length,view});
+      return view;
+    },
+    set(target,key,value) {
+      if (BRANCH_COLLECTIONS.has(key) && Array.isArray(value)) {
+        const scope=currentBranch();
+        const other=scope==='all'?[]:target[key].filter(row=>!branchRecordVisible(key,row,scope));
+        for (const row of value) branchAssign(key,row,false);
+        target[key]=other.concat(value); branchViews.delete(key); return true;
+      }
+      target[key]=value;return true;
+    }
+  });
+}
+function branchInstall(raw, populate) {
+  branchMaster=raw; branchViews.clear(); ui.branchId='all';
+  const fresh=!raw.branchVersion;
+  if (fresh) {
+    raw.doctors.forEach((d,i)=>{
+      d.homeBranch=i%3===1 ? 'delhi':'noida';
+      for(const session of d.sessions) {
+        session.branches=Object.fromEntries(session.days.map(day=>[day,i===0 ? (session.label==='Evening'||['Mon','Wed','Fri'].includes(day)?'noida':'delhi') : i===2 ? (session.label==='Evening'?'delhi':'noida') : d.homeBranch]));
+      }
+    });
+    for(const u of raw.users) u.branchIds=['Admin','Doctor','Accountant'].includes(u.role)?BRANCH_IDS.slice():[u.role==='Lab technician'?'delhi':'noida'];
+    raw.users.push({id:uid(),name:'Kiran Sethi',role:'Receptionist',email:'kiran.sethi@sunriseclinic.example',status:'Active',branchIds:['delhi']});
+    for(const key of ['patients','appointments','invoices','labOrders','inventory','movements','purchaseOrders','expenses','staff','files','waitlist','messages','activity']){
+      for(const row of raw[key]||[]) branchAssign(key,row,true);
+    }
+    for(const key of ['invoices','labOrders','files','messages']) for(const row of raw[key]||[]) if(row.patientId) branchLinkPatient(row.patientId,row.branchId);
+    raw.branchVersion=1;
+  }
+  state=branchDataView(raw);
+  if(fresh && populate && raw.patients.length) {
+    seedContact(); seedDeskTools(); recoverySeed();
+  }
+}
+function branchOpenSlots(doctorId,date,branchId,duration=30) {
+  if (!branchAllowed(branchId) || !date || date<TODAY_ISO) return [];
+  const doc=branchRawRecords('doctors').find(d=>d.id===+doctorId);
+  if(!doc || doc.status!=='Active') return [];
+  const now=new Date();
+  const day=DOW[fromISO(date).getDay()];
+  const bookings=branchRawRecords('appointments').filter(a=>a.date===date);
+  return slotsFor(doc,day).filter(s=>branchFor(doc.id,date,s.time)===branchId &&
+    (date!==TODAY_ISO || toMin(s.time)>now.getHours()*60+now.getMinutes()) &&
+    scheduleSlotFits(doc,date,s.time,duration,null,bookings)).map(s=>s.time);
+}
+function branchBook(data) {
+  const {doctorId,date,time,branchId,patientId}=data;
+  const patient=branchRawRecords('patients').find(p=>p.id===patientId);
+  const doc=branchRawRecords('doctors').find(d=>d.id===doctorId);
+  if(!can('appointments') || !branchAllowed(branchId) || !doc || !patient || !date || !time || date<TODAY_ISO || branchFor(doctorId,date,time)!==branchId) return null;
+  const duration=+data.duration||30, bookings=branchRawRecords('appointments').filter(a=>a.date===date);
+  if(!scheduleSlotFits(doc,date,time,duration,null,bookings,data.recoveryCaseId)) return null;
+  const start=toMin(time);
+  if(bookings.some(a=>a.patientId===patientId && a.status!=='Cancelled' && start < toMin(a.time)+(+a.duration||30) && toMin(a.time)<start+duration)) return null;
+  const appt={...data,id:uid(),patientId,doctorId,date,time,duration,branchId,reason:data.reason||'Consultation',status:'Scheduled',source:data.source||'Front desk',bookedBy:currentUser().name,bookedAt:TODAY_ISO,notes:data.notes||''};
+  state.appointments.push(appt);
+  branchLinkPatient(patientId,branchId);
+  log('Booked '+patient.name+' with '+doc.name+' at '+branchName(branchId),'appointments');
+  return appt;
+}
+function branchSelect(id) {
+  if (id==='all' ? branchUserIds(currentUser()).length<2 : !branchAllowed(id)) return;
+  closeModal(); ui.branchId=id; branchViews.clear(); ui.portal=null; ui.planDoctor=''; ui.apptDoctor=doctorForUser(currentUser())?.id || '';
+  ui.patientPage=ui.invPage=1; ui.opsPage=0;
+  go(ui.route);
+}
+function branchPicker() {
+  const ids=branchUserIds(currentUser()), selected=currentBranch();
+  const options=(ids.length>1?['all']:[]).concat(ids);
+  return `<label class="clinic-switch cd-branch">${ICON.clinic}<span>Sunrise clinic group<select aria-label="Clinic branch" onchange="branchSelect(this.value)">${options.map(id=>`<option value="${id}" ${id===selected?'selected':''}>${esc(branchName(id))}</option>`).join('')}</select></span></label>`;
+}
+
+/* Management views use payment dates for cash and visit dates for attendance. */
+function ownerRange() {
+  const days=[1,7,30].includes(+ui.ownerDays)?+ui.ownerDays:7;
+  return {days,from:iso(addDays(TODAY,1-days)),to:TODAY_ISO,priorFrom:iso(addDays(TODAY,1-2*days)),priorTo:iso(addDays(TODAY,-days))};
+}
+function ownerPeriodBranch(id,from,to) {
+  const inside=d=>d>=from&&d<=to;
+  const visits=branchRawRecords('appointments').filter(a=>a.branchId===id && inside(a.date));
+  const invoices=branchRawRecords('invoices').filter(i=>i.branchId===id);
+  const payments=invoices.flatMap(i=>(i.payments||[]).filter(p=>inside(p.date)&&!p.depositId).map(p=>({date:p.date,number:i.number,amount:p.amount,id:i.id})));
+  const issued=invoices.filter(i=>inside(i.date));
+  const due=invoices.filter(i=>invBalance(i)>0);
+  const dep=depositMetrics(id,from,to);
+  const total=sum(payments.map(p=>p.amount))+dep.net;
+  return {visits,attended:visits.filter(a=>a.status==='Completed').length,missed:visits.filter(a=>a.status==='No show').length,issued,billed:sum(issued.map(invTotal)),payments,invoiceCash:sum(payments.map(p=>p.amount)),deposits:dep,net:total,due,balance:sum(due.map(invBalance)),contacts:contactMetrics(id,from,to)};
+}
+function ownerVisible(id) {
+  return id === 'all' ? currentBranch() === 'all' : branchVisible(id);
+}
+function ownerPeriod(id,from,to) {
+  if (id !== 'all') return ownerPeriodBranch(id,from,to);
+  const branches=BRANCH_IDS.filter(branchVisible).map(b=>ownerPeriodBranch(b,from,to));
+  const total=key=>sum(branches.map(b=>b[key]));
+  return {visits:branches.flatMap(b=>b.visits),payments:branches.flatMap(b=>b.payments),
+    issued:branches.flatMap(b=>b.issued),attended:total('attended'),invoiceCash:total('invoiceCash'),
+    billed:total('billed'),net:total('net'),deposits:{net:sum(branches.map(b=>b.deposits.net))}};
+}
+function ownerChange(n,currency=false){return (n>0?'+':n<0?'−':'')+(currency?money(Math.abs(n)):Math.abs(n));}
+function ownerOpenBranch(id,view='owner') { if(!(id==='all'?currentBranch()==='all':branchAllowed(id)))return;closeModal(); ui.branchId=id; branchViews.clear(); go(view); }
+function ownerEvidence(id,type,from,to) {
+  if(!can('owner')||!ownerVisible(id))return;
+  const range=from&&to?{from,to}:ownerRange(),m=ownerPeriod(id,range.from,range.to);
+  let body, title;
+  if(type==='collections') {
+    title='Collection evidence';
+    const rows=m.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>[esc(fmtDate(p.date)),esc(p.number),money(p.amount)]);
+    body=`<p>Invoice receipts and refunds ${money(m.invoiceCash)} · Net provider deposits ${money(m.deposits.net)} · Total ${money(m.net)}.</p>${table([{h:'Payment date'},{h:'Invoice'},{h:'Net amount',num:true}],rows,{empty:'No invoice payments this period.'})}<button class="btn" type="button" onclick="ownerOpenBranch('${id}','deposits')">Inspect deposit ledger</button>`;
+  } else if(type==='visits') {
+    title='Completed visits';body=table([{h:'Date'},{h:'Doctor'},{h:'Patient'}],m.visits.filter(a=>a.status==='Completed').sort((a,b)=>b.date.localeCompare(a.date)).map(a=>[fmtDate(a.date),esc(dname(a.doctorId)),esc(pname(a.patientId))]),{empty:'No completed visits.'});
+  } else {
+    title='Invoices issued';body=table([{h:'Invoice'},{h:'Date'},{h:'Billed',num:true}],m.issued.map(i=>[esc(i.number),fmtDate(i.date),money(invTotal(i))]),{empty:'No invoices in this period.'});
+  }
+  openModal({title:title+' · '+esc(branchName(id)),size:'lg',body:`<p class="muted">${fmtDate(range.from)} – ${fmtDate(range.to)}</p>`+body,footer:'<button type="button" class="btn" onclick="closeModal()">Close</button>'});
+}
+function ownerCompare(id,dates) {
+  if(!can('owner')||!ownerVisible(id))return;
+  const r=dates||ownerRange(),a=ownerPeriod(id,r.from,r.to),b=ownerPeriod(id,r.priorFrom,r.priorTo);
+  const diff=a.net-b.net;
+  const desc=diff===0?'were unchanged':(diff<0?'fell by ':'rose by ')+money(Math.abs(diff));
+  const tableRows=[
+    ['Net cash collected',money(b.net),money(a.net),ownerChange(diff,true),'collections'],
+    ['Invoice receipts less refunds',money(b.invoiceCash),money(a.invoiceCash),ownerChange(a.invoiceCash-b.invoiceCash,true),'collections'],
+    ['Deposits less refunds',money(b.deposits.net),money(a.deposits.net),ownerChange(a.deposits.net-b.deposits.net,true),'collections'],
+    ['Completed visits',String(b.attended),String(a.attended),ownerChange(a.attended-b.attended),'visits'],
+    ['Amount billed',money(b.billed),money(a.billed),ownerChange(a.billed-b.billed,true),'invoices']
+  ];
+  const title=branchName(id)+' collections';
+  const body=`<div class="own-insight"><b>Collections ${desc}.</b><p>Invoice payments changed by ${ownerChange(a.invoiceCash-b.invoiceCash,true)} and net deposit receipts changed by ${ownerChange(a.deposits.net-b.deposits.net,true)}. Visit counts and billing below give context for the change.</p></div>`+
+    table([{h:'Measure'},{h:fmtDate(r.priorFrom)+' – '+fmtDate(r.priorTo)},{h:fmtDate(r.from)+' – '+fmtDate(r.to)},{h:'Change'},{h:''}],tableRows.map(v=>[v[0],v[1],v[2],v[3],`<button type="button" class="own-link" onclick="ownerEvidence('${id}','${v[4]}','${r.from}','${r.to}')">Records</button>`]));
+  openModal({title,body,size:'xl',footer:'<button class="btn" type="button" onclick="closeModal()">Close</button>'});
+}
+function ownerTeam() {
+  if(!can('owner'))return;
+  const people=state.users.filter(u=>u.status==='Active');
+  const rows=people.map(u=>[esc(u.name),esc(u.role),branchUserIds(u).map(branchName).join(' · '),u.role==='Admin'?'Group access':`<button type="button" class="own-link" onclick="ownerStaffAccess(${u.id})">Edit access</button>`]);
+  openModal({title:'Staff branch access',size:'lg',body:table([{h:'Staff member'},{h:'Role'},{h:'Branches'},{h:''}],rows),footer:'<button type="button" class="btn" onclick="closeModal()">Close</button>'});
+}
+function ownerStaffAccess(id) {
+  if(!can('owner'))return;
+  const u=byId(state.users,id);if(!u||u.role==='Admin')return;
+  openModal({title:'Branches for '+esc(u.name),size:'sm',body:BRANCHES.map(b=>`<label class="own-check"><input type="checkbox" name="branches[]" value="${b.id}" ${branchUserIds(u).includes(b.id)?'checked':''}>${b.name}</label>`).join(''),submitLabel:'Save access',onSubmit:d=>{
+    const selected=BRANCH_IDS.filter(b=>(d.branches||[]).includes(b));
+    if(!selected.length){modalError('Choose at least one branch.');return false;}
+    u.branchIds=selected;branchViews.clear();log('Updated branch access for '+u.name,'staff');render();ownerTeam();
+  }});
+}
+function ownerCalendar() {
+  if(!can('owner'))return;
+  const start=TODAY;
+  const docs=branchRawRecords('doctors').filter(d=>d.status==='Active');
+  const rows=docs.map(doc=>[esc(doc.name),...Array.from({length:7},(_,i)=>{
+    const date=iso(addDays(start,i)); if(closedOn(date)||onLeave(doc,date))return '—';
+    return sessionsOn(doc,DOW[fromISO(date).getDay()]).map(s=>{
+      const b=branchFor(doc.id,date,s.start);if(!branchVisible(b))return '';
+      return `<div class="own-session"><b>${branchName(b)}</b><small>${fmtTime(s.start)}–${fmtTime(s.end)} · ${esc(s.room)}</small></div>`;
+    }).filter(Boolean).join('')||'—';
+  })]);
+  openModal({title:'Shared doctor roster',size:'xl',body:table([{h:'Doctor'},...Array.from({length:7},(_,i)=>({h:fmtDate(iso(addDays(start,i)))}))],rows),footer:'<button type="button" class="btn" onclick="closeModal()">Close</button>'});
+}
+function renderOwner() {
+  if(!can('owner'))return '';
+  const range=ownerRange();
+  const branches=BRANCHES.filter(b=>branchVisible(b.id));
+  const branchData=branches.map(b=>({b,now:ownerPeriodBranch(b.id,range.from,range.to),prev:ownerPeriodBranch(b.id,range.priorFrom,range.priorTo)}));
+  const amount=k=>sum(branchData.map(row=>row.now[k]));
+  const delta=k=>amount(k)-sum(branchData.map(row=>row.prev[k]));
+  const recovered=recoveryEvents().filter(e=>branchVisible(e.branchId));
+  const recoverTotal=k=>sum(recovered.map(e=>Number(e[k])||0));
+  const kpi=(name,value,note)=>`<div class="own-stat"><span>${name}</span><strong>${value}</strong><small>${note}</small></div>`;
+  const scope=currentBranch()==='all'?'Across both branches':branchName(currentBranch());
+  const rows=branchData.map(({b,now,prev})=>`<tr><th scope="row"><button type="button" class="own-link" onclick="ownerOpenBranch('${b.id}','dashboard')">${b.name}</button></th><td>${now.attended}</td><td>${money(now.billed)}</td><td>${money(now.net)}</td><td>${ownerChange(now.net-prev.net,true)}</td><td><button class="own-link" type="button" onclick="ownerCompare('${b.id}')">Explain change</button></td></tr>`).join('');
+  const metrics=['enquiries','booked','unanswered','followupsDue','followupsBooked','followupsCompleted','followupsAttended'];
+  const c=Object.fromEntries(metrics.map(k=>[k,sum(branchData.map(row=>row.now.contacts[k]||0))]));
+  return `<div class="own-page"><header class="own-head"><div><div class="own-eyebrow">${esc(scope)} · ${fmtDate(range.from)} – ${fmtDate(range.to)}</div><h2>Owner overview</h2><p>Compare branch performance and see what happened after staff followed up.</p></div><label>Reporting period<select class="input" onchange="go('owner',{ownerDays:+this.value})">${[[1,'Today'],[7,'Last 7 days'],[30,'Last 30 days']].map(([n,s])=>`<option value="${n}" ${n===range.days?'selected':''}>${s}</option>`).join('')}</select></label></header>
+    <div class="own-stats">${kpi('Net collections',money(amount('net')),ownerChange(delta('net'),true)+' vs prior period')}${kpi('Completed visits',amount('attended'),ownerChange(delta('attended'))+' vs prior period')}${kpi('New enquiries',c.enquiries,c.booked+' converted to bookings')}${kpi('Outstanding invoices',money(amount('balance')),'Current balance across open invoices')}</div>
+    <section class="own-block"><div class="own-block-head"><h3>Branch comparison</h3><button class="own-link" type="button" onclick="ownerCalendar()">View shared roster</button></div><div class="own-scroll"><table class="own-table"><thead><tr><th>Location</th><th>Visits completed</th><th>Billed</th><th>Net collected</th><th>Change</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>
+    <div class="own-cols"><section class="own-block own-recovery"><div class="own-block-head"><h3>Cancellation recovery</h3><small>All demo activity</small></div><div class="own-track">${[['Offers accepted','accepted'],['Visits attended','attended'],['Callbacks completed','calls']].map(([name,k])=>`<div><strong>${recoverTotal(k)}</strong><span>${name}</span></div>`).join('')}</div>
+      <div class="own-revenue"><strong>${money(recoverTotal('collected'))}</strong><span>Net paid for attended replacement visits</span></div><button class="btn btn-primary" type="button" onclick="go('recovery')">Open cancellation recovery</button></section>
+    <section class="own-block"><div class="own-block-head"><h3>Front desk follow-through</h3></div><div class="own-item"><span>Unanswered enquiries</span><b>${c.unanswered}</b></div><div class="own-item"><span>Follow-ups due in period</span><b>${c.followupsDue}</b></div><div class="own-item"><span>Due follow-ups booked / attended</span><b>${c.followupsBooked} / ${c.followupsAttended}</b></div><div class="own-actions"><button class="own-link" type="button" onclick="go('inbox')">Open shared inbox</button><button class="own-link" type="button" onclick="go('followups')">Open follow-ups</button></div></section></div>
+    <div class="own-actions"><button class="btn" type="button" onclick="ownerTeam()">Manage staff branch access</button><button class="btn" type="button" onclick="go('deposits')">Reconcile deposits</button></div></div>`;
+}
+
+function ownerAssistant(question) {
+  const q=question.toLowerCase();
+  const requested=/noida/.test(q)?'noida':/delhi/.test(q)?'delhi':null;
+  const id=requested || currentBranch();
+  const failed=detail=>({title:'Collections comparison',question,detail,evidence:[],actions:[]});
+  if(!ownerVisible(id)) return failed('Select an assigned branch in the sidebar to compare its collections.');
+  const asked=asstRange(q);
+  if(asked.invalid) return failed('Use a period such as this week, last month, or the last 7 days.');
+  const from=asked.explicit?asked.start:iso(addDays(TODAY,-6));
+  const to=asked.explicit && asked.end<TODAY_ISO?asked.end:TODAY_ISO;
+  if(from>to) return failed('Choose a reporting period with posted payments.');
+  const days=daysBetween(from,to)+1, priorFrom=iso(addDays(fromISO(from),-days)),priorTo=iso(addDays(fromISO(from),-1));
+  const a=ownerPeriod(id,from,to), b=ownerPeriod(id,priorFrom,priorTo);
+  const label=branchName(id),diff=a.net-b.net;
+  const title=label+' collections';
+  return {title,question,branchId:id,ownerDates:{from,to,priorFrom,priorTo},period:fmtDate(from)+' – '+fmtDate(to),
+    detail:`Net collections ${diff===0?'were unchanged':(diff<0?'fell by ':'rose by ')+money(Math.abs(diff))} compared with ${fmtDate(priorFrom)}–${fmtDate(priorTo)}. Invoice cash changed by ${ownerChange(a.invoiceCash-b.invoiceCash,true)} and net deposit receipts by ${ownerChange(a.deposits.net-b.deposits.net,true)}.`,
+    evidence:[['Net cash collected',money(a.net)],['Prior comparable period',money(b.net)],['Change in completed visits',ownerChange(a.attended-b.attended)],['Change in amount billed',ownerChange(a.billed-b.billed,true)]].map(([label,value])=>({label,value,source:id==='all'?'Both branch ledgers':branchName(id)+' branch records'})),
+    actions:[{label:'Inspect comparison and records',dest:'owner-evidence'}]};
+}
+
+/* Cancellation recovery is session-only. A case owns one cancelled slot, one current offer
+   and the resulting appointment ID. Outcomes follow the appointment and invoice ledgers. */
+const REC_OFFER_MINUTES = 15;
+let recAlarm = null;
+function recCases() { return state.recoveryCases || (state.recoveryCases = []); }
+function recType(record) {
+  return String(record.visitType || (/follow[ -]?up|review visit/i.test(record.reason || '') ? 'Follow-up' : 'Consultation')).toLowerCase();
+}
+function recStart(slot) { return new Date(slot.date + 'T' + slot.time + ':00').getTime(); }
+function recOverlap(start, length, otherStart, otherLength) {
+  return toMin(start) < toMin(otherStart) + Number(otherLength || 30) && toMin(otherStart) < toMin(start) + Number(length || 30);
+}
+function recLive(offer) { return offer && offer.status === 'Offered' && offer.expiresAt > Date.now(); }
+function recCurrent(c) { return c.offers.find(o => o.status === 'Offered'); }
+function recoverySlotHeld(doctorId, date, time, duration, exceptCaseId) {
+  return (state.recoveryCases || []).some(c => c.id !== exceptCaseId && c.doctorId === doctorId && c.date === date &&
+    recOverlap(time,duration,c.time,c.duration) && c.offers.some(recLive));
+}
+function recPatient(wait) {
+  if (wait.patientId) return byId(state.patients, wait.patientId);
+  const num = String(wait.phone || '').replace(/\D/g,'');
+  if (num.length < 7) return null;
+  const matches = state.patients.filter(p => String(p.phone || '').replace(/\D/g,'') === num);
+  return matches.length === 1 ? matches[0] : null;
+}
+function recChannel(patient) {
+  if (!patient?.phone || !patient.consent) return '';
+  return [state.settings.messaging.channel,'WhatsApp','SMS'].find(ch =>
+    ['WhatsApp','SMS'].includes(ch) && patient.consent[ch.toLowerCase()]) || '';
+}
+function recCanUse(c) { return can('recovery') && branchAllowed(c.branchId) && branchVisible(c.branchId); }
+function recFits(c) {
+  const doc = byId(state.doctors,c.doctorId);
+  if (!doc || doc.status !== 'Active' || recStart(c) <= Date.now() || branchFor(doc.id,c.date,c.time) !== c.branchId) return false;
+  return scheduleSlotFits(doc,c.date,c.time,c.duration,null,branchRawRecords('appointments'),c.id);
+}
+function recPatientFree(c, patientId) {
+  return !branchRawRecords('appointments').some(a => a.patientId === patientId && a.date === c.date && !['Cancelled','No show'].includes(a.status) &&
+    recOverlap(a.time,a.duration,c.time,c.duration));
+}
+function recMatch(c,w) {
+  if (!w || w.status !== 'Waiting' || w.doctorId !== c.doctorId || w.date !== c.date || (w.branchId && w.branchId !== c.branchId)) return false;
+  if (recType(w) !== c.visitType.toLowerCase()) return false;
+  const start = toMin(c.time), end = start + c.duration;
+  if (w.earliest && start < toMin(w.earliest) || w.latest && end > toMin(w.latest) || (w.duration && Number(w.duration) > c.duration)) return false;
+  const p = recPatient(w); if (!p || p.id === c.originalPatientId || !recPatientFree(c,p.id)) return false;
+  return !recCases().some(other => other.id !== c.id && other.date === c.date && recOverlap(other.time,other.duration,c.time,c.duration) &&
+    other.offers.some(o => o.patientId === p.id && recLive(o)));
+}
+function recCandidates(c) {
+  const used = new Set(c.offers.map(o => o.waitId));
+  const people = new Set(c.offers.map(o => o.patientId));
+  return state.waitlist.filter(w => {
+    if (used.has(w.id) || !recMatch(c,w)) return false;
+    const p = recPatient(w); return !people.has(p.id);
+  }).sort((a,b) => String(a.addedOn||'').localeCompare(String(b.addedOn||'')) || a.id-b.id);
+}
+function recMakeCase(a) {
+  const branchId = branchOf(a);
+  const c = {id:uid(), branchId, originalPatientId:a.patientId, appointmentId:a.id, doctorId:a.doctorId,
+    date:a.date,time:a.time,duration:Number(a.duration)||30,visitType:recType(a) === 'follow-up' ? 'Follow-up' : 'Consultation',
+    openedAt:Date.now(),offers:[],callbacks:[],replacementId:null,closedReason:''};
+  recCases().push(c); return c;
+}
+function recoveryCancelled(a) {
+  if (!a || a.status !== 'Cancelled' || recStart(a) <= Date.now() ||
+    recCases().some(c => c.appointmentId === a.id)) return;
+  const c = recMakeCase(a);
+  if (recCanUse(c)) recAdvance(c);
+}
+function recAdvance(c) {
+  if (c.closedReason || c.replacementId || recCurrent(c) || !recCanUse(c)) return;
+  if (!recFits(c)) { c.closedReason = 'Slot unavailable'; return; }
+  const w = recCandidates(c).find(w => recChannel(recPatient(w)));
+  if (!w) return;
+  const p = recPatient(w), channel = recChannel(p);
+  const id = uid(), now = Date.now();
+  const expiresAt = Math.min(now + REC_OFFER_MINUTES*60000, recStart(c));
+  const text = `Hi ${p.name.split(' ')[0]}, an earlier booking is available at ${branchName(c.branchId)} with ${dname(c.doctorId)} on ${fmtDate(c.date)} at ${fmtTime(c.time)}. Please accept or decline by ${new Date(expiresAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.`;
+  const msg = sendMessage({ patientId:p.id,type:'Custom',channel,text,ref:'recovery:'+id,silent:true });
+  if (!msg || msg.status === 'Blocked') return;
+  msg.branchId = c.branchId;
+  c.offers.push({id,waitId:w.id,patientId:p.id,channel,status:'Offered',issuedAt:now,expiresAt,messageId:msg.id});
+  log('Waitlist offer prepared for '+p.name+' at '+branchName(c.branchId),'recovery');
+  recArm();
+}
+function recRefresh() {
+  const active = recCases().filter(c => !c.closedReason && !c.replacementId && recCanUse(c));
+  for (const c of active) {
+    const offer = recCurrent(c);
+    const msg = offer && byId(state.messages,offer.messageId);
+    if (!recFits(c)) { if (offer) offer.status='Withdrawn'; c.closedReason='Slot unavailable'; continue; }
+    if (offer && (!recLive(offer) || msg?.status === 'Failed')) {
+      offer.status = msg?.status === 'Failed' ? 'Delivery failed' : 'Expired';
+      recAdvance(c);
+    }
+  }
+  recArm();
+}
+function recArm() {
+  clearTimeout(recAlarm); recAlarm = null;
+  const times = recCases().filter(recCanUse).map(recCurrent).filter(o => o && o.expiresAt > Date.now()).map(o=>o.expiresAt);
+  if (!times.length) return;
+  recAlarm = setTimeout(() => {recRefresh(); if (ui.route==='recovery') renderView();}, Math.max(50,Math.min(...times)-Date.now()+50));
+}
+function recStatus(c) {
+  if (c.replacementId) {
+    const a = byId(branchRawRecords('appointments'),c.replacementId);
+    return a?.status === 'Completed' ? 'Attended' : a?.status === 'Cancelled' ? 'Replacement cancelled' : a?.status === 'No show' ? 'Replacement missed' : 'Slot accepted';
+  }
+  if (c.closedReason) return c.closedReason;
+  return c.offers.some(recLive) ? 'Awaiting reply' : recCandidates(c).length ? 'Ready to match' : 'On watch';
+}
+// One row per original cancellation. A new cancellation after a replacement gets its own case.
+// Only completed replacement visits contribute net, posted cash (including partial payments and refunds).
+function recoveryEvents() {
+  const chargedVisits = new Set();
+  return recCases().filter(c => branchAllowed(c.branchId)).map(c => {
+    const a = c.replacementId && byId(branchRawRecords('appointments'),c.replacementId);
+    const attended = Number(a?.status === 'Completed');
+    let invoices = [];
+    if (a && attended && !chargedVisits.has(a.id)) {
+      invoices = branchRawRecords('invoices').filter(i=>i.appointmentId===a.id && i.patientId===a.patientId);
+      chargedVisits.add(a.id);
+    }
+    const collected = sum(invoices.map(i=>sum((i.payments||[]).map(p=>Number(p.amount)||0))));
+    return {id:c.id,branchId:c.branchId,date:c.date,appointmentId:c.appointmentId,replacementId:c.replacementId,
+      offers:c.offers.length,accepted:Number(!!a),attended,collected,calls:c.callbacks.length,
+      invoiceIds:invoices.map(i=>i.id),status:recStatus(c)};
+  });
+}
+function recBookReplacement(c,w,p) {
+  if (c.replacementId || !recMatch(c,w) || !recFits(c)) return null;
+  const a = branchBook({patientId:p.id,doctorId:c.doctorId,branchId:c.branchId,date:c.date,time:c.time,duration:c.duration,
+    reason:c.visitType,visitType:c.visitType,source:'Waitlist',confirmed:true,approvedBy:currentUser().name,recoveryCaseId:c.id});
+  if (a) { c.replacementId=a.id; w.status='Booked'; w.appointmentId=a.id; }
+  return a;
+}
+function recRespond(caseId, offerId, response) {
+  const c = byId(recCases(),caseId);
+  if (!c || !recCanUse(c)) return;
+  const offer = recCurrent(c);
+  if (!offer || offer.id !== offerId || !recLive(offer)) { recRefresh(); renderView(); toast('This offer has expired or been handled.','warn'); return; }
+  if (response === 'decline' || response === 'expire') {
+    offer.status = response === 'decline' ? 'Declined' : 'Expired';
+    offer.respondedAt=Date.now(); recAdvance(c); render(); return;
+  }
+  if (response !== 'accept') return;
+  const w = byId(state.waitlist,offer.waitId), p = w && recPatient(w);
+  const consent = p?.consent?.[offer.channel.toLowerCase()] && p?.phone && byId(state.messages,offer.messageId)?.status !== 'Failed';
+  if (!p || !consent || !recMatch(c,w) || !recFits(c) || c.replacementId) {
+    offer.status='Withdrawn'; recAdvance(c); render(); toast('Availability or consent changed. The match was refreshed.','warn'); return;
+  }
+  const a = recBookReplacement(c,w,p);
+  if (!a) { offer.status='Withdrawn'; recAdvance(c); render(); toast('This booking now conflicts with another visit.','warn'); return; }
+  offer.status='Accepted'; offer.respondedAt=Date.now();
+  log(p.name+' accepted the released '+fmtTime(c.time)+' slot at '+branchName(c.branchId),'recovery');
+  recArm(); render(); toast('Slot recovered. The replacement is on the appointment schedule.');
+}
+function recRun(caseId) {
+  const c=byId(recCases(),caseId); if (!c || !recCanUse(c)) return;
+  recRefresh(); recAdvance(c); render();
+}
+function recAttend(caseId) {
+  const c=byId(recCases(),caseId); if (!c || !recCanUse(c)) return;
+  const a=byId(branchRawRecords('appointments'),c.replacementId); if (!a || !['Scheduled','Checked in'].includes(a.status)) return;
+  a.status='Completed'; a.inConsult=false; a.recoveryDemoAttendedAt=Date.now();
+  log('Sample attended visit recorded for '+pname(a.patientId),'recovery'); render(); toast('Sample visit marked attended.');
+}
+function recCollect(caseId) {
+  const c=byId(recCases(),caseId); if (!c || !recCanUse(c) || !can('billing') || !hasFlag('finance')) return;
+  const a=byId(branchRawRecords('appointments'),c.replacementId); if (!a || a.status!=='Completed') return;
+  const inv=state.invoices.find(i => i.appointmentId===a.id && i.patientId===a.patientId);
+  if (inv) { if (invBalance(inv)>0) openPaymentModal(inv.id); else openInvoice(inv.id); }
+  else openInvoiceModal({appointmentId:a.id});
+}
+function recCallback(caseId,waitId,accepted) {
+  const c=byId(recCases(),caseId), w=byId(state.waitlist,waitId);
+  if (!c || !recCanUse(c) || !recMatch(c,w) || !w.callbackConsent || c.replacementId || recCurrent(c) || c.callbacks.some(x=>x.waitId===w.id)) { toast('The callback or slot is no longer available.','warn'); return; }
+  const p=recPatient(w);
+  // Only mark a callback complete on an explicit staff action, never when opening a draft.
+  if (accepted) {
+    if (!recBookReplacement(c,w,p)) { toast('The selected time is no longer available.','warn'); return; }
+    c.offers.push({id:uid(),waitId:w.id,patientId:p.id,channel:'Phone',status:'Accepted',issuedAt:Date.now(),respondedAt:Date.now()});
+  }
+  c.callbacks.push({waitId:w.id,patientId:p.id,at:Date.now(),by:currentUser().name});
+  log('Waitlist callback completed for '+p.name,'recovery'); render();
+}
+function recoverySeed() {
+  if (!state.patients.length || recCases().length) return;
+  const used = new Set();
+  for (const branch of BRANCHES) {
+    let slot=null;
+    for (let offset=1;offset<=14 && !slot;offset++) {
+      const date=iso(addDays(TODAY,offset)), dow=DOW[fromISO(date).getDay()];
+      if (closedOn(date)) continue;
+      for (const doc of state.doctors.filter(d=>d.status==='Active' && worksOn(d,dow) && !onLeave(d,date))) {
+        const free=slotsFor(doc,dow).find(s=>branchFor(doc.id,date,s.time)===branch.id && scheduleSlotFits(doc,date,s.time,30,null,branchRawRecords('appointments')));
+        if (free) {slot={doc,date,time:free.time}; break;}
+      }
+    }
+    if (!slot) continue;
+    const eligible=state.patients.filter(p=>!used.has(p.id) && p.consent?.whatsapp && recPatientFree({date:slot.date,time:slot.time,duration:30},p.id));
+    if (eligible.length<3) continue;
+    const [original,...people]=eligible.slice(0,4);
+    const a={id:uid(),patientId:original.id,doctorId:slot.doc.id,branchId:branch.id,date:slot.date,time:slot.time,duration:30,
+      reason:'Consultation',visitType:'Consultation',status:'Cancelled',notes:'',source:'Front desk',bookedBy:'Front desk',bookedAt:TODAY_ISO};
+    state.appointments.push(a); recMakeCase(a);
+    for (const p of people) {
+      used.add(p.id); branchLinkPatient(p.id,branch.id);
+      state.waitlist.push({id:uid(),patientId:p.id,name:p.name,phone:p.phone,doctorId:slot.doc.id,branchId:branch.id,date:slot.date,
+        visitType:'Consultation',earliest:slot.time,latest:fromMin(toMin(slot.time)+30),duration:30,addedOn:TODAY_ISO,status:'Waiting',callbackConsent:true});
+    }
+    // Seeded vacancies begin ready for a staff walkthrough. Subsequent cancellations dispatch immediately.
+  }
+}
+function recButton(label,fn,variant='') {
+  return `<button type="button" class="rc-btn ${variant}" onclick="${fn}">${esc(label)}</button>`;
+}
+function recSelect(id) { ui.recoveryId=id; renderView(); }
+function recOfferTime(o) { return new Date(o.expiresAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+function recDetail(c, event) {
+  const offer=recCurrent(c), booked=c.replacementId && byId(branchRawRecords('appointments'),c.replacementId);
+  const icon = ICON.clock;
+  let action='';
+  if (offer && recLive(offer)) {
+    action=`<div class="rc-dialog"><div class="rc-label">Patient response preview · ${esc(offer.channel)}</div>
+      <h4>${esc(pname(offer.patientId))}</h4><p>${esc(byId(state.messages,offer.messageId)?.text || 'A matching time is available.')}</p>
+      <div class="rc-acts">${recButton('Simulate acceptance','recRespond('+c.id+','+offer.id+",'accept')",'rc-primary')}${recButton('Simulate decline','recRespond('+c.id+','+offer.id+",'decline')")}${recButton('Simulate expiry','recRespond('+c.id+','+offer.id+",'expire')")}</div>
+      <small>${icon} Held until ${esc(recOfferTime(offer))}. An unanswered or declined offer moves to the next eligible patient.</small></div>`;
+  } else if (booked) {
+    const invoice=can('billing') && hasFlag('finance') ? state.invoices.find(i=>i.appointmentId===booked.id && i.patientId===booked.patientId) : null;
+    const attended=event.attended===1;
+    action=`<div class="rc-dialog"><div class="rc-label">Replacement visit</div><h4>${esc(pname(booked.patientId))}</h4>
+      <p>${esc(booked.status)} · ${esc(fmtDay(booked.date))} at ${esc(fmtTime(booked.time))}</p>
+      <div class="rc-acts">${['Scheduled','Checked in'].includes(booked.status) ? recButton('Simulate attended visit','recAttend('+c.id+')','rc-primary') : ''}
+      ${attended && can('billing') && hasFlag('finance') ? recButton(invoice ? (invBalance(invoice) ? 'Record payment' : 'View receipt') : 'Invoice & record payment','recCollect('+c.id+')','rc-primary') : ''}
+      ${recButton('Open schedule',"go('appointments',{apptDate:'"+booked.date+"',apptDoctor:'"+booked.doctorId+"',apptStatus:''})")}</div>
+      ${invoice ? '<small>Linked invoice '+esc(invoice.number)+' · '+esc(money(invoice.paid))+' net paid</small>' : ''}</div>`;
+  } else if (!c.closedReason) {
+    const matches=recCandidates(c), ready=matches.filter(w=>recChannel(recPatient(w))).length;
+    const callback=matches.filter(w=>w.callbackConsent && !c.callbacks.some(x=>x.waitId===w.id))[0];
+    action=`<div class="rc-dialog"><div class="rc-label">Waitlist matching</div><h4>${ready===1?'1 eligible patient':ready+' eligible patients'}</h4>
+      <p>${ready?'Offer the slot in waitlist order. The patient’s doctor, location, visit type, availability and message consent are checked.':'CareDesk will check for a matching waitlist entry when you review this slot.'}</p>
+      <div class="rc-acts">${ready?recButton('Offer next patient','recRun('+c.id+')','rc-primary'):''}
+      ${callback ? recButton('Review callback','recCallView('+c.id+','+callback.id+')') : ''}</div></div>`;
+  } else { action='<div class="rc-dialog"><h4>Recovery closed</h4><p>'+esc(c.closedReason)+'</p></div>'; }
+  const title = (c.visitType || 'Consultation')+' · '+dname(c.doctorId);
+  const trace = c.offers.map(o => '<li><b>'+esc(o.status)+'</b><span>'+esc(pname(o.patientId))+' · '+esc(o.channel)+'</span></li>').join('')+
+    (event.attended ? '<li><b>Attended</b><span>Completed replacement visit</span></li>' : '')+
+    ((can('billing') && hasFlag('finance') && event.collected) ? '<li><b>Net collected</b><span>'+esc(money(event.collected))+' posted to linked invoice payments</span></li>' : '')+
+    c.callbacks.map(call=>'<li><b>Callback completed</b><span>'+esc(pname(call.patientId))+' · '+esc(call.by)+'</span></li>').join('');
+  return `<section class="rc-panel rc-detail"><div class="rc-label">${esc(branchName(c.branchId))}</div>
+    <h3>${esc(fmtDay(c.date))} · ${esc(fmtTime(c.time))}</h3><p>${esc(title)} · ${c.duration} min</p>${action}
+    <details class="rc-log" open><summary>Recovery history</summary><ol><li><b>Slot released</b><span>Original appointment #${c.appointmentId}</span></li>${trace}</ol></details></section>`;
+}
+function recCallView(cid,wid) {
+  const c=byId(recCases(),cid),w=byId(state.waitlist,wid); if (!c || !recCanUse(c) || !recMatch(c,w) || !w.callbackConsent) return;
+  const p=recPatient(w);
+  openModal({title:'Waitlist callback',size:'sm',body:`<p><b>${esc(p.name)}</b> · ${esc(w.phone)}</p><p>This patient requested a callback for ${esc(fmtDay(c.date))} with ${esc(dname(c.doctorId))}.</p>`,
+    footer:`<div class="left acts">${typeof contactCanInbox==='function' && contactCanInbox() ? recButton('Create inbox task','recCallTask('+cid+','+wid+')'):''}</div><button class="btn" type="submit" value="called">Log call</button><button class="btn btn-primary" type="submit" value="accepted">Patient accepted · book slot</button>`,
+    onSubmit:d=>recCallback(cid,wid,d._action==='accepted')});
+}
+function recCallTask(cid,wid) {
+  const c=byId(recCases(),cid), w=byId(state.waitlist,wid); if (!c || !recCanUse(c) || !recMatch(c,w) || !w.callbackConsent || !contactCanInbox()) return;
+  contactVoiceCallback('Offer '+fmtTime(c.time)+' with '+dname(c.doctorId)+' on '+fmtDate(c.date)+' at '+branchName(c.branchId)+'. Recovery case #'+c.id+'.',c.branchId,recPatient(w).id);
+}
+function renderRecovery() {
+  if (!can('recovery')) return '';
+  recRefresh();
+  const cases=recCases().filter(recCanUse).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)||b.id-a.id);
+  const events=recoveryEvents().filter(e=>branchVisible(e.branchId)), byCase=new Map(events.map(e=>[e.id,e]));
+  const c=cases.find(s=>s.id===ui.recoveryId)||cases[0];
+  const metrics=[['Released slots',cases.length],['Accepted offers',sum(events.map(e=>e.accepted))],['Visits attended',sum(events.map(e=>e.attended))]];
+  if (hasFlag('finance') && can('billing')) metrics.push(['Net collected',money(sum(events.map(e=>e.collected)))]);
+  const cards=metrics.map(([name,value])=>'<div class="rc-metric"><span>'+esc(name)+'</span><strong>'+esc(value)+'</strong></div>').join('');
+  const choices=cases.map(s=>`<button type="button" class="rc-case" aria-pressed="${s===c}" onclick="recSelect(${s.id})"><span>${esc(branchName(s.branchId))} · ${esc(fmtDate(s.date))}</span><b>${esc(fmtTime(s.time))} · ${esc(dname(s.doctorId))}</b><small>${esc(byCase.get(s.id).status)}</small></button>`).join('');
+  return `<div class="rc-work"><header><h2>Cancellation recovery</h2><p>Fill released appointments and track each replacement through attendance and payment.</p></header>
+    <div class="rc-metrics">${cards}</div><div class="rc-grid"><section aria-label="Released slots" class="rc-panel rc-list"><h3>Released slots</h3>${choices||'<p>No released slots in this branch.</p>'}</section>
+    ${c ? recDetail(c,byCase.get(c.id)) : '<section class="rc-panel"><h3>No recovery cases yet</h3><p>Cancelling a future appointment creates a vacancy here.</p></section>'}</div></div>`;
+}
+
+// Shared desk enquiries and checkout scheduling use the same branch appointment book.
+function contactCanInbox() { return can('appointments') && can('messages'); }
+function contactCanFollowups() { return can('appointments'); }
+function contactData() {
+  if (!state.contactDesk) state.contactDesk = { threads: [], followups: {} };
+  return state.contactDesk;
+}
+function contactAssignees(branch) {
+  return state.users.filter(u => u.status === 'Active' && roleOf(u).perms.includes('messages') && roleOf(u).perms.includes('appointments') &&
+    (typeof branchUserIds !== 'function' || branchUserIds(u).includes(branch)));
+}
+function contactEvent(side, text, author, ts = Date.now()) { return { side, text, author, ts }; }
+function seedContact() {
+  if (state.contactDesk || !state.patients.length) return;
+  const store = contactData(), pool = state.patients.filter(p => p.consent?.whatsapp);
+  const samples = [
+    ['WhatsApp','Can I book a consultation this week?',0,2],
+    ['Missed call','Missed call at reception. Please call back about clinic hours.',0,14],
+    ['WhatsApp','कल शाम डॉक्टर के साथ अपॉइंटमेंट मिल सकती है?',0,23],
+    ['WhatsApp','What is the fee for my consultation?',1,47],
+    ['WhatsApp','Kya meri appointment reschedule ho sakti hai?',0,72]
+  ];
+  BRANCHES.forEach((b,bi) => samples.forEach(([channel,note,replied,mins],i) => {
+    const localPatients=pool.filter(p=>p.branchIds?.includes(b.id));
+    const patient = localPatients[bi*12+i]; if (!patient) return;
+    const doctors = state.doctors.filter(d=>d.status==='Active' && d.sessions.some(session=>Object.values(session.branches||{}).includes(b.id)));
+    const doctor = doctors[i % doctors.length] || state.doctors[0];
+    const ts = Date.now() - (mins + bi * 3)*60000;
+    const thread = { id: uid(), branchId:b.id, channel, name:patient.name, phone:patient.phone, patientId:patient.id, doctorId:doctor?.id, owner: null, created:ts,
+      permission:channel==='WhatsApp', archived:false, events:[contactEvent('in',note,patient.name,ts)] };
+    if (replied) { thread.owner = contactAssignees(b.id)[0]?.id || null; thread.events.push(contactEvent('out','We can check the consultation fee with the front desk. Which doctor would you like to see?', 'Front desk',ts+60000)); }
+    store.threads.push(thread);
+  }));
+  for (const branch of BRANCHES) {
+    const booked = state.appointments.find(a=>branchOf(a)===branch.id && a.date>TODAY_ISO && a.status==='Scheduled' && byId(state.patients,a.patientId)?.consent?.whatsapp);
+    if (!booked) continue;
+    const patient=byId(state.patients,booked.patientId), created=Date.now()-86400000;
+    const id=uid();
+    booked.enquiryId=id;
+    store.threads.push({id,branchId:branch.id,channel:'WhatsApp',name:patient.name,phone:patient.phone,patientId:patient.id,doctorId:booked.doctorId,owner:contactAssignees(branch.id)[0]?.id||null,
+      created,archived:false,permission:true,appointmentId:booked.id,events:[contactEvent('in','Can I get an appointment this week?',patient.name,created),contactEvent('out','Your appointment is booked for '+fmtDate(booked.date)+' at '+fmtTime(booked.time)+'.','Front desk',created+180000)]});
+    const samples=state.appointments.filter(a=>branchOf(a)===branch.id && a.record?.followUp && a.record.followUp>=iso(addDays(TODAY,-7)) && a.record.followUp<=iso(addDays(TODAY,6)));
+    for (const original of samples) {
+      const next=state.appointments.find(a=>a.patientId===original.patientId && a.doctorId===original.doctorId && !a.followUpFor && a.date>=original.record.followUp && a.date<=iso(addDays(fromISO(original.record.followUp),6)) && a.id!==original.id && branchOf(a)===branch.id && ['Completed','Scheduled','Checked in'].includes(a.status));
+      if (next) { next.followUpFor=original.id; store.followups[original.id]={appointmentId:next.id,bookedAt:next.bookedAt}; }
+    }
+  }
+}
+function contactLocalDate(ts) { return iso(new Date(ts)); }
+function contactEnquiry(id) {
+  if (!contactCanInbox()) return null;
+  return contactData().threads.find(t => t.id===Number(id) && branchVisible(t.branchId)) || null;
+}
+function contactLastInbound(t) { return [...t.events].reverse().find(e=>e.side==='in'); }
+function contactUnanswered(t) {
+  const last=[...t.events].reverse().find(e=>e.side==='in'||e.side==='out');
+  return !t.archived && last?.side==='in' && last.ts!==t.resolvedInbound;
+}
+function contactCanReply(t) {
+  if (t.channel !== 'WhatsApp') return true;
+  const p = t.patientId && byId(state.patients,t.patientId);
+  return t.patientId ? !!p?.consent?.whatsapp : !!t.permission;
+}
+function contactIntent(text) {
+  const s=String(text).toLowerCase(), hi=/[\u0900-\u097f]|\b(kya|kaise|chahiye|meri|kal|mujhe|kab|kitna|kitni|sakti|baje|shaam)\b/.test(s);
+  const match = /reschedul|change.{0,20}(time|appoint)|rebook|बदल|बदलना|shift|badal|doosr/.test(s)?'Reschedule':
+    /fee|cost|price|charge|कीमत|शुल्क|फीस|paise|paisa|kharch/.test(s)?'Fees':
+    /hour|opening|timing|कब खुल|samay|kitne baje/.test(s)?'Clinic hours':
+    /book|appoint|slot|consult|schedule|अपॉइंट|समय|मिल|दिखाना|डॉक्टर/.test(s)?'Booking':'Callback';
+  return {label:match,hi};
+}
+function contactSlotWindow(doc,branch,from,days=7) {
+  const slots=[];
+  if (!doc || !branchAllowed(branch)) return slots;
+  for(let i=0;i<days;i++){
+    const date=iso(addDays(fromISO(from),i));
+    for (const time of branchOpenSlots(doc,date,branch,30)) {
+      if(date===TODAY_ISO && time <= new Date().toTimeString().slice(0,5)) continue;
+      slots.push({date,time});
+      if(slots.length===18) return slots;
+    }
+  }
+  return slots;
+}
+function contactSuggested(t) {
+  const {label,hi}=contactIntent(contactLastInbound(t)?.text);
+  const clinic=state.settings.clinicName, branch=branchName(t.branchId), doctor=byId(state.doctors,t.doctorId);
+  const slot=(label==='Booking'||label==='Reschedule') && doctor ? contactSlotWindow(doctor.id,t.branchId,TODAY_ISO)[0] : null;
+  if(label==='Booking'||label==='Reschedule') {
+    if(slot) return hi ? 'नमस्ते! '+branch+' में '+doctor.name+' के साथ '+fmtDate(slot.date)+' को '+fmtTime(slot.time)+' का स्लॉट उपलब्ध है। क्या यह समय आपके लिए ठीक है?' :
+      'Hello! '+doctor.name+' has an opening at '+branch+' on '+fmtDate(slot.date)+' at '+fmtTime(slot.time)+'. Would that time work for you?';
+    return hi ? 'नमस्ते! कृपया अपने पसंदीदा डॉक्टर और दिन की जानकारी दें। हम उपलब्ध समय जाँचेंगे।' : 'Hello! Which doctor and day would you prefer? We can check the available appointments.';
+  }
+  if(label==='Fees') return hi ? 'कृपया डॉक्टर और विज़िट का प्रकार बताएं ताकि हम सही परामर्श शुल्क की पुष्टि कर सकें।' : 'Which doctor and type of visit are you considering? We can confirm the applicable consultation fee.';
+  if(label==='Clinic hours') {
+    const day=DOW[TODAY.getDay()],hours=state.settings.hours[day],closed=closedOn(TODAY_ISO);
+    return hi ? (closed?'आज क्लिनिक बंद है। किस दिन की उपलब्धता जानना चाहेंगे?':'आज '+clinic+' का समय '+fmtTime(hours.open)+' से '+fmtTime(hours.close)+' तक है। क्या आप उपलब्ध अपॉइंटमेंट जानना चाहेंगे?') :
+      (closed?'The clinic is closed today. Which day would you like us to check?':clinic+' is open today from '+fmtTime(hours.open)+' to '+fmtTime(hours.close)+'. Would you like us to check a consultation time?');
+  }
+  return hi?'नमस्ते! कृपया बताइए कि रिसेप्शन आपकी किस तरह मदद कर सकता है।':'Hello from '+clinic+'. How can our front desk help you?';
+}
+function contactStatus(t) {
+  if(t.archived) return 'Archived';
+  const book=contactAppointmentFor('inbox',t);
+  if(contactUnanswered(t)) return 'Needs reply';
+  if(book && !['Cancelled','No show'].includes(book.status)) return 'Booked';
+  return 'Awaiting patient';
+}
+function contactGo(view,fields={}) { go(view,fields); }
+function contactSelectOptions(rows,selected) {
+  return rows.map(([value,label])=>'<option value="'+esc(value)+'" '+(String(value)===String(selected)?'selected':'')+'>'+esc(label)+'</option>').join('');
+}
+function contactAction(label,onclick,primary=false) { return '<button type="button" class="ct-btn'+(primary?' ct-primary':'')+'" onclick="'+onclick+'">'+esc(label)+'</button>'; }
+function contactTag(label,kind='') {return '<span class="ct-tag '+kind+'">'+esc(label)+'</span>';}
+function contactField(label,control) { return '<label class="ct-field"><span>'+esc(label)+'</span>'+control+'</label>'; }
+function contactPage(length,page,size,route,param) {
+  const pages=Math.ceil(length/size);
+  if(pages<=1) return '';
+  return '<div class="ct-page"><span>Page '+(page+1)+' of '+pages+'</span><div>'+
+    (page?contactAction('Previous',"go('"+route+"',{"+param+":"+(page-1)+"})"):'')+
+    (page<pages-1?contactAction('Next',"go('"+route+"',{"+param+":"+(page+1)+"})"):'')+'</div></div>';
+}
+function renderInbox() {
+  if(!contactCanInbox()) return '';
+  const all=contactData().threads.filter(t=>branchVisible(t.branchId));
+  const filter=ui.ctFilter||'open', list=all.filter(t=>filter==='archived'?t.archived:!t.archived && (filter==='mine'?t.owner===currentUser().id:filter==='needs'?contactUnanswered(t):true))
+    .sort((a,b)=>Number(contactUnanswered(b))-Number(contactUnanswered(a))||b.events.at(-1).ts-a.events.at(-1).ts);
+  const page=Math.min(ui.ctPage||0,Math.max(0,Math.ceil(list.length/10)-1));
+  const tabs=[['open','Open'],['needs','Needs reply'],['mine','Assigned to me'],['archived','Archived']].map(([id,label])=>'<button type="button" class="ct-tab" aria-pressed="'+(id===filter)+'" onclick="go(\'inbox\',{ctFilter:\''+id+'\',ctPage:0})">'+label+'</button>').join('');
+  const rows=list.slice(page*10,page*10+10).map(t=>{
+    const last=t.events.at(-1), owner=byId(state.users,t.owner);
+    return '<button type="button" class="ct-thread" onclick="contactOpen('+t.id+')"><span class="ct-monogram">'+esc(initials(t.name))+'</span><span class="ct-thread-body"><strong>'+esc(t.name)+'</strong><span>'+esc(last.text)+'</span><small>'+esc(branchName(t.branchId))+' · '+esc(t.channel)+' · '+esc(owner?.name||'Unassigned')+'</small></span>'+contactTag(contactStatus(t),contactUnanswered(t)?'ct-warm':'')+'</button>';}).join('');
+  return '<div class="ct-work"><div class="ct-head"><div><h2>Front desk conversations</h2><p>'+all.filter(contactUnanswered).length+' awaiting a staff reply</p></div>'+contactAction('New enquiry','contactCompose()',true)+'</div><section class="ct-panel"><div class="ct-tabs">'+tabs+'</div>'+(rows||'<div class="ct-empty">No enquiries in this view.</div>')+contactPage(list.length,page,10,'inbox','ctPage')+'</section></div>';
+}
+function contactCompose(note='',branch=null,patientId=null,channel='WhatsApp') {
+  if(!contactCanInbox()) { toast('Inbox access is required.','warn'); return; }
+  const visible=BRANCHES.filter(b=>branchVisible(b.id)); if(!visible.length) return;
+  if(branch && !branchVisible(branch)) { toast('Switch to the requested branch to log this enquiry.','warn'); return; }
+  const localBranch=visible.find(b=>b.id===branch)?.id||visible[0].id;
+  const p=patientId ? byId(state.patients,patientId) : null, pName=p?p.name:'';
+  const select=contactSelectOptions(visible.map(b=>[b.id,b.name]),localBranch);
+  const body='<div class="ct-form">'+contactField('Branch','<select class="input" name="branch">'+select+'</select>')+contactField('Channel','<select class="input" name="channel">'+contactSelectOptions([['WhatsApp','WhatsApp'],['Missed call','Missed call']],channel)+'</select>')+
+    contactField('Caller or patient name','<input class="input" required name="name" value="'+esc(pName)+'" maxlength="100">')+contactField('Phone number','<input class="input" type="tel" required name="phone" value="'+esc(p?.phone||'')+'" maxlength="25">')+
+    '</div>'+contactField('Enquiry or callback note','<textarea class="input" name="note" required maxlength="1500" rows="3">'+esc(note)+'</textarea>')+
+    '<label class="ct-check"><input name="wa" type="checkbox" '+(p?.consent?.whatsapp?'checked':'')+'> This caller has agreed to receive WhatsApp replies.</label>';
+  openModal({title:channel==='Missed call'?'Log a callback':'New enquiry',body,submitLabel:'Add to inbox',onSubmit:d=>{
+    if(!contactCanInbox()||!branchVisible(d.branch)) return false;
+    const name=d.name.trim(),phone=d.phone.trim(),msg=d.note.trim();
+    if(!name||!msg||phone.replace(/\D/g,'').length<7){modalError('Enter a name, phone number and enquiry.');return false;}
+    const known=p && name===p.name && phone===p.phone ? p : null;
+    const t={id:uid(),name,phone,patientId:known?.id||null,branchId:d.branch,channel:d.channel==='Missed call'?'Missed call':'WhatsApp',permission:!!d.wa,doctorId:state.doctors.find(d=>d.status==='Active')?.id,owner:null,created:Date.now(),archived:false,events:[contactEvent('in',msg,name)]};
+    contactData().threads.unshift(t);log('New '+t.channel+' enquiry for '+name,'inbox');go('inbox',{ctFilter:'open',ctPage:0});contactOpen(t.id);
+  }});
+}
+function contactVoiceCallback(note,branchId,patientId) { contactCompose(String(note||''),branchId,patientId,'Missed call'); }
+function contactOpen(id) {
+  const t=contactEnquiry(id); if(!t) return;
+  const ownerOptions=contactSelectOptions([['','Unassigned'],...contactAssignees(t.branchId).map(u=>[u.id,u.name])],t.owner||'');
+  const intent=contactIntent(contactLastInbound(t)?.text);
+  const details='<div class="ct-meta">'+contactTag(t.channel)+' '+contactTag(branchName(t.branchId))+' '+contactTag(contactStatus(t))+'<span>'+esc(t.phone)+'</span></div>';
+  const log=t.events.map(e=>'<div class="ct-bubble ct-'+(e.side==='in'?'in':e.side==='out'?'out':'note')+'"><small>'+esc(e.author)+' · '+esc(new Date(e.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+'</small><p>'+esc(e.text)+'</p></div>').join('');
+  let actions='';
+  if(!t.archived){
+    const form=contactField('Assigned to','<select class="input" onchange="contactAssign('+t.id+',this.value)">'+ownerOptions+'</select>')+
+      contactField('Preferred clinician','<select class="input" onchange="contactDoctor('+t.id+',this.value)">'+contactSelectOptions(state.doctors.filter(d=>d.status==='Active').map(d=>[d.id,d.name]),t.doctorId)+'</select>');
+    actions='<div class="ct-form">'+form+'</div><div class="ct-actions">'+contactAction('Add patient response','contactInbound('+id+')')+contactAction('Archive','contactArchive('+id+')')+
+    (!['Scheduled','Checked in','Completed','Awaiting approval'].includes(contactAppointmentFor('inbox',t)?.status)?contactAction('Book appointment',"contactBook('inbox',"+id+")",true):'')+'</div>';
+    if(contactCanReply(t)) actions+='<div class="ct-compose"><div><strong>'+(t.channel==='Missed call'?'Callback note':'Reply to patient')+'</strong>'+contactTag(intent.label+' · '+(intent.hi?'Hindi':'English'))+'</div><p class="ct-muted">Local suggestion from the latest enquiry. Review the wording and any proposed time.</p>'+
+      '<textarea class="input" name="reply" rows="3" maxlength="1500" required>'+esc(t.channel==='Missed call'?'':contactSuggested(t))+'</textarea><small>'+(t.channel==='Missed call'?'Record the outcome after speaking to the caller.':'Replies appear in this simulated conversation.')+'</small></div>';
+    else actions+='<p class="ct-muted">WhatsApp replies are on hold until messaging consent is recorded.</p>';
+  }
+  const footer=contactAction('Close','closeModal()')+(t.archived?contactAction('Reopen','contactArchive('+id+')',true):contactCanReply(t)?'<button class="btn btn-primary" type="submit">'+(t.channel==='Missed call'?'Log callback outcome':'Approve simulated reply')+'</button>':'');
+  openModal({title:esc(t.name),size:'lg',body:details+'<div class="ct-log">'+log+'</div>'+actions,footer,onSubmit:d=>{
+    const now=contactEnquiry(id),message=String(d.reply||'').trim();
+    if(!now||now.archived||!contactCanReply(now)||!message){modalError('Review contact permission and enter a response.');return false;}
+    if(now.channel==='WhatsApp' && now.patientId) {
+      const delivery=sendMessage({patientId:now.patientId,type:'Custom',channel:'WhatsApp',text:message,ref:'enquiry:'+id,silent:true,branchId:now.branchId});
+      if(!delivery||delivery.status==='Blocked'){modalError('Messaging consent has changed. Recheck contact preferences.');return false;}
+      delivery.branchId=now.branchId;
+    }
+    now.events.push(contactEvent('out',message,currentUser().name));logContact('Responded',now);render();contactOpen(id);
+  }});
+}
+function logContact(action,t) {log(action+' · '+t.name+' · '+branchName(t.branchId),'inbox');}
+function contactAssign(id,userId) {
+  const t=contactEnquiry(id); if(!t||t.archived) return;
+  const next=userId?contactAssignees(t.branchId).find(u=>u.id===Number(userId)):null;
+  if(userId&&!next) return;
+  t.owner=next?.id||null; t.events.push(contactEvent('note',next?'Assigned to '+next.name:'Assignment cleared',currentUser().name));logContact('Assignment changed',t);render();contactOpen(id);
+}
+function contactDoctor(id,value) {
+  const t=contactEnquiry(id),d=byId(state.doctors,value); if(!t||t.archived||d?.status!=='Active')return;
+  t.doctorId=d.id;contactOpen(id);
+}
+function contactArchive(id) {
+  const t=contactEnquiry(id); if(!t)return;
+  t.archived=!t.archived; t.events.push(contactEvent('note',t.archived?'Conversation archived':'Conversation reopened',currentUser().name));logContact(t.archived?'Archived':'Reopened',t);closeModal();render();
+}
+function contactInbound(id) {
+  const t=contactEnquiry(id); if(!t||t.archived)return;
+  openModal({title:'Add patient response',body:contactField('Simulated incoming response','<textarea class="input" name="text" required maxlength="1500" rows="3"></textarea>'),submitLabel:'Add response',onSubmit:d=>{
+    const now=contactEnquiry(id),text=d.text.trim();if(!now||now.archived||!text){modalError('Enter the patient’s response.');return false;}
+    now.events.push(contactEvent('in',text,now.name));logContact('New patient response',now);render();contactOpen(id);
+  }});
+}
+
+// A checkout plan keeps its source visit and the clinician's recorded target date.
+function contactPlanStatus(visit) {
+  const plan=contactData().followups[visit.id]||{};
+  const linked=contactAppointmentFor('followups',visit);
+  if(linked?.status==='Completed'||plan.completed) return 'Completed';
+  if(linked && !['Cancelled','No show'].includes(linked.status)) return 'Booked';
+  if(plan.deferUntil && plan.deferUntil>TODAY_ISO) return 'Deferred';
+  return 'To book';
+}
+function contactVisits() {
+  if(!contactCanFollowups()) return [];
+  const me=doctorForUser(currentUser());
+  return state.appointments.filter(a=>a.record?.followUp && a.record.recordedBy && a.record.recordedAt && (!me||a.doctorId===me.id) && branchVisible(branchOf(a)));
+}
+function contactVisit(id) {return contactVisits().find(a=>a.id===Number(id));}
+function contactPatientMatch(t) {
+  if(t.patientId && byId(state.patients,t.patientId)) return;
+  if(!can('patients')) {toast('A patient record must be linked by registration staff.','warn');return;}
+  openModal({title:'Link a patient record',body:'<p class="ct-muted">'+esc(t.name)+' · '+esc(t.phone)+'</p>'+contactField('Existing patient',patientPicker('contactPatient',''))+
+    '<p class="ct-muted">Confirm the caller’s identity before linking. For a first visit, register the patient, then return here to link their record.</p>'+contactAction('Register new patient','openPatientModal()'),submitLabel:'Link record',onSubmit:d=>{
+    const p=resolvePatient(d.contactPatient),now=contactEnquiry(t.id);
+    if(!p||!now||now.archived||!can('patients')){modalError('Choose an existing patient record.');return false;}
+    now.patientId=p.id;now.events.push(contactEvent('note','Linked patient '+p.name+' ('+p.code+')',currentUser().name));logContact('Linked patient record',now);render();contactBook('inbox',t.id);
+  }});
+}
+function contactAppointmentFor(kind,source) {
+  const id=kind==='inbox'?source.appointmentId:contactData().followups[source.id]?.appointmentId;
+  if (!id) return null;
+  const appointment=byId(state.appointments,id);
+  const branch=kind==='inbox'?source.branchId:branchOf(source);
+  if (!appointment || !branchVisible(branch) || branchOf(appointment)!==branch || appointment.patientId!==source.patientId) return null;
+  return appointment;
+}
+function contactBookingRange(visit) {
+  const due=visit?.record.followUp || TODAY_ISO;
+  let start=due>TODAY_ISO?due:TODAY_ISO;
+  // A late target is surfaced for staff confirmation. The original medical instruction is preserved.
+  const end=iso(addDays(fromISO(due),6));
+  const late=!!visit && end<TODAY_ISO;
+  return { start,days:visit&&!late?daysBetween(start,end)+1:7,late };
+}
+function contactExisting(patient,doctor,branch,range,sourceId) {
+  const end=iso(addDays(fromISO(range.start),range.days-1));
+  return state.appointments.find(a=>a.id!==sourceId && a.patientId===patient&&a.doctorId===doctor && branchOf(a)===branch && a.date>=range.start&&a.date<=end &&
+    ['Scheduled','Checked in','Awaiting approval'].includes(a.status));
+}
+function contactAttach(kind,record,book) {
+  if(kind==='inbox') {
+    record.appointmentId=book.id;
+    book.enquiryId=record.id;
+    record.resolvedInbound=contactLastInbound(record)?.ts;
+    record.events.push(contactEvent('note','Appointment booked for '+fmtDate(book.date)+' at '+fmtTime(book.time)+' with '+dname(book.doctorId),currentUser().name));logContact('Linked booking',record);
+  } else {
+    contactData().followups[record.id]={...contactData().followups[record.id],appointmentId:book.id,bookedAt:TODAY_ISO,deferUntil:'',completed:false};
+    book.followUpFor=record.id; log('Follow-up booked for '+pname(record.patientId)+' on '+fmtDate(book.date),'followups');
+  }
+}
+function contactBook(kind,id) {
+  if(!['inbox','followups'].includes(kind))return;
+  const fromInbox=kind==='inbox',source=fromInbox?contactEnquiry(id):contactVisit(id);
+  if(!source || source.archived) return;
+  if(fromInbox && (!source.patientId || !byId(state.patients,source.patientId))) {contactPatientMatch(source);return;}
+  const active=contactAppointmentFor(kind,source);
+  if(active && !['Cancelled','No show'].includes(active.status)){toast('Already linked to an appointment.');return;}
+  if(!fromInbox && contactPlanStatus(source)==='Completed'){toast('Follow-up already completed.');return;}
+  const patient=source.patientId, doctor=source.doctorId, branch=fromInbox?source.branchId:branchOf(source);
+  const targetAtReview=fromInbox?'':source.record.followUp;
+  const range=contactBookingRange(fromInbox?null:source),existing=contactExisting(patient,doctor,branch,range,source.id);
+  const choices=contactSlotWindow(doctor,branch,range.start,range.days);
+  const detail='<p class="ct-muted">'+esc(pname(patient))+' · '+esc(dname(doctor))+' · '+esc(branchName(branch))+'</p>'+
+    (!fromInbox?'<p class="ct-note">Recorded follow-up date: '+fmtDate(source.record.followUp)+'. '+(range.late?'The target week has passed. Confirm a revised time with the patient and clinician.':'Showing free appointments in the seven-day period starting on the clinician’s target date.')+'</p>':'');
+  const key=existing?'link':choices.length?'slot':'empty';
+  let body=detail;
+  if(existing?.status==='Awaiting approval'){
+    openModal({title:'Booking approval pending',body:detail+'<p>This patient has a booking request with the same doctor on '+fmtDate(existing.date)+' at '+fmtTime(existing.time)+'. Review the request in Appointments before linking the visit.</p>',footer:contactAction('Close','closeModal()')+contactAction('View appointments',"closeModal();go('appointments',{apptDate:'"+existing.date+"',apptStatus:'Awaiting approval',apptDoctor:'"+existing.doctorId+"'})",true)});
+    return;
+  }
+  if(existing) body+='<p>There is already an appointment for this patient with this doctor on '+fmtDate(existing.date)+' at '+fmtTime(existing.time)+'. Link that visit to this '+(fromInbox?'enquiry':'plan')+'?</p>';
+  else if(choices.length) body+=contactField('Available appointment','<select class="input" name="slot">'+contactSelectOptions(choices.map(s=>[s.date+'|'+s.time,fmtDay(s.date)+' · '+fmtTime(s.time)]),'')+'</select>');
+  else body+='<p class="ct-note">No free slots in this period at this branch. '+(fromInbox?'Choose another clinician in the enquiry or check again after a cancellation.':'Defer outreach or arrange a revised plan with the clinician.')+'</p>';
+  if(range.late && key!=='empty')body+='<label class="ct-check"><input required type="checkbox" name="late" value="yes"> Revised timing confirmed with the patient and clinician.</label>';
+  openModal({title:fromInbox?'Book from enquiry':'Book doctor-directed follow-up',body,footer:key==='empty'?contactAction('Close','closeModal()'):undefined,submitLabel:existing?'Link existing visit':'Confirm booking',onSubmit:d=>{
+    const task=fromInbox?contactEnquiry(id):contactVisit(id);
+    const link=task&&contactAppointmentFor(kind,task);
+    if(!task||task.archived||!branchVisible(branch)||task.doctorId!==doctor||task.patientId!==patient||(!fromInbox&&task.record.followUp!==targetAtReview)||link&&!['Cancelled','No show'].includes(link.status)) {modalError('This request has changed. Reopen it to check the latest booking.');return false;}
+    if(range.late&&!d.late){modalError('Confirm the revised timing.');return false;}
+    const found=contactExisting(patient,doctor,branch,range,id);
+    let appointment;
+    if(existing) {
+      if(!found||found.id!==existing.id){modalError('The existing booking changed. Reopen this request.');return false;}
+      if((fromInbox&&found.enquiryId&&found.enquiryId!==id)||(!fromInbox&&found.followUpFor&&found.followUpFor!==id)){modalError('This appointment is already linked to another request. Review the existing visit.');return false;}
+      appointment=found;
+    }else{
+      if(found){modalError('A matching appointment now exists. Reopen to link that visit.');return false;}
+      const selected=choices.find(s=>s.date+'|'+s.time===d.slot);
+      if(!selected||!branchOpenSlots(doctor,selected.date,branch,30).includes(selected.time)){modalError('That slot is no longer available. Reopen to refresh availability.');return false;}
+      appointment=branchBook({patientId:patient,doctorId:doctor,branchId:branch,date:selected.date,time:selected.time,duration:30,reason:fromInbox?'Enquiry consultation':'Doctor-directed follow-up',...(fromInbox?{enquiryId:id}:{followUpFor:id})});
+      if(!appointment){modalError('The slot or room is no longer available. Reopen to choose another.');return false;}
+    }
+    contactAttach(kind,task,appointment);render();toast('Appointment linked for '+fmtDate(appointment.date)+' at '+fmtTime(appointment.time));
+    if(fromInbox)contactOpen(id);else openCheckoutFollowup(id);
+  }});
+}
+function openCheckoutFollowup(id) {
+  const a=contactVisit(id); if(!a){toast('A recorded clinician follow-up date is required.','warn');return;}
+  const status=contactPlanStatus(a),plan=contactData().followups[a.id]||{},book=contactAppointmentFor('followups',a);
+  const detail=contactTag(status)+'<h3>'+esc(pname(a.patientId))+'</h3><p>'+esc(dname(a.doctorId))+' · '+esc(branchName(branchOf(a)))+'</p><p class="ct-note">Follow-up requested for '+fmtDate(a.record.followUp)+' in the visit record dated '+fmtDate(a.date)+'.</p>'+
+    (status==='Booked'||(status==='Completed'&&book)?'<p>Linked appointment: '+fmtDate(book.date)+' · '+fmtTime(book.time)+' · '+esc(book.status)+'</p>':'')+
+    (status==='Deferred'?'<p>Contact again on '+fmtDate(plan.deferUntil)+'.</p>':'')+
+    (plan.completed && plan.note?'<p>Recorded completion: '+esc(plan.note)+'</p>':'');
+  const pending=status==='To book'||status==='Deferred';
+  openModal({title:'Checkout follow-up',body:'<div class="ct-detail">'+detail+'</div>',footer:contactAction('Close','closeModal()')+
+    (pending?contactAction('Defer outreach','contactDefer('+id+')')+contactAction('Record completion','contactComplete('+id+')')+contactAction('Find a slot',"contactBook('followups',"+id+")",true):'')});
+}
+function contactDefer(id) {
+  const a=contactVisit(id);if(!a||!['To book','Deferred'].includes(contactPlanStatus(a)))return;
+  const tomorrow=iso(addDays(TODAY,1));
+  openModal({title:'Defer outreach',body:contactField('Contact again on','<input class="input" required type="date" name="date" min="'+tomorrow+'" value="'+tomorrow+'">'),submitLabel:'Defer',onSubmit:d=>{
+    const now=contactVisit(id);if(!now||!['To book','Deferred'].includes(contactPlanStatus(now))||d.date<tomorrow){modalError('Choose a future date for this open follow-up.');return false;}
+    contactData().followups[id]={...contactData().followups[id],deferUntil:d.date};log('Deferred outreach for '+pname(now.patientId)+' until '+d.date,'followups');render();toast('Outreach deferred');
+  }});
+}
+function contactComplete(id) {
+  const a=contactVisit(id);if(!a||!['To book','Deferred'].includes(contactPlanStatus(a)))return;
+  openModal({title:'Record follow-up completion',body:contactField('How was the follow-up completed?','<textarea name="note" required maxlength="500" rows="3" class="input" placeholder="e.g. Visit confirmed by the treating clinician"></textarea>'),submitLabel:'Record completion',onSubmit:d=>{
+    const now=contactVisit(id),note=d.note.trim();if(!now||!['To book','Deferred'].includes(contactPlanStatus(now))||!note){modalError('Provide a completion note for this open follow-up.');return false;}
+    contactData().followups[id]={...contactData().followups[id],completed:true,completedAt:TODAY_ISO,note};log('Follow-up completed for '+pname(now.patientId)+': '+note,'followups');render();toast('Completion recorded');
+  }});
+}
+function renderFollowups() {
+  if(!contactCanFollowups())return '';
+  const period=ui.ctFuPeriod||'week',from=period==='overdue'?'0000-00-00':TODAY_ISO,to=period==='overdue'?iso(addDays(TODAY,-1)):iso(addDays(TODAY,period==='month'?29:6));
+  const status=ui.ctFuStatus||'To book';
+  const all=contactVisits().filter(a=>a.record.followUp>=from&&a.record.followUp<=to);
+  const rows=all.filter(a=>contactPlanStatus(a)===status).sort((a,b)=>a.record.followUp.localeCompare(b.record.followUp));
+  const page=Math.min(ui.ctFuPage||0,Math.max(0,Math.ceil(rows.length/10)-1));
+  const body=rows.slice(page*10,page*10+10).map(a=>'<button type="button" class="ct-thread" onclick="openCheckoutFollowup('+a.id+')"><span class="ct-monogram">'+esc(initials(pname(a.patientId)))+'</span><span class="ct-thread-body"><strong>'+esc(pname(a.patientId))+'</strong><span>'+esc(dname(a.doctorId))+' · '+esc(branchName(branchOf(a)))+'</span></span><span class="ct-target"><small>Target date</small>'+fmtDate(a.record.followUp)+'</span></button>').join('');
+  const nav=['To book','Booked','Deferred','Completed'].map(st=>'<button type="button" class="ct-tab" aria-pressed="'+(st===status)+'" onclick="go(\'followups\',{ctFuStatus:\''+st+'\',ctFuPage:0})">'+st+' <small>'+all.filter(a=>contactPlanStatus(a)===st).length+'</small></button>').join('');
+  return '<div class="ct-work"><div class="ct-head"><div><h2>Doctor-directed follow-ups</h2><p>Schedule the next visit from the clinician’s recorded plan.</p></div><select aria-label="Follow-up period" class="input" onchange="go(\'followups\',{ctFuPeriod:this.value,ctFuPage:0})">'+contactSelectOptions([['week','Next 7 days'],['month','Next 30 days'],['overdue','Past target date']],period)+'</select></div><section class="ct-panel"><div class="ct-tabs">'+nav+'</div>'+(body||'<div class="ct-empty">No matching follow-ups in this period.</div>')+contactPage(rows.length,page,10,'followups','ctFuPage')+'</section></div>';
+}
+function contactMetrics(branchId,from,to) {
+  const inRange=d=>(!from||d>=from)&&(!to||d<=to);
+  const within=b=>branchVisible(b)&&(!branchId||branchId==='all'||branchId===b);
+  const threads=contactCanInbox()?contactData().threads.filter(t=>within(t.branchId)&&inRange(contactLocalDate(t.created))):[];
+  const visits=contactVisits().filter(a=>within(branchOf(a))&&inRange(a.record.followUp));
+  const linked=visits.map(a=>contactAppointmentFor('followups',a));
+  const confirmed=a=>a && ['Scheduled','Checked in','Completed','No show','Cancelled'].includes(a.status);
+  const statuses=visits.map(contactPlanStatus);
+  return {enquiries:threads.length,booked:threads.filter(t=>confirmed(contactAppointmentFor('inbox',t))).length,unanswered:threads.filter(contactUnanswered).length,
+    followupsDue:visits.length,followupsBooked:linked.filter(confirmed).length,followupsAttended:linked.filter(a=>a?.status==='Completed').length,followupsCompleted:statuses.filter(s=>s==='Completed').length};
+}
+
+/* All receipts, reversals and settlement events are session-only simulator data. */
+function dtLedger() {
+  return state.deskTools ||= {deposits:[],receipts:[],events:[],adjustments:[]};
+}
+let dtSeeding = false;
+const dtBranchAccess = id => dtSeeding || (branchAllowed(id) && branchVisible(id));
+const dtCanPost = id => dtSeeding || (can('deposits') && dtBranchAccess(id));
+const dtAmount = value => (typeof value==='number' || (typeof value==='string' && /^\d+(?:\.0+)?$/.test(value.trim()))) &&
+  Number.isSafeInteger(Number(value)) && Number(value)>0 && Number(value)<=10000000;
+const dtReference = value => typeof value==='string' && value.trim().length>0 && value.trim().length<=80;
+const dtIdentifier = value => (typeof value==='number' || (typeof value==='string' && /^\d+$/.test(value))) &&
+  Number.isSafeInteger(Number(value)) && Number(value)>0;
+const dtFind = (rows,id) => rows.find(r=>r.id===Number(id));
+const dtReceived = dep => dtLedger().receipts.find(r=>r.depositId===dep.id && r.status==='Succeeded');
+const dtRefunded = dep => sum(dtLedger().adjustments.filter(r=>r.depositId===dep.id).map(r=>r.amount));
+const dtCredited = (invoice,id) => sum((invoice.payments||[]).filter(p=>p.depositId===id).map(p=>p.amount));
+function dtInvoice(dep) {
+  const a = dtFind(state.appointments,dep.appointmentId);
+  if (!a) return null;
+  return state.invoices.find(i=>i.appointmentId===a.id && i.patientId===a.patientId) || null;
+}
+function nonDepositRefundable(inv) {
+  return Math.max(0, inv.paid-sum((inv.payments||[]).filter(p=>p.depositId).map(p=>p.amount)));
+}
+function applyDepositCredits(invoice) {
+  const ledger = state.deskTools;
+  if (!ledger) return 0;
+  let credited = 0;
+  for (const dep of ledger.deposits) {
+    if (!dtBranchAccess(dep.branchId)) continue;
+    const receipt = dtReceived(dep);
+    if (!receipt) continue;
+    const linked = dtInvoice(dep);
+    if (invoice && linked && linked.id!==invoice.id) continue;
+    const inv = invoice || linked;
+    if (!inv || (inv.branchId && inv.branchId!==dep.branchId) || inv.appointmentId!==dep.appointmentId || inv.patientId!==dep.patientId) continue;
+    const used = dtCredited(inv,dep.id), held = receipt.amount-dtRefunded(dep)-used;
+    const amount = Math.min(held, invBalance(inv));
+    if (amount<=0) continue;
+    inv.paid += amount;
+    inv.payments.push({date:TODAY_ISO,amount,method:'Appointment deposit',ref:receipt.ref,depositId:dep.id,type:'deposit_credit'});
+    credited += amount;
+  }
+  return credited;
+}
+function dtNewRequest(appointmentId, amount) {
+  const a=dtFind(state.appointments,appointmentId);
+  if (!a || !dtCanPost(branchOf(a)) || a.status==='Cancelled' || !dtAmount(amount)) return null;
+  const ledger=dtLedger();
+  if (ledger.deposits.some(d=>d.appointmentId===a.id)) return null;
+  const dep={id:uid(),appointmentId:a.id,patientId:a.patientId,branchId:branchOf(a),date:TODAY_ISO,amount:Number(amount)};
+  ledger.deposits.push(dep);
+  return dep;
+}
+function dtPosting(event) {
+  if (!event || typeof event!=='object' || Array.isArray(event)) return 'Invalid provider event';
+  const {branchId,status}=event;
+  if (!BRANCHES.some(b=>b.id===branchId)) return 'Invalid provider event';
+  if (!dtCanPost(branchId)) return 'Branch access denied';
+  const hasTarget=event.depositId!==undefined && event.depositId!==null && event.depositId!=='';
+  if (!dtReference(event.eventId) || !dtReference(event.ref) || !dtAmount(event.amount) ||
+      (hasTarget && !dtIdentifier(event.depositId)) || !['Failed','Succeeded'].includes(status)) return 'Invalid provider event';
+  const ledger=dtLedger(), eventId=event.eventId.trim(), ref=event.ref.trim();
+  const amount=Number(event.amount), target=hasTarget ? Number(event.depositId) : null;
+  const fingerprint=JSON.stringify([ref,branchId,status,amount,target]);
+  const replay=ledger.events.find(e=>e.eventId===eventId);
+  if (replay) return replay.fingerprint===fingerprint ? 'Already processed' : 'Conflicting event ID';
+  const record = result => { ledger.events.unshift({eventId,ref,branchId,date:TODAY_ISO,fingerprint,result});return result; };
+  let receipt=ledger.receipts.find(r=>r.ref===ref);
+  if (receipt && (receipt.branchId!==branchId || receipt.amount!==amount || receipt.target!==target)) return record('Conflicting receipt details');
+  if (receipt?.status==='Succeeded') return record(status==='Failed'?'Stale failure ignored':'Already settled');
+  if (!receipt) {
+    receipt={id:uid(),ref,branchId,amount,target,status,date:TODAY_ISO,depositId:null};
+    ledger.receipts.unshift(receipt);
+  }
+  receipt.status=status;
+  if (status==='Failed') return record('Payment failed');
+  receipt.date=TODAY_ISO;
+  const dep=dtFind(ledger.deposits,target);
+  if (dep && dep.branchId===branchId && dep.amount===amount && !dtReceived(dep)) {
+    receipt.depositId=dep.id;applyDepositCredits();
+    return record('Matched and settled');
+  }
+  return record('Held for matching');
+}
+function dtMatch(receiptId, depositId) {
+  if (!dtIdentifier(receiptId) || !dtIdentifier(depositId)) return false;
+  const l=dtLedger(), r=dtFind(l.receipts,receiptId), d=dtFind(l.deposits,depositId);
+  if (!r || !d || !dtCanPost(r.branchId) || r.status!=='Succeeded' || !dtReference(r.ref) || !dtAmount(r.amount) || r.depositId || dtReceived(d) || r.branchId!==d.branchId || r.amount!==d.amount) return false;
+  r.depositId=d.id;
+  l.events.unshift({eventId:'match-'+uid(),ref:r.ref,branchId:r.branchId,date:TODAY_ISO,result:'Manually matched'});
+  applyDepositCredits(); return true;
+}
+function dtRefund(depId, amount,reason,reference) {
+  const l=dtLedger(),dep=dtFind(l.deposits,depId);
+  if (!dep || !dtCanPost(dep.branchId) || !dtAmount(amount) || typeof reason!=='string' || !reason.trim() || !dtReference(reference)) return 'Enter a whole amount and reason';
+  const old=l.adjustments.find(a=>a.ref===reference);
+  if (old) return old.depositId===dep.id && old.amount===Number(amount) && old.reason===reason.trim() ? 'Already refunded' : 'Conflicting refund reference';
+  const receipt=dtReceived(dep), held=(receipt?.amount||0)-dtRefunded(dep);
+  if (!receipt || amount>held) return 'Refund exceeds the remaining deposit';
+  const inv=dtInvoice(dep), credited=inv?dtCredited(inv,dep.id):0;
+  const reversed=Math.max(0, Number(amount)-(held-credited));
+  if (reversed && (!inv || inv.paid<reversed)) return 'Review invoice adjustments first';
+  if (reversed) {
+    inv.paid-=reversed;
+    inv.payments.push({date:TODAY_ISO, amount:-reversed,method:'Appointment deposit',ref:reference,type:'refund',depositId:dep.id,reason:reason.trim()});
+  }
+  l.adjustments.unshift({id:uid(),ref:reference,depositId:dep.id,branchId:dep.branchId,date:TODAY_ISO,amount:Number(amount),reason:reason.trim(),reversed});
+  return 'Refund recorded';
+}
+/* Cash movement uses the provider value date; invoice applications settle
+   receivables without moving cash again. Ordinary payment-method labels survive. */
+function depositCashEntries(branchId=currentBranch()) {
+  const l=state.deskTools;
+  if (!l) return [];
+  const applies=r=>branchVisible(r.branchId) && (branchId==='all'||r.branchId===branchId);
+  const paid=l.receipts.filter(r=>r.status==='Succeeded'&&applies(r));
+  const refunded=l.adjustments.filter(applies);
+  return paid.map(r=>({date:r.date,amount:r.amount,branchId:r.branchId,method:'Deposit provider',ref:r.ref}))
+    .concat(refunded.map(r=>({date:r.date,amount:-r.amount,branchId:r.branchId,method:'Deposit provider',ref:r.ref})));
+}
+function clinicCashEntries(invoices=state.invoices,branchId=currentBranch()) {
+  const direct=invoices.filter(i=>branchVisible(branchOf(i)) && (branchId==='all'||branchOf(i)===branchId))
+    .flatMap(i=>(i.payments||[]).filter(p=>!p.depositId).map(p=>({...p,inv:i})));
+  return direct.concat(depositCashEntries(branchId));
+}
+function depositMetrics(branchId='all',from='',to='9999-12-31') {
+  const l=dtLedger(), visible=r=>(branchId==='all'||r.branchId===branchId) && branchAllowed(r.branchId),
+    during=r=>(!from||r.date>=from)&&(!to||r.date<=to), total=rows=>sum(rows.map(r=>r.amount)),
+    deps=l.deposits.filter(visible), depIds=new Set(deps.map(d=>d.id)), ds=deps.filter(during),
+    receipts=l.receipts.filter(r=>visible(r)&&during(r)&&r.status==='Succeeded'), refunds=l.adjustments.filter(r=>visible(r)&&during(r)),
+    unmatched=receipts.filter(r=>!r.depositId);
+  return {requested:total(ds),collected:total(receipts),refunded:total(refunds),net:total(receipts)-total(refunds),
+    applied:total(state.invoices.flatMap(i=>i.payments||[]).filter(p=>depIds.has(p.depositId)&&during(p))),
+    unmatched:total(unmatched),unmatchedCount:unmatched.length,pendingCount:ds.filter(d=>!dtReceived(d)).length};
+}
+function seedDeskTools() {
+  if (state.deskTools || !state.appointments?.length) return;
+  dtLedger();
+  dtSeeding = true;
+  try { for (const b of BRANCHES) {
+    const visit=state.appointments.filter(a=>a.date>=TODAY_ISO && ['Scheduled','Checked in','Awaiting approval'].includes(a.status) && branchOf(a)===b.id).sort((a,c)=>(a.date+a.time).localeCompare(c.date+c.time));
+    const requests=visit.slice(0,3).map((a,i)=>dtNewRequest(a.id,[300,200,500][i]));
+    if (requests[0]) dtPosting({eventId:'seed-paid-'+b.id,ref:'PAY-'+b.id.toUpperCase()+'-1',branchId:b.id,status:'Succeeded',amount:300,depositId:requests[0].id});
+    if (requests[1]) dtPosting({eventId:'seed-open-'+b.id,ref:'BANK-'+b.id.toUpperCase()+'-2',branchId:b.id,status:'Succeeded',amount:200});
+    if (requests[2]) dtPosting({eventId:'seed-fail-'+b.id,ref:'PAY-'+b.id.toUpperCase()+'-3',branchId:b.id,status:'Failed',amount:500,depositId:requests[2].id});
+  } } finally { dtSeeding = false; }
+}
+const dtVisible = row => !!row && can('deposits') && branchAllowed(row.branchId) && branchVisible(row.branchId);
+const dtInfo = text => '<p class="desk-hint">'+esc(text)+'</p>';
+const dtButton = (label,fn,primary=false) => '<button type="button" class="desk-btn'+(primary?' primary':'')+'" onclick="'+fn+'">'+esc(label)+'</button>';
+function dtRequestModal() {
+  if (!can('deposits')) return;
+  const l=dtLedger(),taken=new Set(l.deposits.map(d=>d.appointmentId));
+  const list=state.appointments.filter(a=>branchVisible(branchOf(a))&&branchAllowed(branchOf(a))&&!taken.has(a.id)&&a.date>=TODAY_ISO&&!['Cancelled','No show','Completed'].includes(a.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if (!list.length) { toast('There are no eligible appointments in this branch','warn'); return; }
+  openModal({title:'Request an appointment deposit',body:'<div class="form-grid">'+field('Appointment','<select class="input" name="appointment" required>'+list.map(a=>'<option value="'+a.id+'">'+esc(pname(a.patientId)+' · '+fmtDate(a.date)+' '+fmtTime(a.time)+' · '+branchName(branchOf(a)))+'</option>').join('')+'</select>','span2')+field('Amount','<input class="input" type="number" name="amount" required min="1" max="10000000" step="1" value="300">')+'</div>'+dtInfo('Creates a sample request for this appointment. No payment link is sent.'),submitLabel:'Create request',onSubmit:d=>{
+    const a=dtFind(state.appointments,d.appointment);
+    if (!a || !can('deposits') || !branchVisible(branchOf(a)) || !branchAllowed(branchOf(a)) || !dtNewRequest(a.id,d.amount)) {modalError('Choose an eligible appointment and a valid amount.');return false;}
+    render();toast('Sample deposit request created');
+  }});
+}
+function dtProviderModal() {
+  if(!can('deposits'))return;
+  const branches=BRANCHES.filter(b=>dtBranchAccess(b.id));
+  if(!branches.length)return;
+  const suggested=uid(), requests=dtLedger().deposits.filter(dtVisible);
+  const body='<div class="form-grid">'+field('Branch','<select class="input" name="branch" required>'+branches.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>').join('')+'</select>')+
+    field('Amount','<input type="number" class="input" name="amount" min="1" max="10000000" value="200" required>')+
+    field('Provider reference','<input class="input" name="ref" value="BANK-'+suggested+'" maxlength="80" required>')+
+    field('Delivery ID','<input class="input" name="event" value="EVT-'+suggested+'" maxlength="80" required>')+
+    field('Appointment request','<select class="input" name="target"><option value="">Unreferenced receipt</option>'+requests.map(d=>'<option value="'+d.id+'">'+esc('#'+d.id+' · '+branchName(d.branchId)+' · '+money(d.amount))+'</option>').join('')+'</select>')+
+    field('Provider outcome','<select class="input" name="status">'+strOpts(['Succeeded','Failed'],'Succeeded')+'</select>')+'</div>'+
+    dtInfo('A branch and amount match are required to credit a request. Reuse a delivery ID to test a retry.');
+  openModal({title:'Simulate provider event',body,submitLabel:'Post sample event',onSubmit:f=>{
+    const ref=f.ref.trim(),eventId=f.event.trim();
+    if(!dtCanPost(f.branch)||!ref||!eventId){modalError('Choose an accessible branch and enter both references.');return false;}
+    const result=dtPosting({eventId,ref,branchId:f.branch,status:f.status,amount:f.amount,depositId:f.target});
+    render();toast(result);
+  }});
+}
+function dtSimulate(id,status,mode='new') {
+  const l=dtLedger(),d=dtFind(l.deposits,id);if(!dtVisible(d))return;
+  const existing=dtReceived(d)||l.receipts.find(r=>r.target===d.id);
+  const ref=existing?.ref||'PAY-'+d.id;
+  const eventId=mode==='replay'?l.events.find(e=>e.ref===ref&&e.fingerprint)?.eventId:null;
+  let data={eventId:eventId||'evt-'+uid(),ref,branchId:d.branchId,status,amount:d.amount,depositId:existing ? existing.target : d.id};
+  if (eventId && mode==='replay'){
+    const [ref,branchId,status,amount,depositId]=JSON.parse(l.events.find(e=>e.eventId===eventId).fingerprint);
+    data={eventId,ref,branchId,status,amount,depositId};
+  }
+  const result=dtPosting(data);
+  closeModal(); render(); toast(result); 
+}
+function dtRefundModal(id) {
+  const d=dtFind(dtLedger().deposits,id);if(!dtVisible(d))return;
+  const max=(dtReceived(d)?.amount||0)-dtRefunded(d);if(max<=0)return;
+  const reference='RF-'+uid();
+  openModal({title:'Refund deposit',body:dtInfo(pname(d.patientId)+' · '+money(max)+' available')+'<div class="form-grid">'+field('Refund amount','<input class="input" name="amount" type="number" step="1" min="1" max="'+max+'" value="'+max+'" required>')+field('Reason','<input class="input" name="reason" placeholder="e.g. appointment cancelled" required>')+'</div>'+dtInfo('Any credit already used on the appointment invoice is reversed after unused funds are refunded.'),submitLabel:'Record simulated refund',onSubmit:f=>{
+    if(!dtVisible(d))return false;
+    const res=dtRefund(id,+f.amount,f.reason,reference);
+    if(res!=='Refund recorded'&&res!=='Already refunded'){modalError(res);return false;}
+    render();toast(res);
+  }});
+}
+function dtMatchModal(id) {
+  const l=dtLedger(),r=dtFind(l.receipts,id);if(!dtVisible(r)||r.depositId||r.status!=='Succeeded')return;
+  const possible=l.deposits.filter(d=>d.branchId===r.branchId && d.amount===r.amount && !dtReceived(d));
+  if(!possible.length){toast('No open request matches this branch and amount','warn');return;}
+  openModal({title:'Match provider receipt',body:dtInfo(r.ref+' · '+money(r.amount)+' · '+branchName(r.branchId))+field('Choose the appointment request','<select class="input" name="deposit" required><option value="">Select a matching request</option>'+possible.map(d=>'<option value="'+d.id+'">'+esc(pname(d.patientId)+' · '+fmtDate(dtFind(state.appointments,d.appointmentId)?.date)+' · #'+d.id)+'</option>').join('')+'</select>'),submitLabel:'Confirm match',onSubmit:f=>{
+    if(!dtVisible(r)||!dtMatch(id,f.deposit)){modalError('This match is no longer available.');return false;}
+    render();toast('Receipt matched to appointment');
+  }});
+}
+function dtInspect(id) {
+  const l=dtLedger(), d=dtFind(l.deposits,id); if(!dtVisible(d))return;
+  const a=dtFind(state.appointments,d.appointmentId), inv=dtInvoice(d), r=dtReceived(d), failed=l.receipts.find(x=>x.target===d.id&&x.status==='Failed'), net=(r?.amount||0)-dtRefunded(d);
+  let actions='';
+  if (!r) actions+=dtButton(failed?'Simulate successful retry':'Simulate success',"dtSimulate("+id+",'Succeeded')",true)+dtButton('Simulate failure',"dtSimulate("+id+",'Failed')");
+  if (r || failed) actions+=dtButton('Replay event',"dtSimulate("+id+",'Succeeded','replay')");
+  if (r) actions+=dtButton('Test late failure',"dtSimulate("+id+",'Failed')");
+  if (net>0) actions+=dtButton('Refund deposit','dtRefundModal('+id+')');
+  if (a && can('billing')) actions+=dtButton(inv?'View linked invoice':'Create linked invoice',inv?'openInvoice('+inv.id+')':'openInvoiceModal({appointmentId:'+a.id+'})');
+  const history=l.adjustments.filter(v=>v.depositId===d.id).map(v=>'<p>'+esc(v.ref+' · '+money(v.amount)+' refunded · '+v.reason)+'</p>').join('');
+  openModal({title:'Deposit #'+d.id,body:dtInfo(pname(d.patientId)+' · '+branchName(d.branchId)+' · '+fmtDate(a?.date))+'<dl class="desk-stats"><div><dt>Requested</dt><dd>'+money(d.amount)+'</dd></div><div><dt>Settled after refunds</dt><dd>'+money(net)+'</dd></div><div><dt>Applied to invoice</dt><dd>'+money(inv?dtCredited(inv,id):0)+'</dd></div></dl>'+dtInfo(r?'Reconciled receipt '+r.ref+'. Any remaining credit is applied when the appointment invoice has a balance.':'Use the payment simulator to post a provider event.')+'<div class="desk-actions">'+actions+'</div>'+history,footer:dtButton('Close','closeModal()')});
+}
+function renderDeposits() {
+  if (!can('deposits')) return '';
+  const l=dtLedger(), m=depositMetrics(currentBranch()), deposits=l.deposits.filter(dtVisible).slice().reverse(), receipts=l.receipts.filter(dtVisible), unmatched=receipts.filter(r=>r.status==='Succeeded'&&!r.depositId);
+  const tableRows=deposits.map(d=>{const a=dtFind(state.appointments,d.appointmentId),received=dtReceived(d), refunded=dtRefunded(d), failed=receipts.some(r=>r.target===d.id&&r.status==='Failed'), inv=dtInvoice(d), paid=inv?dtCredited(inv,d.id):0;
+    const label=received?(refunded>=received.amount?'Refunded':refunded?'Partly refunded':paid?'Credit applied':'Settled'):failed?'Payment failed':'Requested';
+    return '<tr><td>'+esc(pname(d.patientId))+'<small>'+esc(branchName(d.branchId)+' · '+fmtDate(a?.date))+'</small></td><td>'+money(d.amount)+'</td><td><span class="desk-tag">'+label+'</span></td><td>'+money(paid)+'</td><td>'+dtButton('Manage','dtInspect('+d.id+')')+'</td></tr>';}).join('');
+  const unmatchedRows=unmatched.map(r=>'<div class="desk-line"><div><b>'+esc(r.ref)+'</b><small>'+esc(branchName(r.branchId)+' · '+fmtDate(r.date))+'</small></div><strong>'+money(r.amount)+'</strong>'+dtButton('Match request','dtMatchModal('+r.id+')')+'</div>').join('');
+  const events=l.events.filter(dtVisible).slice(0,10).map(e=>'<div class="desk-line"><b>'+esc(e.result)+'</b><small>'+esc(e.ref+' · '+branchName(e.branchId))+'</small></div>').join('');
+  return '<div class="desk-wrap"><div class="desk-head"><div><h2>Appointment deposits</h2><p>Match advance payments to visits and carry settled credit into checkout.</p></div>'+'<div class="desk-actions">'+dtButton('Simulate provider event','dtProviderModal()')+dtButton('Request deposit','dtRequestModal()',true)+'</div></div><dl class="desk-stats">'+[['Settled receipts',m.collected],['Refunds',m.refunded],['Net settlement',m.net],['Applied to invoices',m.applied]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+money(v)+'</dd></div>').join('')+'</dl><section class="desk-panel"><h3>Deposit requests</h3><div class="desk-over"><table class="desk-table"><thead><tr><th>Appointment</th><th>Request</th><th>Status</th><th>Applied</th><th>Action</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>'+(!tableRows?dtInfo('No requests for this branch.'):'')+'</section><section class="desk-panel"><h3>Unmatched receipts <span>'+unmatched.length+'</span></h3>'+(unmatchedRows||dtInfo('All successful receipts have been matched.'))+'</section><details class="desk-panel"><summary>Provider event history</summary>'+(events||dtInfo('No provider events recorded.'))+'</details>'+dtInfo('Payment simulator · No money moves. Unmatched receipts remain separate until an operator identifies the appointment.')+'</div>';
+}
+
+/* Speech recognition is enabled only when the engine guarantees local processing.
+   Both typed and spoken commands go through the same explicit review step. */
+const voiceNames = {
+  Rao:'राव|रावजी',Mehta:'मेहता',Nair:'नायर|नैर',Kapoor:'कपूर',Iyer:'अय्यर|अय्येर',Malhotra:'मल्होत्रा',
+  Deshmukh:'देशमुख',Siddiqui:'सिद्दीकी|सिद्धिकी',Joshi:'जोशी',Pillai:'पिल्लई|पिल्लै',Shankar:'शंकर'
+};
+let voiceSession = {};
+function voiceCtx() {
+  const key=[currentUser().id,currentBranch(),can('voice'),can('appointments')].join('|');
+  if (key!==voiceSession.key || voiceSession.seed!==state) {
+    voiceSession.cancelled=true; voiceSession.engine?.abort();
+    voiceSession={key,seed:state,language:'en-IN',text:'',notice:'',proposal:null,branch:'',engine:null,starting:false};
+  }
+  return voiceSession;
+}
+function voiceRouteCleanup() {
+  if (ui.route!=='voice' && (voiceSession.engine||voiceSession.starting)) {
+    const old=voiceSession;voiceSession={};old.cancelled=true;old.engine?.abort();
+  }
+}
+function voiceAvailableBranch(id) { return branchAllowed(id) && branchVisible(id); }
+function voiceParse(text,preferred) {
+  const raw=String(text || '').trim().slice(0,350), q=raw.toLowerCase().replace(/[’']s\b/g,'').replace(/[’']/g,'');
+  const error=message=>({error:message});
+  if(!raw)return error('Type or dictate an example command.');
+  const mentions=[];
+  if(/noida|नोएडा|नॉएडा/.test(q))mentions.push('noida');
+  if(/delhi|दिल्ली|देहली/.test(q))mentions.push('delhi');
+  if(mentions.length>1)return error('Choose one branch for this action.');
+  const choices=BRANCHES.filter(b=>voiceAvailableBranch(b.id));
+  const branchId=mentions[0] || preferred || (choices.length===1?choices[0].id:'');
+  if(branchId && !voiceAvailableBranch(branchId))return error('This branch is outside your active workspace. Change your branch selection to continue.');
+  const isCallback=/call\s*back|callback|return (?:the |a )?call|phone back|वापस.*(?:कॉल|फोन|फ़ोन)|(?:कॉल|फोन|फ़ोन).*वापस|कॉलबैक|कॉल\s*बैक|फोन\s*कर|फ़ोन\s*कर|कॉल\s*कर|कॉल.*नोट/.test(q);
+  if(isCallback) {
+    if(typeof contactVoiceCallback!=='function' || !can('inbox'))return error('Your role needs Contact centre access to create a callback.');
+    if(!branchId)return error('Choose a branch for the callback, then preview again.');
+    return {kind:'callback',branchId,note:raw};
+  }
+  if(!/slot|opening|availability|available|free|appointment|book|खाली|स्लॉट|समय|अपॉइंटमेंट|अपॉइंटम[ेै]ंट|बुकिंग|मुलाकात/.test(q))return error('Try a slot search or a callback note in English or Hindi.');
+  if(!can('appointments'))return error('Your role needs Appointments access for slot searches.');
+  const doctors=state.doctors.filter(d=>d.status==='Active' && (!doctorForUser(currentUser()) || doctorForUser(currentUser()).id===d.id));
+  const found=doctors.filter(d=>{
+    const tokens=d.name.replace(/^Dr\.?\s*/i,'').split(/\s+/);
+    return tokens.some(t=>q.split(/[^a-z]+/).includes(t.toLowerCase())) || (voiceNames[tokens.at(-1)] && new RegExp(voiceNames[tokens.at(-1)]).test(q));
+  });
+  if(found.length>1) return error('Several doctors match. Use the doctor’s full name and preview again.');
+  if(!found.length && /\bdr\b|\bdoctor\b|डॉक्टर|डॉ[.\s]/.test(q))return error('I could not match that doctor. Use their listed name or surname.');
+  const period=/evening|शाम|सायं/.test(q)?'evening':/morning|सुबह|प्रात/.test(q)?'morning':/afternoon|दोपहर/.test(q)?'afternoon':'any';
+  const after=/tomorrow|कल/.test(q)?1:0, single=after===1||/today|आज/.test(q);
+  const limits=single?after:20;
+  const now=new Date(), nowClock=now.getHours()*60+now.getMinutes();
+  const dayFilter=t=>period==='morning'?toMin(t)<12*60:period==='afternoon'?toMin(t)>=12*60&&toMin(t)<16*60:period==='evening'?toMin(t)>=16*60:true;
+  for(let k=after;k<=limits;k++){
+    const date=iso(addDays(TODAY,k)), options=[];
+    for(const branch of (branchId?[{id:branchId}]:choices)){
+      for(const doctor of (found.length?found:doctors)){
+        const slot=branchOpenSlots(doctor.id,date,branch.id,30).find(t=>dayFilter(t) && (k>0||toMin(t)>nowClock));
+        if(slot)options.push({kind:'slot',branchId:branch.id,doctorId:doctor.id,date,time:slot,period});
+      }
+    }
+    options.sort((a,b)=>a.time.localeCompare(b.time)||dname(a.doctorId).localeCompare(dname(b.doctorId)));
+    if(options.length)return options[0];
+  }
+  return error(single?'No matching slot on that date. Try another day or branch.':'No matching slot in the next 21 days. Try a different session or doctor.');
+}
+function voiceUpdate(reset=false) {
+  const v=voiceCtx(),input=document.querySelector('#voiceText');
+  if(input)v.text=input.value.slice(0,350);
+  if(reset){v.proposal=null;v.notice='';const box=document.querySelector('#voiceReview');if(box)box.innerHTML='';}
+}
+function voicePreview(){
+  if(!can('voice'))return;
+  const v=voiceCtx();voiceUpdate();v.proposal=voiceParse(v.text,v.branch);v.notice='';renderView();
+}
+function voiceExample(kind) {
+  const v=voiceCtx(),hi=v.language==='hi-IN';
+  const branch=BRANCHES.find(b=>voiceAvailableBranch(b.id)&&b.id===v.branch)||BRANCHES.find(b=>voiceAvailableBranch(b.id));
+  if(!branch)return;
+  const where=hi?(branch.id==='delhi'?'दक्षिण दिल्ली':'नोएडा'):branch.name;
+  v.text=kind==='slot'?(hi?where+' में डॉ. राव का अगला खाली शाम का स्लॉट दिखाएँ':'Show Dr Rao’s next evening opening in '+where):(hi?'कॉलबैक नोट: '+where+' में अपॉइंटमेंट की तारीख बदलने के लिए वापस कॉल करें।':'Callback note: return the call to reschedule an appointment in '+where+'.');
+  v.proposal=null; v.notice=''; renderView();document.querySelector('#voiceText')?.focus();
+}
+function voiceConfirm() {
+  const v=voiceCtx(),p=v.proposal;if(!p||p.error||!can('voice')||!voiceAvailableBranch(p.branchId))return;
+  const fresh=voiceParse(v.text,v.branch);
+  if(fresh.error || fresh.kind!==p.kind || fresh.branchId!==p.branchId || fresh.doctorId!==p.doctorId || fresh.time!==p.time || fresh.date!==p.date){
+    v.proposal=fresh;v.notice='Availability changed. Review the updated proposal.';renderView();return;
+  }
+  v.proposal=null;renderView();
+  if(p.kind==='callback')contactVoiceCallback(p.note,p.branchId);
+  else openApptModal({doctorId:p.doctorId,date:p.date,time:p.time,branchId:p.branchId});
+}
+function voiceStop(){
+  const v=voiceCtx();v.cancelled=true;v.engine?.abort();v.engine=null;v.starting=false;v.notice='Microphone stopped. You can type or edit your command.';renderView();
+}
+async function voiceStart(){
+  if(!can('voice'))return;
+  const v=voiceCtx();if(v.engine||v.starting)return;
+  voiceUpdate();v.proposal=null;v.starting=true;v.cancelled=false;v.notice='Checking local speech support…';renderView();
+  const active=()=>ui.route==='voice'&&voiceSession===v&&!v.cancelled&&voiceCtx()===v;
+  const unavailable=()=>{if(active()){v.engine=null;v.starting=false;v.notice='Local recognition is unavailable for this language. Type your command below.';renderView();}};
+  const Speech=globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
+  try{
+    if(!Speech || typeof Speech.available!=='function'){unavailable();return;}
+    const engine=new Speech();
+    if(!('processLocally' in engine)){unavailable();return;}
+    engine.processLocally=true;engine.lang=v.language;engine.continuous=false;engine.interimResults=false;
+    if(!engine.processLocally || await Speech.available({langs:[v.language],processLocally:true})!=='available'){unavailable();return;}
+    if(!active())return;
+    v.engine=engine;v.starting=false;v.notice='Listening on this device…';renderView();
+    engine.onresult=e=>{
+      if(!active())return;
+      v.text=String(e.results?.[0]?.[0]?.transcript||'').slice(0,350);v.proposal=null;v.notice=v.text?'Transcript ready. Edit it or preview the action.':'No speech was captured. Try again or type a command.';renderView();
+    };
+    engine.onerror=e=>{if(active()){v.notice=e.error==='not-allowed'?'Microphone access was denied. Type your command below.':'Recognition could not finish. Type or try again.';v.engine=null;renderView();}};
+    engine.onend=()=>{if(active()){v.engine=null;v.starting=false;if(v.notice.startsWith('Listening'))v.notice='Microphone stopped. Try again or type a command.';renderView();}};
+    engine.start();
+  }catch{unavailable();}
+}
+function renderVoice(){
+  if(!can('voice'))return '';
+  const v=voiceCtx(),p=v.proposal,hi=v.language==='hi-IN',choices=BRANCHES.filter(b=>voiceAvailableBranch(b.id));
+  let review='';
+  if(p?.error)review='<div class="desk-feedback" role="status">'+esc(p.error)+'</div>';
+  else if(p){const slot=p.kind==='slot';review='<section class="desk-review"><div><small>Proposed action</small><h3>'+(slot?'Open appointment booking':'Prepare a callback')+'</h3><p>'+esc(slot?dname(p.doctorId)+' · '+branchName(p.branchId)+' · '+fmtDay(p.date)+' · '+fmtTime(p.time):branchName(p.branchId)+' · '+p.note)+'</p></div>'+dtButton(slot?'Review booking':'Review callback','voiceConfirm()',true)+'</section>';}
+  return '<div class="desk-wrap"><div class="desk-head"><div><h2>Voice desk</h2><p>Find an available appointment or prepare a callback in Hindi or English.</p></div></div><section class="desk-panel"><div class="desk-voice-controls"><label>Recognition language<select class="input" onchange="voiceCtx().language=this.value;voiceCtx().proposal=null;renderView()" '+(v.engine||v.starting?'disabled':'')+'>'+strOpts(['en-IN','hi-IN'],v.language).replace('>en-IN<','>English (India)<').replace('>hi-IN<','>हिन्दी (भारत)<')+'</select></label><label>Branch<select class="input" onchange="voiceCtx().branch=this.value;voiceCtx().proposal=null;renderView()"><option value="">'+(choices.length===1?esc(choices[0].name):'Use command or choose')+'</option>'+choices.map(b=>'<option value="'+esc(b.id)+'" '+(b.id===v.branch?'selected':'')+'>'+esc(b.name)+'</option>').join('')+'</select></label>'+(v.engine||v.starting?dtButton('Stop microphone','voiceStop()'):dtButton('Use microphone','voiceStart()'))+'</div>'+dtInfo('Microphone use is optional. Speech recognition requires an installed on-device language pack. Type either language in any browser.')+'<label class="desk-command">'+(hi?'निर्देश लिखें या बोलें':'Type or dictate a command')+'<textarea id="voiceText" maxlength="350" rows="3" oninput="voiceUpdate(true)" placeholder="'+(hi?'नोएडा में डॉ. राव का अगला खाली शाम का स्लॉट दिखाएँ':'Show Dr Rao’s next evening opening in Noida')+'">'+esc(v.text)+'</textarea></label><div class="desk-actions">'+dtButton(hi?'कार्रवाई देखें':'Preview action','voicePreview()',true)+dtButton('Try a slot search',"voiceExample('slot')")+dtButton('Try a callback',"voiceExample('callback')")+'</div><div class="desk-feedback" aria-live="polite">'+esc(v.notice)+'</div><div id="voiceReview">'+review+'</div></section></div>';
+}
+
+
 seedAll();
-setPageRoute(location.hash.slice(1) || 'dashboard');
+setPageRoute(location.hash.slice(1) || (can('owner')?'owner':'dashboard'));
 </script>
 </body>
 </html>
