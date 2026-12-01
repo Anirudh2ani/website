@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CareDesk — Clinic Management (Demo)</title>
+<title>CareDesk | Clinic workspace</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Interactive demo of CareDesk, a clinic management system: appointments, online booking, clinical records, lab, billing, expenses, inventory and reports. Sample data only; nothing is saved.">
+<meta name="description" content="CareDesk clinic workspace for appointments, reminders, missed-visit recovery, capacity planning and shift handoffs. Interactive, session-only demo with sample data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310302E'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%230B7A75' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23DCF2EF' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -579,6 +579,347 @@ details.hx[open]>summary.hx-h::after{content:"Hide"}
   .modal{box-shadow:none;max-height:none;width:100%;animation:none}
   .modal-b{overflow:visible}
 }
+
+/* Application frame */
+:root{--font:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;--canvas:#f4f7f5;--ink:#183b36;--ink-2:#49645e;--ink-3:#5b706b;--line:#d9e2dd;--surface-2:#f5f8f6;--teal:#146c59;--teal-2:#0f5748;--teal-tint:#e0f1e9;--radius:7px}
+body{background:var(--canvas)}.app{grid-template-columns:224px minmax(0,1fr)}.main{min-width:0}
+.sb{padding:0;background:#fff;color:var(--ink);border-right:1px solid var(--line);overflow:hidden}
+.cd-brand{padding:24px 21px 17px;display:flex;align-items:center;gap:10px;color:#164f40;flex:none}
+.cd-brand b{font-size:1.52rem;letter-spacing:-.065em;line-height:1;font-weight:720}
+.cd-brandmark{background:#176951;color:#fff;border-radius:10px;width:35px;height:35px;display:grid;place-items:center;transform:rotate(-4deg)}
+.cd-brandmark svg{transform:rotate(4deg);height:27px;width:27px;stroke-width:2.2}
+.clinic-switch{display:flex;align-items:center;gap:10px;margin:0 15px 12px;padding:11px 10px;border:1px solid #dce6e0;background:#f6faf7;border-radius:9px;min-height:48px;color:#3b594f;font-size:.8rem;line-height:1.25;font-weight:600}
+.clinic-switch svg{width:19px;height:19px;color:#457663;flex:none}
+.cd-navigation{padding:0 12px 12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c6d6ce transparent;min-height:0;flex:1}
+.cd-group{margin:4px 0 8px}.cd-group summary{list-style:none;display:flex;align-items:center;gap:5px;cursor:pointer;color:#5a7267;font-size:.72rem;font-weight:650;letter-spacing:.065em;text-transform:uppercase;padding:10px 10px 6px}
+.cd-group summary::-webkit-details-marker{display:none}.cd-group summary:after{content:"";width:5px;height:5px;border:solid #788e82;border-width:0 1px 1px 0;transform:rotate(-45deg);margin-left:auto;margin-right:3px}.cd-group[open] summary:after{transform:rotate(45deg)}
+.cd-navigation a{color:#39554b;min-height:34px;padding:6px 10px;margin:1px 0;gap:11px;font-size:.875rem;font-weight:500}
+.cd-navigation a svg{width:17px;height:17px;opacity:1;stroke-width:1.65}
+.cd-navigation a.on{color:#145b43;background:#e3f2e9;font-weight:650}.cd-navigation a.on:before{display:none}
+.cd-navigation a:hover,.cd-public a:hover{background:#eff6f1;color:#154c37}
+.cd-foot{border-top:1px solid #e1e9e3;padding:10px 15px 14px}.cd-public{display:flex;flex-direction:column;gap:1px;margin:0 0 8px}
+.cd-public a{font-size:.79rem;display:flex;align-items:center;gap:9px;padding:5px 7px;border-radius:5px;color:#456453;text-decoration:none}
+.cd-public svg{width:14px;height:14px}
+.cd-demo{border-top:1px solid #e4eee7;padding:9px 6px 0;font-size:.7rem;color:#596f63;display:flex;align-items:center;gap:5px}.cd-demo b{width:6px;height:6px;border-radius:50%;background:#5b8a64}
+.top{padding:0 26px;height:65px;gap:14px;border-color:var(--line);background:#fff}
+.cd-crumb{display:flex;align-items:center;gap:8px;white-space:nowrap}.cd-crumb>span,.cd-crumb>svg{color:#65786f}.cd-crumb span{font-size:.85rem}.cd-crumb svg{height:12px;width:12px}.cd-crumb h1{font-size:.93rem;letter-spacing:-.015em;font-weight:650}
+.cd-search{flex:0 1 235px;min-width:135px}.cd-search input{border-radius:8px;background:#f6f8f6;padding-right:49px;font-size:.85rem;width:100%;height:36px}
+.cd-search kbd{font:500 .67rem var(--font);position:absolute;right:7px;top:8px;border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:white;color:#68786e;pointer-events:none}
+.cd-search:focus-within kbd{display:none}.cd-search .search-dd{width:min(440px,90vw);right:0;left:auto;max-height:min(64vh,450px);overflow:auto;z-index:43}
+.cd-search .search-dd button{background:white;border:0;border-bottom:1px solid #e7ece9;width:100%;display:grid;text-align:left;padding:10px;align-items:baseline;grid-template-columns:54px 1fr auto;gap:7px;cursor:pointer;color:#234638}
+.cd-search .search-dd button[aria-selected=true],.cd-search .search-dd button:hover{background:#ecf5ef}.cd-search .search-dd button small,.cd-search .search-dd button span{font-size:.76rem;color:#5c7165}.cd-search .search-dd button b{font-size:.86rem;font-weight:600}
+.cd-user{gap:6px;border-left:1px solid #e0e8e3;padding-left:14px}.cd-user select{border:0;background:transparent;color:#274937;cursor:pointer;font-size:.85rem;max-width:175px;text-overflow:ellipsis}
+.cd-user .avatar{color:#205a43;width:30px;height:30px;font-size:.71rem}.content{padding:24px 26px 40px}
+@media(max-width:1100px){.top{padding:0 18px}.content{padding:20px 18px 35px}.app{grid-template-columns:204px minmax(0,1fr)}.cd-crumb>span,.cd-crumb>svg{display:none}.cd-user select{max-width:147px}}
+@media(max-width:860px){.sb-close{background:#e4f0e8;color:#24543f}.top{padding:8px 14px;height:auto;min-height:55px}.content{padding:18px 15px 35px}.cd-brand{padding:18px 21px}.cd-group a{min-height:37px}}
+@media(max-width:640px){.top{gap:6px 8px}.cd-crumb{flex:1}.cd-user{border:0;padding:0}.cd-user select{font-size:.76rem;max-width:142px}.cd-search{flex:1 0 100%;width:100%;order:5}.cd-search .search-dd{width:100%}.content{padding:16px 12px calc(82px + env(safe-area-inset-bottom))}.cd-search input{height:34px}.tabbar{background:#fff}.cd-public{flex-direction:row;flex-wrap:wrap}.cd-foot{padding-bottom:8px}}
+@media print{.cd-foot,.cd-brand,.clinic-switch{display:none}}
+
+.today-workspace {
+  --today-ink: #183532;
+  --today-muted: #50645f;
+  --today-border: #dbe5df;
+  --today-action: #076556;
+  color: var(--today-ink);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1536px;
+  display: grid;
+  gap: 1.15rem;
+}
+.today-workspace button { cursor: pointer; }
+.today-workspace button:focus-visible { position: relative; z-index: 1; outline: 3px solid #348a73; outline-offset: 2px; }
+.today-hero {
+  background: linear-gradient(112deg, #133b35 0%, #174e44 66%, #276451 100%);
+  color: #f7fff9;
+  padding: clamp(1.4rem, 2.2vw, 2.2rem) clamp(1.4rem, 2.7vw, 2.8rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 28%);
+  gap: clamp(1.25rem, 3.8vw, 4.5rem);
+  align-items: center;
+  border-radius: 17px;
+  border: 1px solid #18483e;
+}
+.today-hero-copy { min-width: 0; }
+.today-date { display: flex; align-items: center; gap: .45rem; color: #c5e5d8; font-size: .86rem; font-weight: 550; }
+.today-date svg { width: 15px; height: 15px; }
+.today-hero h2 { color: #f8fcf7; font-size: clamp(1.75rem, 3.1vw, 3.25rem); font-weight: 610; letter-spacing: -.055em; line-height: 1.13; margin: .58rem 0 .45rem; }
+.today-hero p { color: #e1eee6; margin: 0; max-width: 49rem; font-size: 1rem; line-height: 1.5; }
+.today-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.12rem; }
+.today-hero-actions:empty { display: none; }
+.today-hero-button, .today-secondary-button, .today-outline {
+  appearance: none; border-radius: 7px; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: .46rem;
+  padding: .5rem .8rem; font-size: .875rem; line-height: 1.2; min-height: 37px; font-weight: 600;
+}
+.today-hero-button { background: #d4f5dc; color: #143e33; border: 1px solid #dbf9e1; }
+.today-hero-button:hover { background: #edfff0; }
+.today-secondary-button { border: 1px solid #659083; color: #edfaf1; }
+.today-secondary-button:hover { border-color: #c5e5d5; background: #ffffff10; }
+.today-hero button:focus-visible { outline-color: #e4ffb9; }
+.today-chart { min-width: 0; margin: 0; padding: .6rem 0 0 1.3rem; border-left: 1px solid #ffffff27; }
+.today-chart figcaption, .today-chart-axis { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.today-chart figcaption { font-size: .91rem; font-weight: 650; color: #f1fbf4; }
+.today-chart figcaption span:last-child, .today-chart-axis { font-size: .76rem; font-weight: 500; color: #cde6d8; }
+.today-chart svg { display: block; width: 100%; height: 88px; overflow: visible; }
+.today-chart-axis { margin: -.1rem .2rem 0; }
+.today-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); gap: .8rem; }
+.today-metric {
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left;
+  appearance: none; border-radius: 12px; border: 1px solid var(--today-border); background: #fff; color: var(--today-ink);
+  padding: 1rem 1.15rem; gap: .25rem; transition: border-color .14s, background .14s;
+}
+.today-metric:hover { background: #fbfefc; border-color: #8fb5a6; }
+.today-icon { display: inline-grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px; }
+.today-icon svg { width: 17px; height: 17px; stroke-width: 1.7; }
+.today-tone-teal { background: #dff2e9; color: #17664e; }
+.today-tone-gold { background: #fff0d5; color: #824e03; }
+.today-tone-mint { background: #eaf4df; color: #507125; }
+.today-tone-blue { background: #e8eefb; color: #3b5a91; }
+.today-tone-grey { background: #edf0ee; color: #4e6059; }
+.today-metric-head { display: flex; gap: .5rem; align-items: center; color: var(--today-muted); font-weight: 570; font-size: .88rem; }
+.today-metric-head .today-icon { width: 27px; height: 27px; border-radius: 7px; }
+.today-metric-head svg { width: 16px; height: 16px; }
+.today-metric strong { margin-top: .35rem; font-size: clamp(1.55rem, 2.1vw, 2.1rem); letter-spacing: -.045em; line-height: 1.18; font-weight: 660; font-variant-numeric: tabular-nums; overflow-wrap:anywhere; }
+.today-metric-detail { font-size: .8rem; color: var(--today-muted); }
+.today-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.today-columns > :only-child { grid-column: 1 / -1; }
+.today-panel { min-width: 0; border-radius: 14px; border: 1px solid var(--today-border); background: #fff; overflow: hidden; }
+.today-panel-head { display: flex; gap: .7rem; align-items: center; justify-content: space-between; padding: 1.18rem 1.2rem .9rem; }
+.today-panel h3 { font-size: 1.2rem; color: var(--today-ink); line-height: 1.25; letter-spacing: -.032em; font-weight: 650; margin: 0; }
+.today-panel-head p { font-size: .83rem; color: var(--today-muted); margin: .25rem 0 0; }
+.today-outline { color: var(--today-action); border: 1px solid #b5cfc2; white-space: nowrap; }
+.today-outline:hover { background: #eff8f1; }
+.today-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; padding: 0 1.2rem .8rem; }
+.today-filter { appearance: none; color: var(--today-muted); border-radius: 20px; border: 1px solid transparent; background: transparent; font-size: .85rem; line-height: 1.35; min-height: 31px; padding: .25rem .65rem; font-weight: 550; }
+.today-filter:hover { background: #f1f6f3; }
+.today-filter[aria-pressed="true"] { color: #175947; background: #e3f1e7; border-color: #d4e9da; }
+.today-list { list-style: none; margin: 0; padding: 0; }
+.today-visit { display: grid; grid-template-columns: 4.05rem minmax(0, 1fr) auto minmax(4.1rem,auto); gap: .68rem; align-items: center; padding: .68rem 1.2rem; border-top: 1px solid #e9eeea; }
+.today-time { font-weight: 600; font-size: .82rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.today-person, .today-work-copy { display: grid; min-width: 0; gap: .14rem; }
+.today-person strong, .today-work-copy strong { font-size: .92rem; font-weight: 600; line-height: 1.27; color: var(--today-ink); overflow-wrap: anywhere; }
+.today-person span, .today-work-copy > span { color: var(--today-muted); font-size: .8rem; font-weight: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.today-status { border-radius: 5px; padding: .23rem .48rem; font-size: .76rem; font-weight: 550; white-space: nowrap; }
+.today-row-action { text-align: right; }
+.today-link { border: none; color: var(--today-action); background: transparent; padding: .38rem 0; font-size: .85rem; font-weight: 650; text-align: inherit; }
+.today-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.today-work-list { padding: 0 1.2rem; }
+.today-work-row { display: flex; align-items: center; width: 100%; text-align: left; gap: .72rem; padding: .92rem 0; border: 0; border-top: 1px solid #e9eeea; background: transparent; color: var(--today-ink); }
+.today-work-row .today-work-copy { flex: 1; }
+.today-work-list .today-work-row:hover { background: #f6faf6; }
+.today-work-count { font-variant-numeric: tabular-nums; border-radius: 6px; min-width: 29px; padding: .15rem .35rem; background: #f0f4f0; border: 1px solid #e2eae3; font-size: .85rem; font-weight: 650; text-align: center; color: #324d42; }
+.today-list > .today-work-row { padding: .75rem 1.2rem; }
+.today-foot { border-top: 1px solid #e4ece6; display: flex; gap: .6rem; align-items: center; justify-content: space-between; padding: .55rem 1.2rem; color: var(--today-muted); font-size: .82rem; background: #fcfdfb; }
+.today-empty { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 2.1rem 1.2rem; border-top: 1px solid #e9eeea; color: var(--today-muted); font-size: .9rem; text-align: center; }
+.today-empty p { margin: 0; }
+@media (max-width: 1220px) and (min-width: 981px) {
+  .today-columns { grid-template-columns: minmax(0,1.45fr) minmax(245px,1fr); }
+  .today-visit { column-gap: .42rem; grid-template-columns: 3.6rem minmax(0,1fr) auto; }
+  .today-visit .today-person { grid-row: span 2; }
+  .today-visit .today-time { grid-row: span 2; }
+  .today-visit .today-status, .today-visit .today-row-action { grid-column: 3; justify-self: end; }
+  .today-visit .today-row-action .today-link { padding: 0; }
+}
+@media (max-width: 980px) {
+  .today-columns { grid-template-columns: 1fr; }
+  .today-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .today-hero { grid-template-columns: minmax(0,1fr) minmax(145px,27%); gap: 1.25rem; }
+  .today-chart { padding-left: .85rem; }
+}
+@media (max-width: 600px) {
+  .today-workspace { gap: .8rem; }
+  .today-hero { grid-template-columns: 1fr; gap: .9rem; border-radius: 12px; padding: 1.1rem 1.05rem; }
+  .today-hero h2 { margin-top: .5rem; font-size: 1.85rem; }
+  .today-hero-actions { margin-top: .75rem; gap: .5rem; }
+  .today-chart { padding: .75rem 0 0; border-left: 0; border-top: 1px solid #ffffff27; }
+  .today-chart svg { height: 48px; }
+  .today-chart figcaption { font-size: .8rem; }
+  .today-hero p { font-size: .91rem; }
+  .today-metrics { gap: .55rem; }
+  .today-metric { padding: .78rem; gap: .2rem; }
+  .today-metric-head { font-size: .8rem; gap: .32rem; align-items: flex-start; }
+  .today-metric-head .today-icon { height: 21px; width: 21px; border-radius: 5px; }
+  .today-metric-head svg { width: 13px; height: 13px; }
+  .today-metric-detail { font-size: .76rem; }
+  .today-panel-head { padding: .95rem .85rem .65rem; }
+  .today-filters { padding: 0 .75rem .65rem; gap: .1rem; }
+  .today-filter { font-size: .8rem; padding: .25rem .52rem; }
+  .today-visit { padding: .6rem .85rem; grid-template-columns: 3.5rem minmax(0,1fr) auto; column-gap: .45rem; row-gap: .16rem; }
+  .today-time, .today-person { grid-row: span 2; }
+  .today-visit .today-status, .today-visit .today-row-action { grid-column: 3; justify-self: end; }
+  .today-visit .today-row-action .today-link { padding: 0; }
+  .today-work-list { padding: 0 .85rem; }
+  .today-foot { padding: .5rem .85rem; }
+  .today-work-row { padding: .75rem 0; }
+  .today-list > .today-work-row { padding: .7rem .85rem; }
+}
+@media print {
+  .today-workspace button { print-color-adjust: exact; }
+  .today-hero { background: #fff; border-color: #cfded9; }
+  .today-hero h2,.today-hero p,.today-date { color: #173c33; }
+  .today-chart,.today-hero-actions,.today-outline,.today-filters,.today-row-action,.today-foot { display: none; }
+  .today-columns { grid-template-columns: 1fr; }
+}
+
+.ops-work {
+  --ops-text: #173b38;
+  --ops-muted: #526c68;
+  --ops-line: #dbe5e1;
+  max-width: 88rem;
+  color: var(--ops-text);
+}
+.ops-work *, .ops-batch-list *, .ops-preview-meta * { box-sizing: border-box; }
+.ops-work button { font: inherit; cursor: pointer; }
+.ops-work button:focus-visible, .ops-btn:focus-visible { outline: 3px solid #228576; outline-offset: 3px; }
+.ops-tabs { display: flex; gap: .35rem; margin: 0 0 1.4rem; border-bottom: 1px solid var(--ops-line); }
+.ops-tab { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--ops-muted); padding: .7rem .95rem; font-weight: 600 !important; }
+.ops-tab[aria-pressed=true] { border-color: #237a68; color: #145c4e; }
+.ops-panel { overflow: hidden; border: 1px solid var(--ops-line); background: white; border-radius: 14px; }
+.ops-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.3rem; }
+.ops-panel h2 { font-size: 1.16rem; font-weight: 650; margin: 0; color: var(--ops-text); letter-spacing: -.025em; }
+.ops-select { width: auto !important; max-width: 45%; min-width: 8rem; }
+.ops-filterbar { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1.3rem 1rem; }
+.ops-filter { border-radius: 999px; padding: .35rem .72rem; background: white; border: 1px solid var(--ops-line); color: var(--ops-muted); font-size: .86rem !important; }
+.ops-filter[aria-pressed=true] { border-color: #95c8af; background: #e8f6ed; color: #215b45; }
+.ops-filter span { font-variant-numeric: tabular-nums; margin-left: .25rem; font-weight: 650; }
+.ops-columns,.ops-row { display: grid; grid-template-columns: minmax(12rem,1.8fr) minmax(8rem,.9fr) minmax(6rem,.7fr) 5.3rem; gap: 1rem; align-items: center; padding: .8rem 1.3rem; }
+.ops-columns { padding-block: .58rem; color: var(--ops-muted); font-size: .8rem; background: #f6f9f7; border-block: 1px solid var(--ops-line); }
+.ops-row + .ops-row, .ops-event + .ops-event { border-top: 1px solid #e9efeb; }
+.ops-person, .ops-event>div:nth-child(2) { min-width: 0; }
+.ops-person strong,.ops-person span,.ops-event strong,.ops-event span { display: block; }
+.ops-person strong,.ops-event strong { font-size: .96rem; font-weight: 650; }
+.ops-person span,.ops-channel,.ops-event span,.ops-event-by,.ops-caption { color: #536a65; font-size: .87rem; }
+.ops-person span,.ops-event span { margin-top: .15rem; }
+.ops-tag { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .25rem .55rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.ops-tag svg { width: .84rem; height: .84rem; }
+.ops-reminder { background: #e2f2e9; color: #226146; }
+.ops-recall { background: #f8eddf; color: #835724; }
+.ops-balance { background: #ebebf7; color: #534c88; }
+.ops-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2rem; border: 1px solid #cbdad3; color: #245e50; background: #fff; border-radius: 7px; padding: .35rem .75rem; font: inherit; font-weight: 600 !important; font-size: .88rem !important; cursor: pointer; }
+.ops-btn:hover { background: #f0f7f1; }
+.ops-btn.ops-primary { background: #155c4d; color: #fff; border-color: #155c4d; }
+.ops-btn.ops-primary:hover { background: #104c3f; }
+.ops-btn:disabled { opacity: .5; cursor: default; }
+.ops-page { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .8rem 1.3rem; border-top: 1px solid var(--ops-line); font-size: .85rem; color: var(--ops-muted); }
+.ops-page>div { display: flex; gap: .45rem; }
+.ops-rulegrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: 1rem; }
+.ops-rule { padding: 1.3rem; display: flex; flex-direction: column; align-items: flex-start; }
+.ops-rule-head { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 1rem; }
+.ops-rule-icon,.ops-event-marker { display: inline-grid; place-items: center; width: 2.55rem; height: 2.55rem; border-radius: 10px; }
+.ops-rule-icon svg { width: 1.2rem; height: 1.2rem; }
+.ops-rule p { line-height: 1.5; color: var(--ops-muted); margin: .5rem 0 1rem; }
+.ops-rule-count { margin-top: auto; margin-bottom: .8rem; font-size: .88rem; color: var(--ops-muted); }
+.ops-rule-count strong { font-size: 1.25rem; color: var(--ops-text); margin-right: .25rem; }
+.ops-rule .ops-btn { width: 100%; }
+.ops-toggle { width: 2.45rem; height: 1.42rem; border: 0; padding: 3px; border-radius: 50px; background: #aebdb7; }
+.ops-toggle::before { content: ''; display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: transform .15s; }
+.ops-toggle[aria-checked=true] { background: #22705b; }
+.ops-toggle[aria-checked=true]::before { transform: translateX(1rem); }
+.ops-preview-meta { padding-bottom: .9rem; }
+.ops-preview-meta h3 { margin: .7rem 0 .15rem; font-size: 1.3rem; }
+.ops-preview-meta p,.ops-explain,.ops-caption { line-height: 1.5; }
+.ops-preview-meta p,.ops-explain { margin: 0; color: #48605a; }
+.ops-review-channel { display: flex; align-items: center; gap: .4rem; color: #226146; font-size: .88rem; margin: .2rem 0 1rem; }
+.ops-field { display: grid; gap: .4rem; color: #2c4740; font-weight: 600; }
+.ops-field textarea { font-weight: 400; resize: vertical; }
+.ops-caption { margin: .85rem 0 .2rem; }
+.ops-panel-head .ops-caption { margin: 0; }
+.ops-empty { padding: 2.7rem 1rem; text-align: center; color: var(--ops-muted); }
+.ops-batch-item { border: 1px solid #dbe5e1; border-radius: 8px; padding: .7rem .9rem; margin-top: .65rem; }
+.ops-batch-item label { display: flex; align-items: center; gap: .5rem; }
+.ops-batch-item input { accent-color: #1e6957; width: 1rem; height: 1rem; }
+.ops-batch-item label span { color: #536a65; margin-left: auto; font-size: .85rem; }
+.ops-batch-item p { margin: .35rem 0 0 1.5rem; font-size: .91rem; line-height: 1.45; }
+.ops-event { display: flex; align-items: center; gap: .7rem; padding: .85rem 1.3rem; }
+.ops-event-marker { background: #eef5f0; color: #38735c; width: 2rem; height: 2rem; flex: none; }
+.ops-event-by { margin-left: auto; text-align: right; }
+@media(max-width:1050px) {
+  .ops-columns,.ops-row { grid-template-columns: minmax(9rem,1.45fr) minmax(6.2rem,.75fr) 5.3rem; }
+  .ops-columns span:nth-child(3),.ops-channel { display: none; }
+}
+@media(max-width:620px) {
+  .ops-tabs { gap: 0; margin-bottom: .85rem; }
+  .ops-tab { padding: .6rem .6rem; font-size: .87rem !important; }
+  .ops-panel-head { padding: .9rem; gap: .5rem; }
+  .ops-panel h2 { font-size: 1.03rem; }
+  .ops-filterbar { padding: 0 .9rem .8rem; gap: .25rem; }
+  .ops-filter { padding: .32rem .48rem; font-size: .78rem !important; }
+  .ops-columns { display: none; }
+  .ops-row { grid-template-columns: minmax(0,1fr) auto; gap: .42rem; padding: .8rem .9rem; border-top: 1px solid #e9efeb; }
+  .ops-row>div:nth-child(2) { grid-column: 1; grid-row: auto; }
+  .ops-row>.ops-btn { grid-column: 2; grid-row: 1 / 3; }
+  .ops-page,.ops-event { padding: .7rem .9rem; }
+  .ops-event-by { max-width: 6rem; }
+}
+
+.asst-wrap{--asst-ink:#172e2a;--asst-green:#146754;--asst-line:#d7e3dd;display:grid;gap:20px;max-width:1080px;margin:0 auto 24px;color:var(--asst-ink)}
+.asst-wrap *{box-sizing:border-box}
+.asst-intro{display:flex;align-items:center;gap:16px;padding:13px 0 6px}
+.asst-mark{height:54px;width:54px;flex:0 0 auto;display:grid;place-items:center;border-radius:18px;background:#e1efe5;color:#176450}
+.asst-mark svg{width:30px;height:30px}
+.asst-intro h2,.asst-answer h2{margin:0;font-size:clamp(24px,3vw,37px);line-height:1.12;font-weight:620;letter-spacing:-.045em;color:var(--asst-ink)}
+.asst-intro p,.asst-answer p{margin:7px 0 0;color:#4d625b;font-size:15px;line-height:1.55}
+.asst-card{background:#fff;border:1px solid var(--asst-line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.asst-compose{background:linear-gradient(110deg,#f2f8f3,#fff);box-shadow:0 3px 13px #13352a06}
+.asst-label,.asst-starters h3{display:block;margin:0 0 10px;font-size:16px;line-height:1.3;font-weight:640;color:var(--asst-ink)}
+.asst-entry{display:flex;align-items:stretch;gap:9px}
+.asst-entry input{min-width:0;flex:1;line-height:1.35;font-size:16px;padding:12px 14px;border-radius:9px;background:white;color:var(--asst-ink);border:1px solid #c6d8cd;width:100%}
+.asst-entry input::placeholder{color:#6d7e75}
+.asst-wrap button{cursor:pointer;font-family:inherit}
+.asst-submit,.asst-neutral,.asst-text,.asst-suggestion{display:inline-flex;justify-content:center;align-items:center;gap:8px;line-height:1.35;font-weight:600}
+.asst-submit{background:var(--asst-green);border:1px solid var(--asst-green);color:white;border-radius:9px;padding:11px 18px;font-size:15px;white-space:nowrap}
+.asst-submit:hover{background:#0c503f}
+.asst-neutral{min-height:37px;background:#fff;border:1px solid var(--asst-line);border-radius:8px;color:#24443c;padding:7px 12px;font-size:14px}
+.asst-neutral:hover,.asst-suggestion:hover{border-color:#8baf9d;background:#f3f8f5}
+.asst-starters{padding:2px 0 4px}
+.asst-suggestions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:9px}
+.asst-suggestion{justify-content:flex-start;text-align:left;font-size:14px;color:#2d4740;background:#fff;border:1px solid var(--asst-line);border-radius:10px;padding:12px 15px;font-weight:500;min-height:50px}
+.asst-suggestion svg{flex:0 0 auto;color:var(--asst-green)}
+.asst-answer:focus{outline:none}
+.asst-answer h2{font-size:26px;letter-spacing:-.038em}
+.asst-answer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.asst-kicker{color:#59736a;font-size:13px;font-weight:500;margin-bottom:5px}
+.asst-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,133px),1fr));gap:1px;background:#e0e9e2;border:1px solid #e0e9e2;overflow:hidden;border-radius:10px;margin:18px 0 0}
+.asst-facts>div{padding:14px 12px;background:#f8faf7}
+.asst-facts dt{color:#455a50;line-height:1.35;font-size:14px}
+.asst-facts dd{margin:7px 0 3px;font-size:clamp(18px,2vw,27px);font-weight:640;letter-spacing:-.04em;line-height:1.15;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.asst-facts small{font-size:12px;color:#53675e}
+.asst-note{font-size:14px!important}
+.asst-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.asst-model{border-top:1px solid var(--asst-line);margin-top:18px;padding-top:13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.asst-text{font-size:14px;background:transparent;border:0;color:var(--asst-green);padding:4px 0}
+.asst-text:hover{text-decoration:underline}
+.asst-text svg{width:16px;height:16px}
+.asst-ai-status{font-size:13px;color:#566b62}
+.asst-narrative{background:#eff6f0;border-radius:9px;padding:14px 16px;margin-top:14px}
+.asst-narrative strong{font-size:14px;color:var(--asst-green)}
+.asst-narrative p{white-space:pre-line}
+@media(max-width:650px){.asst-intro{align-items:flex-start;gap:11px}.asst-mark{width:44px;height:44px;border-radius:13px}.asst-wrap{gap:14px}.asst-card{padding:16px}.asst-suggestions{grid-template-columns:1fr}.asst-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.asst-entry{flex-direction:column}.asst-submit{align-self:flex-end}.asst-intro h2{font-size:28px}.asst-answer-head{align-items:flex-start}.asst-answer-head .asst-neutral{white-space:nowrap}}
+.asst-more{margin-top:12px}.asst-more summary{color:var(--asst-green);font-weight:600;font-size:14px;cursor:pointer;width:fit-content}.asst-more[open] .asst-suggestions{margin-top:10px}
+
+.planner{max-width:1400px;margin:auto;color:#183d39}
+.plan-heading,.plan-title{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.plan-heading{margin:0 0 24px;flex-wrap:wrap}.plan-heading h2,.plan-title h3{margin:0;letter-spacing:-.035em}
+.plan-heading h2{font-weight:650;font-size:clamp(1.8rem,3vw,2.45rem)}.plan-heading p,.plan-title p{margin:4px 0 0;color:#526b67;font-size:1rem}
+.plan-heading label{display:grid;gap:4px;font-size:.85rem;font-weight:600}.plan-heading .input{width:100%;min-width:190px}
+.plan-panel{background:white;border:1px solid #dce5e2;border-radius:15px;overflow:hidden;margin-bottom:20px}
+.plan-title{padding:20px 22px;flex-wrap:wrap}.plan-title h3{font-size:1.23rem}.plan-title>span,.plan-day small,.plan-row small{font-size:.85rem;color:#536c67}
+.plan-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:0 16px 16px}
+.plan-day{cursor:pointer;background:#f7f9f8;color:#224640;border:1px solid transparent;border-radius:9px;display:flex;align-items:flex-start;flex-direction:column;gap:4px;text-align:left;padding:12px;min-height:133px}
+.plan-day span{font-size:.85rem;font-weight:650}.plan-day strong{font-size:1.45rem;font-weight:650}.plan-day[aria-pressed=true]{background:#e5f3eb;border-color:#288269}.plan-day:hover,.plan-slot:hover{border-color:#38846f}
+.plan-day i{display:block;width:100%;height:4px;border-radius:4px;background:#dce5e0;margin:4px 0}.plan-day i b{display:block;height:100%;background:#3b8976;border-radius:inherit}
+.plan-history{display:flex;align-items:center;gap:9px;margin:0 22px 12px;background:#eef6f2;border-radius:8px;padding:10px 13px;color:#24584a;font-size:.88rem}
+.plan-row{display:grid;grid-template-columns:minmax(155px,1.05fr) minmax(210px,1.35fr) auto;align-items:center;gap:14px;padding:13px 22px;border-top:1px solid #e5ebe8}
+.plan-row>div:first-child,.plan-times{display:flex;align-items:center;gap:10px}.plan-row b,.plan-row small{display:block}.plan-times{flex-wrap:wrap;gap:6px}
+.plan-slot,.plan-link{cursor:pointer;border:1px solid #d3e2dc;color:#18624f;background:#fbfefc;border-radius:6px;padding:6px 9px;font-size:.85rem;font-weight:600}
+.plan-link{border:0;background:transparent}.plan-empty{padding:12px 22px 22px;color:#526b67}
+@media(max-width:1100px){.plan-week{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:650px){.plan-week{grid-template-columns:repeat(2,1fr)}.plan-day{min-height:104px}.plan-row{grid-template-columns:1fr auto}.plan-times{grid-row:2;grid-column:1/-1}.plan-title,.plan-row{padding:14px}.plan-history{margin:0 14px 10px}}
+.plan-estimate{margin:0 22px 15px;padding:13px 16px;background:#edf5f0;border:1px solid #d6e8dc;border-radius:10px}
+.plan-estimate>div{display:flex;align-items:center;gap:8px;color:#265840;font-weight:650}.plan-estimate strong{font-size:1.35rem;line-height:1.2}
+.plan-estimate p{margin:5px 0 0;font-size:.87rem;color:#47674f}
+
 </style>
 </head>
 <body>
@@ -1966,7 +2307,14 @@ const isAdmin = () => hasFlag('manage');
 const canClinical = () => hasFlag('clinical');
 const canVitals = () => hasFlag('vitals') || hasFlag('clinical');
 const canManageStock = () => hasFlag('stock');
-const can = route => HIDDEN_ROUTES.includes(route) || roleOf(currentUser()).perms.includes(route);
+function can(route) {
+  const role = roleOf(currentUser());
+  if (route === 'workflows') return hasOpsWork();
+  if (route === 'capacity') return role.perms.includes('appointments');
+  if (route === 'assistant') return role.perms.includes('dashboard');
+  if (route === 'overview') return role.name === 'Admin';
+  return HIDDEN_ROUTES.includes(route) || role.perms.includes(route);
+}
 
 /* ----- Audit log ----- */
 function log(text, module){ state.activity.unshift({ ts: Date.now(), user: currentUser()?.name || 'System', module: module || ui?.route || 'system', text }); if (state.activity.length > 500) state.activity.length = 500; }
@@ -1993,7 +2341,7 @@ function sendMessage({ patientId, type, text, ref = '', channel, when, silent })
   const consent = ch === 'WhatsApp' ? p.consent.whatsapp : p.consent.sms;
   const m = { id: uid(), ts: Date.now(), sendOn: when || TODAY_ISO, channel: ch, to: p.phone, patientId, type, text, ref, status: !consent ? 'Blocked' : (when && when > TODAY_ISO) ? 'Queued' : 'Sent' };
   state.messages.unshift(m);
-  if (m.status === 'Sent') setTimeout(() => { m.status = rand() < 0.05 ? 'Failed' : 'Delivered'; if (m.status === 'Delivered' && m.type === 'Reminder' && rand() < 0.6){ const a = byId(state.appointments, m.ref.split(':')[1]); if (a) a.confirmed = true; } if (ui.route === 'messages' || ui.route === 'appointments') renderView(); }, 1500);
+  if (m.status === 'Sent') setTimeout(() => { m.status = rand() < 0.05 ? 'Failed' : 'Delivered'; if (m.status === 'Delivered' && m.type === 'Reminder' && rand() < 0.6){ const a = byId(state.appointments, m.ref.split(':')[1]); if (a) a.confirmed = true; } if (['messages','appointments','workflows','dashboard','assistant'].includes(ui.route)) renderView(); }, 1500);
   if (!silent && m.status === 'Blocked') toast(`${p.name} has not consented to ${ch} messages`, 'warn');
   return m;
 }
@@ -2045,8 +2393,17 @@ function renderQueue(){
 /* ----- Waiting list ----- */
 function addToWaitlist({ patientId, name, phone, doctorId, date }){ state.waitlist.push({ id: uid(), patientId: patientId || null, name, phone, doctorId, date, addedOn: TODAY_ISO, status: 'Waiting' }); log(`${name} added to the waiting list for ${dname(doctorId)} on ${fmtDate(date)}`, 'appointments'); }
 function waitlistFor(date, doctorId){ return state.waitlist.filter(w => w.status === 'Waiting' && w.date === date && (!doctorId || w.doctorId === +doctorId)); }
-function freeSlots(doc, date){ if (closedOn(date) || onLeave(doc, date)) return 0; const dow = DOW[fromISO(date).getDay()]; const taken = new Set(state.appointments.filter(a => a.doctorId === doc.id && a.date === date && a.status !== 'Cancelled').map(a => a.time)); return slotsFor(doc, dow).filter(s => !taken.has(s.time)).length; }
-function bookFromWaitlist(id){ const w = byId(state.waitlist, id); let p = w.patientId ? byId(state.patients, w.patientId) : resolvePatient(w.phone); if (!p){ p = { id: uid(), code: `P-${10001 + state.patients.length}`, name: w.name, gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: w.phone, email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, consent: { sms: true, whatsapp: true } }; state.patients.push(p); log(`Registered ${p.name} from the waiting list; complete their details`, 'patients'); } ui.pendingWaitlist = w.id; openApptModal({ patientId: p.id, doctorId: w.doctorId, date: w.date }); }
+function publicSlotAvailable(doc,date,time,bookings) {
+  if (!doc || doc.status !== 'Active' || !date || !time) return false;
+  const start = fromISO(date); start.setMinutes(toMin(time));
+  const notice = Number(state.settings.portal.minNoticeHours) || 0;
+  return start.getTime() >= Date.now() + notice * 3600000 && scheduleSlotFits(doc,date,time,30,null,bookings);
+}
+function freeSlots(doc, date) {
+  const bookings = apptsOn(date);
+  return slotsFor(doc, DOW[fromISO(date).getDay()]).filter(s => publicSlotAvailable(doc,date,s.time,bookings)).length;
+}
+function bookFromWaitlist(id){ const w = byId(state.waitlist, id); let p = w.patientId ? byId(state.patients, w.patientId) : resolvePatient(w.phone); if (!p){ p = { id: uid(), code: `P-${10001 + state.patients.length}`, name: w.name, gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: w.phone, email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, consent: { sms: false, whatsapp: false } }; state.patients.push(p); log(`Registered ${p.name} from the waiting list; complete their details`, 'patients'); } openApptModal({ patientId: p.id, doctorId: w.doctorId, date: w.date, waitlistId: w.id }); }
 function removeFromWaitlist(id){ state.waitlist = state.waitlist.filter(w => w.id !== id); toast('Removed from waiting list'); render(); }
 
 /* ----- Online booking page (what patients see) ----- */
@@ -2058,9 +2415,9 @@ function renderPortal(){
   const nextAvail = doc => { for (let i = 0; i < win; i++){ const d = iso(addDays(TODAY, i)); if (freeSlots(doc, d) > 0) return d; } return null; };
   let body = '';
   if (st.step === 1) body = `<h2 class="p-h">Book an appointment</h2><p class="muted">Choose a specialty, then a doctor.</p><div class="p-chips">${['', ...state.specialties.map(x => x.id)].map(id => `<button class="p-chip ${String(st.specId) === String(id) ? 'on' : ''}" onclick="portalSet({specId:'${id}'})">${id === '' ? 'All specialties' : esc(specName(id))}</button>`).join('')}</div><div class="p-docs">${docs.map(d => { const na = nextAvail(d); return `<div class="p-doc">${avatar(d.name, specOf(d).color, 'lg')}<div class="p-doc-b"><b>${esc(d.name)}</b><div class="muted">${esc(specName(d.specialtyId))}, ${esc(d.qualification)}</div><div class="muted small">${d.sessions.map(se => `${esc(se.label)} ${fmtTime(se.start)} to ${fmtTime(se.end)}, ${se.days.join(' ')}`).join('; ')}</div><div class="small">${money(d.fee)} per visit${na ? `, next free ${na === TODAY_ISO ? 'today' : fmtDate(na)}` : ', no slots in the next 3 weeks'}</div></div>${btn('Choose', `portalSet({docId:${d.id},step:2,date:'${na || ''}'})`, 'primary')}</div>`; }).join('')}</div>`;
-  else if (st.step === 2){ const doc = byId(state.doctors, st.docId); const days = [...Array(win)].map((_, i) => iso(addDays(TODAY, i))).filter(d => worksOn(doc, DOW[fromISO(d).getDay()]) && !closedOn(d) && !onLeave(doc, d)); const date = st.date || days[0] || ''; const dow = date ? DOW[fromISO(date).getDay()] : ''; const taken = new Set(state.appointments.filter(a => a.doctorId === doc.id && a.date === date && a.status !== 'Cancelled').map(a => a.time)); const nowMin = new Date().getHours() * 60 + new Date().getMinutes() + (s.portal.minNoticeHours || 0) * 60; const slots = date ? slotsFor(doc, dow).filter(x => !(date === TODAY_ISO && toMin(x.time) <= nowMin)) : [];
+  else if (st.step === 2){ const doc = byId(state.doctors, st.docId); const days = [...Array(win)].map((_, i) => iso(addDays(TODAY, i))).filter(d => worksOn(doc, DOW[fromISO(d).getDay()]) && !closedOn(d) && !onLeave(doc, d)); const date = st.date || days[0] || ''; const dow = date ? DOW[fromISO(date).getDay()] : ''; const bookings = apptsOn(date); const slots = date ? slotsFor(doc,dow) : []; const taken = new Set(slots.filter(s => !publicSlotAvailable(doc,date,s.time,bookings)).map(s => s.time));
     body = `<a onclick="portalSet({step:1})">Back to doctors</a><h2 class="p-h">${esc(doc.name)} <span class="muted" style="font-weight:400">${esc(specName(doc.specialtyId))}</span></h2><p class="muted">Pick a day, then a time.</p><div class="p-days">${days.map(d => `<button class="p-chip ${d === date ? 'on' : ''}" onclick="portalSet({date:'${d}',time:''})">${DOW[fromISO(d).getDay()]} ${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]}</button>`).join('') || '<span class="muted">No days available in the next three weeks.</span>'}</div>${date ? `<div class="p-slots">${slots.map(x => `<button class="p-slot ${taken.has(x.time) ? 'taken' : ''} ${st.time === x.time ? 'on' : ''}" ${taken.has(x.time) ? 'disabled' : ''} onclick="portalSet({time:'${x.time}',step:3})">${fmtTime(x.time)}</button>`).join('')}</div>${slots.every(x => taken.has(x.time)) ? `<div class="note">All slots on ${fmtDate(date)} are taken. <a onclick="portalSet({step:5})">Join the waiting list</a> and we will call you if one frees up.</div>` : ''}` : ''}`; }
-  else if (st.step === 3){ const doc = byId(state.doctors, st.docId); body = `<a onclick="portalSet({step:2})">Change time</a><h2 class="p-h">Your details</h2><p class="muted">${esc(doc.name)}, ${fmtDay(st.date)} at ${fmtTime(st.time)}. ${money(doc.fee)} payable at the clinic.${s.portal.approval === 'desk' ? ' The clinic confirms every request by message.' : ''}</p><form class="p-form" onsubmit="portalBook(event)"><div class="form-grid">${field('Full name', inp('name', '', 'required'))}${field('Mobile number', inp('phone', '', 'required placeholder="+91 ..."'))}${field('Reason for visit', inp('reason', '', 'required placeholder="e.g. Fever, follow-up"'), 'span2')}</div><label class="p-consent"><input type="checkbox" name="consent" value="1" checked> Send me reminders and my prescription on WhatsApp</label><div class="hint">If you have visited before, we match you by mobile number so your history stays in one place.</div><button type="submit" class="btn btn-primary" style="margin-top:12px">Confirm booking</button></form>`; }
+  else if (st.step === 3){ const doc = byId(state.doctors, st.docId); body = `<a onclick="portalSet({step:2})">Change time</a><h2 class="p-h">Your details</h2><p class="muted">${esc(doc.name)}, ${fmtDay(st.date)} at ${fmtTime(st.time)}. ${money(doc.fee)} payable at the clinic.${s.portal.approval === 'desk' ? ' The clinic confirms every request by message.' : ''}</p><form class="p-form" onsubmit="portalBook(event)"><div class="form-grid">${field('Full name', inp('name', '', 'required'))}${field('Mobile number', inp('phone', '', 'required placeholder="+91 ..."'))}${field('Reason for visit', inp('reason', '', 'required placeholder="e.g. Fever, follow-up"'), 'span2')}</div><label class="p-consent"><input type="checkbox" name="consent" value="1"> Send me appointment updates and prescriptions on WhatsApp</label><div class="hint">If you have visited before, we match you by mobile number so your history stays in one place.</div><button type="submit" class="btn btn-primary" style="margin-top:12px">Confirm booking</button></form>`; }
   else if (st.step === 4){ const a = byId(state.appointments, st.apptId); const pending = a.status === 'Awaiting approval'; body = `<h2 class="p-h">${pending ? 'Request received' : 'Booked'}</h2><p>${esc(pname(a.patientId))}, ${pending ? `your request for ${esc(dname(a.doctorId))} on <b>${fmtDay(a.date)}</b> at <b>${fmtTime(a.time)}</b> has reached the clinic. You will get a confirmation message once the desk approves it, usually within working hours.` : `you are booked with ${esc(dname(a.doctorId))} on <b>${fmtDay(a.date)}</b> at <b>${fmtTime(a.time)}</b>. A confirmation has been sent to your mobile.`}</p><p class="muted">Please arrive 10 minutes early. To cancel, call ${esc(s.phone)}.</p>${btn('Book another appointment', 'portalSet({step:1,docId:"",date:"",time:""})')}`; }
   else if (st.step === 5){ const doc = byId(state.doctors, st.docId); body = `<a onclick="portalSet({step:2})">Back</a><h2 class="p-h">Waiting list</h2><p class="muted">${esc(doc.name)} on ${fmtDay(st.date)}. We will call you if a slot frees up.</p><form class="p-form" onsubmit="portalWaitlist(event)"><div class="form-grid">${field('Full name', inp('name', '', 'required'))}${field('Mobile number', inp('phone', '', 'required'))}</div><button type="submit" class="btn btn-primary" style="margin-top:12px">Join waiting list</button></form>`; }
   else if (st.step === 6) body = `<h2 class="p-h">You are on the list</h2><p>We will call you as soon as a slot opens up.</p>${btn('Back to start', 'portalSet({step:1,docId:"",date:"",time:""})')}`;
@@ -2069,10 +2426,10 @@ function renderPortal(){
 function portalSet(o){ Object.assign(ui.portal, o); renderView(); $('#view').scrollTop = 0; }
 function portalBook(ev){
   ev.preventDefault(); const d = formData(ev.target); const st = ui.portal; const doc = byId(state.doctors, st.docId);
-  if (state.appointments.some(a => a.doctorId === doc.id && a.date === st.date && a.time === st.time && a.status !== 'Cancelled')){ toast('Sorry, that slot was just taken. Please pick another.', 'warn'); portalSet({ step: 2, time: '' }); return; }
-  let p = resolvePatient(d.phone) || state.patients.find(x => x.name.toLowerCase() === d.name.trim().toLowerCase());
-  if (!p){ p = { id: uid(), code: `P-${10001 + state.patients.length}`, name: d.name.trim(), gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: d.phone.trim(), email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, source: 'Online', consent: { sms: !!d.consent, whatsapp: !!d.consent } }; state.patients.push(p); log(`${p.name} registered through online booking; details to be completed at the desk`, 'patients'); }
-  else if (d.consent){ p.consent.whatsapp = true; p.consent.sms = true; }
+  if (!publicSlotAvailable(doc,st.date,st.time,apptsOn(st.date))){ toast('Sorry, that slot was just taken. Please pick another.', 'warn'); portalSet({ step: 2, time: '' }); return; }
+  let p = state.patients.find(x => x.phone.replace(/[^0-9]/g,'') === d.phone.replace(/[^0-9]/g,''));
+  if (!p){ p = { id: uid(), code: `P-${10001 + state.patients.length}`, name: d.name.trim(), gender: 'Female', dob: '1990-01-01', bloodGroup: 'Unknown', phone: d.phone.trim(), email: '', address: '', allergies: '', notes: '', registered: TODAY_ISO, source: 'Online', consent: { sms: false, whatsapp: !!d.consent } }; state.patients.push(p); log(`${p.name} registered through online booking; details to be completed at the desk`, 'patients'); }
+  else { p.consent = { ...p.consent, whatsapp: !!d.consent }; }
   const hold = state.settings.portal.approval === 'desk';
   const a = { id: uid(), patientId: p.id, doctorId: doc.id, date: st.date, time: st.time, duration: 30, reason: d.reason.trim(), status: hold ? 'Awaiting approval' : 'Scheduled', notes: '', source: 'Online', bookedBy: 'Patient (online)', bookedAt: TODAY_ISO, approvedBy: '' };
   state.appointments.push(a);
@@ -2389,7 +2746,7 @@ function setApptStatus(id, status){
 }
 function completeAppt(id){ setApptStatus(id, 'Completed'); openInvoiceModal({ appointmentId: id }); }
 function openApptModal(o = {}){
-  const a = o.id ? byId(state.appointments, o.id) : null; ui.editingApptId = a?.id || null;
+  const a = o.id ? byId(state.appointments, o.id) : null; ui.editingApptId = a?.id || null; ui.pendingWaitlist = o.waitlistId || null;
   const patientId = a?.patientId ?? o.patientId ?? '', doctorId = a?.doctorId ?? o.doctorId ?? '', date = a?.date ?? o.date ?? (ui.route === 'appointments' ? ui.apptDate : TODAY_ISO);
   const docs = state.doctors.filter(d => d.status === 'Active' || d.id === doctorId);
   const body = `<div class="form-grid">
@@ -2397,12 +2754,12 @@ function openApptModal(o = {}){
     ${field('Doctor', `<select class="input" name="doctorId" required onchange="refreshSlots()">${opts(docs, doctorId, { empty: 'Select doctor', label: d => `${d.name}, ${specName(d.specialtyId)}` })}</select>`)}
     ${field('Date', `<input class="input" type="date" name="date" value="${date}" required onchange="refreshSlots()">`)}
     ${field('Time', `<select class="input" name="time" id="slotSelect" required></select>`)}
-    ${field('Duration', `<select class="input" name="duration">${strOpts(['15', '30', '45', '60'], String(a?.duration || 30))}</select>`)}
+    ${field('Duration', `<select class="input" name="duration" onchange="refreshSlots(document.getElementById('slotSelect').value)">${strOpts(['15', '30', '45', '60'], String(a?.duration || 30))}</select>`)}
     ${field('Reason for visit', inp('reason', a?.reason, 'required placeholder="e.g. Fever and cold"'))}
     ${field('Notes for the doctor', `<textarea class="input" name="notes" rows="2" placeholder="Optional">${esc(a?.notes || '')}</textarea>`, 'span2')}
   </div><div class="hint" id="slotHint"></div>${a ? `<div class="hint">${a.source === 'Online' ? `Booked online by the patient ${fmtDate(a.bookedAt || a.date)}${a.approvedBy ? `, approved by ${esc(a.approvedBy)}` : ''}` : `Booked ${fmtDate(a.bookedAt || a.date)} by ${esc(a.bookedBy || 'front desk')}`}.</div>` : `<div class="hint">New patient? <a onclick="openPatientModal()">Register them first</a>, then book from their record.</div>`}`;
   openModal({ title: a ? 'Edit appointment' : 'Book appointment', body, submitLabel: a ? 'Save changes' : 'Book appointment', onSubmit: d => saveAppt(d, a?.id) });
-  refreshSlots(a?.time);
+  refreshSlots(a?.time || o.time);
 }
 function refreshSlots(selected){
   const f = $('#modalForm'); if (!f) return; const sel = $('#slotSelect'), hint = $('#slotHint');
@@ -2412,10 +2769,13 @@ function refreshSlots(selected){
   if (cl){ sel.innerHTML = '<option value="">Clinic closed</option>'; hint.textContent = `The clinic is closed on ${fmtDay(date)} (${cl.name}). Pick another day.`; return; }
   if (onLeave(doc, date)){ const l = doc.leaves.find(x => x.status === 'Approved' && date >= x.from && date <= x.to); sel.innerHTML = '<option value="">Doctor on leave</option>'; hint.textContent = `${doc.name} is on leave ${leaveLabel(l)}. Pick another day or doctor.`; return; }
   if (!worksOn(doc, dow)){ sel.innerHTML = '<option value="">No slots on this day</option>'; hint.textContent = `${doc.name} does not consult on ${DOW_LONG[DOW.indexOf(dow)]}s. Available ${docDays(doc).join(', ')}.`; return; }
-  const taken = new Set(state.appointments.filter(a => a.doctorId === doc.id && a.date === date && a.status !== 'Cancelled' && a.id !== ui.editingApptId).map(a => a.time));
-  const ses = sessionsOn(doc, dow); const all = slotsFor(doc, dow);
-  sel.innerHTML = '<option value="">Select time</option>' + ses.map(se => `<optgroup label="${esc(se.label)}, ${fmtTime(se.start)} to ${fmtTime(se.end)}, ${esc(se.room)}">${all.filter(x => x.session === se).map(({ time: t }) => `<option value="${t}" ${taken.has(t) ? 'disabled' : ''} ${t === selected ? 'selected' : ''}>${fmtTime(t)}${taken.has(t) ? ' (booked)' : ''}</option>`).join('')}</optgroup>`).join('');
-  hint.textContent = `${doc.name} on ${DOW_LONG[DOW.indexOf(dow)]}: ${ses.map(se => `${se.label} ${fmtTime(se.start)} to ${fmtTime(se.end)} in ${se.room}`).join(', ')}. ${all.length - taken.size} of ${all.length} slots free.`;
+  const all = slotsFor(doc, dow), ses = sessionsOn(doc, dow);
+  const duration = +fld(f,'duration').value;
+  const bookings = apptsOn(date);
+  const available = new Set(all.filter(s => scheduleSlotFits(doc,date,s.time,duration,ui.editingApptId,bookings)).map(s => s.time));
+  sel.innerHTML = '<option value="">Select time</option>' + ses.map(se => `<optgroup label="${esc(se.label)}, ${fmtTime(se.start)} to ${fmtTime(se.end)}, ${esc(se.room)}">${all.filter(x => x.session === se).map(({time:t}) => `<option value="${t}" ${available.has(t) ? '' : 'disabled'} ${t===selected && available.has(t) ? 'selected' : ''}>${fmtTime(t)}${available.has(t) ? '' : ' (unavailable)'}</option>`).join('')}</optgroup>`).join('');
+  hint.textContent = `${doc.name} on ${fmtDay(date)}. ${available.size} available start times for a ${duration}-minute visit.`;
+
 }
 function saveAppt(d, id){
   const doc = byId(state.doctors, d.doctorId), p = resolvePatient(d.patientQ);
@@ -2423,16 +2783,20 @@ function saveAppt(d, id){
   if (closedOn(d.date)){ modalError(`The clinic is closed on ${fmtDate(d.date)}.`); return false; }
   if (onLeave(doc, d.date)){ modalError(`${doc.name} is on leave on ${fmtDate(d.date)}.`); return false; }
   if (!d.time){ modalError('Choose a time slot.'); return false; }
-  if (state.appointments.some(a => a.doctorId === doc.id && a.date === d.date && a.time === d.time && a.status !== 'Cancelled' && a.id !== id)){ modalError('That slot was just taken. Pick another time.'); return false; }
+  if (!scheduleSlotFits(doc,d.date,d.time,+d.duration,id,apptsOn(d.date))){ modalError('The full visit no longer fits this slot. Choose another time or duration.'); return false; }
   const data = { patientId: p.id, doctorId: doc.id, date: d.date, time: d.time, duration: +d.duration, reason: d.reason.trim(), notes: d.notes.trim() };
   if (id){ Object.assign(byId(state.appointments, id), data); log(`Appointment updated for ${p.name}`); toast('Appointment updated'); }
-  else { const na = { id: uid(), status: 'Scheduled', source: 'Front desk', bookedBy: currentUser().name, bookedAt: TODAY_ISO, ...data }; state.appointments.push(na); const m = sendConfirmation(na); log(`${p.name} booked with ${doc.name}, ${fmtDate(d.date)} ${fmtTime(d.time)}`); toast(`Booked for ${fmtDay(d.date)} at ${fmtTime(d.time)}${m && m.status !== 'Blocked' ? `, confirmation sent by ${m.channel}` : ''}`); if (ui.pendingWaitlist){ const w = byId(state.waitlist, ui.pendingWaitlist); if (w) w.status = 'Booked'; ui.pendingWaitlist = null; } }
+  else { const na = { id: uid(), status: 'Scheduled', source: 'Front desk', bookedBy: currentUser().name, bookedAt: TODAY_ISO, ...data }; state.appointments.push(na); const m = sendConfirmation(na); log(`${p.name} booked with ${doc.name}, ${fmtDate(d.date)} ${fmtTime(d.time)}`); toast(`Booked for ${fmtDay(d.date)} at ${fmtTime(d.time)}${m && m.status !== 'Blocked' ? `, confirmation sent by ${m.channel}` : ''}`); if (ui.pendingWaitlist){ const w = byId(state.waitlist, ui.pendingWaitlist); if (w && w.doctorId === doc.id && w.date === d.date && (w.patientId ? w.patientId === p.id : w.phone === p.phone)) w.status = 'Booked'; ui.pendingWaitlist = null; } }
   ui.editingApptId = null; go('appointments', { apptDate: d.date, apptStatus: '' });
 }
 
 /* ---------- 6. Router, navigation, boot ---------- */
 const ROUTES = {
-  dashboard: { title: 'Dashboard', group: 'Overview', icon: 'home', render: renderDashboard, sub: () => fmtDay(TODAY_ISO) },
+  dashboard: { title: 'Today', group: 'Workspace', icon: 'grid', render: renderToday },
+  workflows: { title: 'Work queue', group: 'Workspace', icon: 'inbox', render: renderWorkflows },
+  assistant: { title: 'Clinic assistant', group: 'Workspace', icon: 'spark', render: renderAssistant },
+  capacity: { title: 'Capacity planner', group: 'Clinic operations', icon: 'capacity', render: renderCapacity },
+  overview: { title: 'Detailed overview', group: 'Workspace', hidden: true, icon: 'chart', render: renderDashboard },
   appointments: { title: 'Appointments', group: 'Front desk', icon: 'calendar', render: renderAppointments, sub: () => 'Schedule, check-in and visit status', count: () => apptsOn(TODAY_ISO).filter(a => a.status === 'Scheduled' || a.status === 'Checked in').length },
   patients: { title: 'Patients', group: 'Front desk', icon: 'users', render: renderPatients, sub: () => 'Registrations, records and visit history' },
   messages: { title: 'Messages', group: 'Front desk', icon: 'bell', render: renderMessages, sub: () => 'Reminders, confirmations and deliveries', count: () => state.appointments.filter(a => a.date === iso(addDays(TODAY, 1)) && a.status === 'Scheduled' && !state.messages.some(m => m.ref === `appt:${a.id}` && m.type === 'Reminder')).length },
@@ -2449,43 +2813,1051 @@ const ROUTES = {
   portal: { title: 'Online booking', group: '', hidden: true, icon: 'calendar', render: renderPortal, sub: () => 'What patients see on the public booking page' },
   queue: { title: 'Waiting room', group: '', hidden: true, icon: 'clock', render: renderQueue, sub: () => 'Token display for the waiting area' },
 };
-function go(route, params){ if (params) Object.assign(ui, params); if (route && ROUTES[route]) ui.route = route; if (!can(ui.route)) ui.route = 'dashboard'; toggleNav(false); render(); $('#view').scrollTop = 0; try { window.scrollTo(0, 0); } catch (e){} }
-function toggleNav(force){ const on = force === undefined ? !document.body.classList.contains('nav-open') : !!force; document.body.classList.toggle('nav-open', on); const b = $('#navBtn'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
-const TAB_ORDER = ['dashboard', 'appointments', 'patients', 'billing', 'lab', 'expenses', 'messages', 'inventory', 'reports', 'doctors'];
-function renderNav(){
-  const groups = []; for (const [k, r] of Object.entries(ROUTES)){ if (r.hidden || !can(k)) continue; let g = groups.find(x => x.name === r.group); if (!g){ g = { name: r.group, items: [] }; groups.push(g); } g.items.push([k, r]); }
-  const todays = apptsOn(TODAY_ISO).filter(a => a.status !== 'Cancelled').length;
-  $('#sidebar').innerHTML = `<div class="brand"><div class="mark">${ICON.heart}</div><div class="t"><b>CareDesk</b><span>${esc(state.settings.clinicName)}</span></div><button type="button" class="sb-close" aria-label="Close menu" onclick="toggleNav(false)">${ICON.x}</button></div>
-    <div class="today-card"><div class="d">${fmtDay(TODAY_ISO).replace(/, \d{4}$/, '')}</div><div class="s">${plural(todays, 'appointment')}, ${state.doctors.filter(d => d.status === 'Active' && worksOn(d, DOW[TODAY.getDay()])).length} doctors in</div></div>
-    <nav class="nav">${groups.map(g => `<div class="navgrp">${g.name}</div>${g.items.map(([k, r]) => { const n = r.count ? r.count() : 0; return `<a class="${ui.route === k ? 'on' : ''}" onclick="go('${k}')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')go('${k}')">${ICON[r.icon]}${r.title}${n ? `<span class="cnt">${n}</span>` : ''}</a>`; }).join('')}`).join('')}</nav>
-    <div class="sb-links"><a onclick="go('portal')">${ICON.calendar}Patient booking page</a><a onclick="go('queue')">${ICON.clock}Waiting-room display</a></div>
-    <div class="sb-foot">Demo build 0.9.4<br>Sample data, nothing is saved</div>`;
-  const tabs = TAB_ORDER.filter(k => can(k)).slice(0, 4);
-  $('#tabbar').innerHTML = tabs.map(k => { const r = ROUTES[k]; const n = r.count ? r.count() : 0; return `<a class="${ui.route === k ? 'on' : ''}" onclick="go('${k}')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')go('${k}')">${ICON[r.icon]}<span>${r.title}</span>${n ? `<i class="cnt">${n}</i>` : ''}</a>`; }).join('') + `<a onclick="toggleNav()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')toggleNav()">${ICON.more}<span>More</span></a>`;
+// Reviewable service-message workflows for the current sample clinic.
+const OPS_RULES = {
+  reminder: { name: 'Appointment reminders', short: 'Reminders', icon: 'calendar', description: 'Remind patients with unconfirmed appointments tomorrow.', type: 'Reminder' },
+  recall: { name: 'Missed-visit follow-ups', short: 'Missed visits', icon: 'clock', description: 'Offer rebooking after a missed visit in the last seven days when no replacement visit is on file.', type: 'Follow-up' },
+  balance: { name: 'Balance reminders', short: 'Balances', icon: 'receipt', description: 'Combine a patient’s overdue invoice balances into one private reminder.', type: 'Invoice' }
+};
+const OPS_BATCH_SIZE = 8;
+
+function opsCanKind(kind) {
+  if (kind === 'balance') return can('billing') && hasFlag('finance');
+  return (kind === 'reminder' || kind === 'recall') && can('appointments') && can('messages');
 }
-function renderTop(){
-  const r = ROUTES[ui.route]; const u = currentUser();
-  $('#topbar').innerHTML = `<button type="button" class="btn btn-ghost nav-btn" id="navBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleNav()">${ICON.menu}</button><div class="ttl"><h1>${r.title}</h1><div class="sub">${r.sub()}</div></div><div class="grow"></div>
-    <div class="search">${ICON.search}<input class="input" id="globalSearch" placeholder="Search patients, doctors, invoices" oninput="globalSearch(this.value)" onfocus="globalSearch(this.value)" onblur="setTimeout(hideSearch,180)" aria-label="Search"><div class="search-dd" id="searchDd" hidden></div></div>
-    <div class="user-sel">${avatar(u.name, '#5E3FBF')}<select class="input" onchange="switchUser(this.value)" aria-label="Signed in as">${opts(state.users.filter(x => x.status === 'Active'), u.id, { label: x => `${x.name} (${x.role})` })}</select></div>`;
+function hasOpsWork() { return Object.keys(OPS_RULES).some(opsCanKind); }
+function opsBook() {
+  if (!state.workflows) state.workflows = { deferred: {}, paused: {}, history: [] };
+  return state.workflows;
 }
-function switchUser(id){ ui.userId = +id; const u = currentUser(); const me = doctorForUser(u); ui.apptDoctor = me ? String(me.id) : ''; ui.labMine = !!me; toast(`Viewing as ${u.name}, ${u.role}`); go(ui.route); }
-function renderView(){ $('#view').innerHTML = ROUTES[ui.route].render(); }
-function render(){ renderNav(); renderTop(); renderView(); }
-function globalSearch(q){
-  q = q.trim().toLowerCase(); const dd = $('#searchDd'); if (!dd) return; if (q.length < 2){ dd.hidden = true; return; }
-  const res = [];
-  if (can('patients')) state.patients.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.phone.replace(/\s/g, '').includes(q.replace(/\s/g, ''))).slice(0, 5).forEach(p => res.push(['Patient', p.name, p.code, `openPatient(${p.id})`]));
-  if (can('doctors')) state.doctors.filter(d => d.name.toLowerCase().includes(q) || specName(d.specialtyId).toLowerCase().includes(q)).slice(0, 4).forEach(d => res.push(['Doctor', d.name, specName(d.specialtyId), `go('doctors',{docSpec:'${d.specialtyId}',docStatus:''})`]));
-  if (can('billing')) state.invoices.filter(i => i.number.toLowerCase().includes(q)).slice(0, 3).forEach(i => res.push(['Invoice', i.number, pname(i.patientId), `openInvoice(${i.id})`]));
-  if (can('inventory')) state.inventory.filter(i => i.name.toLowerCase().includes(q)).slice(0, 3).forEach(i => res.push(['Stock', i.name, `${i.stock} ${i.unit}`, `go('inventory',{stockQ:'${esc(i.name)}'})`]));
-  dd.innerHTML = res.length ? res.map(([k, t, s, fn]) => `<a onmousedown="event.preventDefault()" onclick="${fn};hideSearch()"><span class="k">${k}</span><span>${esc(t)}</span><span class="muted small">${esc(s)}</span></a>`).join('') : `<div class="none">Nothing found for "${esc(q)}"</div>`;
+function opsReadyChannel(patient) {
+  if (!patient?.phone?.trim()) return '';
+  const preferred = state.settings.messaging.channel;
+  return [preferred, 'WhatsApp', 'SMS'].find(ch => (ch === 'WhatsApp' || ch === 'SMS') && patient.consent?.[ch.toLowerCase()]) || '';
+}
+function opsRows() {
+  const book = opsBook(), rows = [];
+  const clinician = doctorForUser(currentUser());
+  const personal = !!clinician || currentUser().role === 'Doctor';
+  const visible = item => !personal || (clinician && item.doctorId === clinician.id);
+  const patients = new Map(state.patients.map(p => [p.id, p]));
+  const sent = new Set(state.messages.filter(m => ['Sent', 'Delivered', 'Queued'].includes(m.status)).map(m => m.type + '|' + m.ref));
+  const delivery = new Map(state.messages.map(m => [m.id, m.status]));
+  const attempted = new Set(book.history.filter(h => h.action === 'Approved' && delivery.get(h.messageId) !== 'Failed' && (h.kind !== 'balance' || iso(new Date(h.ts)) === TODAY_ISO)).map(h => h.key));
+  const tomorrow = iso(addDays(TODAY, 1));
+  const record = (kind, id, patientId, ref, detail, body) => {
+    const patient = patients.get(patientId), key = kind + '-' + id;
+    if (!patient || attempted.has(key) || sent.has(OPS_RULES[kind].type + '|' + ref)) return;
+    const channel = opsReadyChannel(patient);
+    rows.push({ kind, id, key, ref, patient, detail, body, channel, stage: book.deferred[key] ? 'deferred' : channel ? 'ready' : 'held' });
+  };
+  if (opsCanKind('reminder')) {
+    const visits = apptsOn(tomorrow).filter(a => visible(a) && a.status === 'Scheduled' && !a.confirmed).sort(byTime);
+    for (const a of visits) {
+      record('reminder', a.id, a.patientId, 'appt:' + a.id, fmtTime(a.time) + ' tomorrow · ' + dname(a.doctorId),
+        fillTemplate(state.settings.messaging.templates.reminder, msgVars(a)));
+    }
+  }
+  if (opsCanKind('recall')) {
+    const weekAgo = iso(addDays(TODAY, -6));
+    const missed = state.appointments.filter(a => visible(a) && a.status === 'No show' && a.date >= weekAgo && a.date <= TODAY_ISO)
+      .sort((a,b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time));
+    const latest = new Map();
+    for (const a of state.appointments) {
+      if (!['Completed','Checked in','Scheduled','Awaiting approval'].includes(a.status)) continue;
+      const k = a.patientId + '|' + a.doctorId, when = a.date + ' ' + a.time;
+      if (!latest.has(k) || latest.get(k) < when) latest.set(k, when);
+    }
+    const seen = new Set();
+    for (const a of missed) {
+      const k = a.patientId + '|' + a.doctorId;
+      if (seen.has(k) || (latest.get(k) || '') > a.date + ' ' + a.time) continue;
+      seen.add(k);
+      const vars = msgVars(a);
+      record('recall', a.id, a.patientId, 'missed:' + a.id, fmtDate(a.date) + ' · ' + vars.doctor,
+        'Hi ' + vars.patient + ', we missed you at ' + vars.clinic + ' on ' + vars.date + '. If you would like to rebook, please call ' + vars.phone + '.');
+    }
+  }
+  if (opsCanKind('balance')) {
+    const overdue = new Map();
+    for (const invoice of state.invoices) {
+      if (!visible(invoice) || invBalance(invoice) <= 0 || daysBetween(invoice.date, TODAY_ISO) <= state.settings.paymentTermsDays) continue;
+      const arr = overdue.get(invoice.patientId) || [];
+      arr.push(invoice); overdue.set(invoice.patientId, arr);
+    }
+    const groups = [...overdue].map(([pid, invoices]) => ({ pid, invoices, total: sum(invoices.map(invBalance)) })).sort((a,b) => b.total - a.total || a.pid - b.pid);
+    for (const g of groups) {
+      const first = patients.get(g.pid)?.name.split(' ')[0] || 'there';
+      record('balance', g.pid, g.pid, 'balance:' + g.pid + ':' + TODAY_ISO, money(g.total) + ' overdue · ' + plural(g.invoices.length, 'invoice'),
+        'Hi ' + first + ', our records show an outstanding balance of ' + money(g.total) + ' with ' + state.settings.clinicName + '. For a statement or a payment query, please call ' + state.settings.phone + '. Thank you.');
+    }
+  }
+  return rows;
+}
+function opsCounts() {
+  const counts = { reminder: 0, recall: 0, balance: 0 };
+  for (const row of opsRows()) if (row.stage === 'ready') counts[row.kind]++;
+  return counts;
+}
+function opsOpenQueue(kind) {
+  if (!hasOpsWork()) return;
+  go('workflows', { opsTab: 'queue', opsFilter: opsCanKind(kind) ? kind : '', opsStage: 'ready', opsPage: 0 });
+}
+function opsOpenRules() {
+  if (hasOpsWork()) go('workflows', { opsTab: 'rules' });
+}
+function opsButton(label, handler, style = '', disabled = false) {
+  return '<button type="button" class="ops-btn ' + style + '" onclick="' + handler + '"' + (disabled ? ' disabled' : '') + '>' + label + '</button>';
+}
+function opsTag(kind) {
+  const rule = OPS_RULES[kind];
+  return '<span class="ops-tag ops-' + kind + '">' + ICON[rule.icon] + esc(rule.short) + '</span>';
+}
+function opsChange(key, value) {
+  if (!hasOpsWork()) return;
+  if (key === 'opsFilter' && value && !opsCanKind(value)) return;
+  go('workflows', { [key]: value, ...(key !== 'opsPage' ? { opsPage: 0 } : {}) });
+}
+function opsHistory(action, row, messageId) {
+  opsBook().history.unshift({ ts: Date.now(), action, kind: row.kind, key: row.key, name: row.patient.name, user: currentUser().name, channel: row.channel, messageId: messageId || null });
+  log(action + ' · ' + OPS_RULES[row.kind].name + ' · ' + row.patient.name, 'workflows');
+}
+function opsDefer(key, restore) {
+  const row = opsRows().find(r => r.key === key);
+  if (!row || (restore ? row.stage !== 'deferred' : row.stage === 'deferred')) return;
+  const deferred = opsBook().deferred;
+  if (restore) delete deferred[key]; else deferred[key] = true;
+  opsHistory(restore ? 'Restored' : 'Deferred', row);
+  closeModal(); render(); toast(restore ? 'Returned to the queue' : 'Moved to Deferred');
+}
+function opsPreviewBody(row) {
+  return '<div class="ops-preview-meta">' + opsTag(row.kind) + '<h3>' + esc(row.patient.name) + '</h3><p>' + esc(row.detail) + '</p></div>';
+}
+function opsReview(key) {
+  const row = opsRows().find(r => r.key === key);
+  if (!row) { toast('This item has already changed.'); render(); return; }
+  const detail = opsPreviewBody(row);
+  row.phoneAtReview = row.patient.phone;
+  if (row.stage !== 'ready') {
+    const deferred = row.stage === 'deferred';
+    openModal({title: deferred ? 'Deferred item' : 'Contact preferences', body: detail + '<p class="ops-explain">' + (deferred ? 'Restore this item when the team is ready to review it.' : 'This patient has no available, consented messaging channel. Review their contact preferences at their next visit.') + '</p>',
+      footer: opsButton('Close','closeModal()') + opsButton(deferred ? 'Restore to queue' : 'Defer item', "opsDefer('" + row.key + "'," + deferred + ")", 'ops-primary')});
+    return;
+  }
+  const body = detail + '<div class="ops-review-channel">' + ICON.bell + ' ' + esc(row.channel) + ' · Patient consent recorded</div><label class="ops-field">Message draft<textarea class="input" name="message" required maxlength="1200" rows="4">' + esc(row.body) + '</textarea></label><p class="ops-caption">Approval adds this message to the simulated outbox.</p>';
+  openModal({title:'Review message', body,
+    footer: opsButton('Defer', "opsDefer('" + row.key + "',false)") + '<button class="btn btn-primary" type="submit">Approve message</button>',
+    onSubmit: d => {
+      const body = String(d.message || '').trim();
+      if (!body) { modalError('Enter a message.'); return false; }
+      const result = opsApprove([row], [row.key], new Map([[row.key, body]]));
+      render(); toast(result ? 'Message added to simulated outbox' : 'The record changed. Reopen it to review the current details.');
+    }});
+}
+function opsApprove(preview, selected, edits = new Map()) {
+  const current = new Map(opsRows().filter(r => r.stage === 'ready').map(r => [r.key,r]));
+  const keys = new Set(selected);
+  let count = 0;
+  for (const snapshot of preview) {
+    const row = current.get(snapshot.key);
+    if (!row || !keys.has(row.key) || row.channel !== snapshot.channel || row.body !== snapshot.body || row.patient.phone !== snapshot.phoneAtReview) continue;
+    const text = edits.get(row.key) || row.body;
+    const msg = sendMessage({ patientId: row.patient.id, type: OPS_RULES[row.kind].type, ref: row.ref, text, channel: row.channel, silent: true });
+    if (!msg || msg.status === 'Blocked') continue;
+    opsHistory('Approved', row, msg.id); count++; current.delete(row.key);
+  }
+  return count;
+}
+function opsFilterSelect(rules) {
+  const filter = opsCanKind(ui.opsFilter) ? ui.opsFilter : '';
+  return '<select class="input ops-select" aria-label="Filter queue by workflow" onchange="opsChange(\'opsFilter\',this.value)"><option value="">All workflows</option>' +
+    rules.map(k => '<option value="' + k + '"' + (filter === k ? ' selected' : '') + '>' + esc(OPS_RULES[k].short) + '</option>').join('') + '</select>';
+}
+function opsList(rows, rules) {
+  const filter = opsCanKind(ui.opsFilter) ? ui.opsFilter : '';
+  const all = rows.filter(r => !filter || r.kind === filter);
+  const stage = ['ready','held','deferred'].includes(ui.opsStage) ? ui.opsStage : 'ready';
+  const list = all.filter(r => r.stage === stage);
+  const page = Math.max(0, Math.min(Number(ui.opsPage) || 0, Math.ceil(list.length / 8) - 1));
+  const tabs = [['ready','Ready'],['held','Contact holds'],['deferred','Deferred']].map(([key,label]) =>
+    '<button type="button" class="ops-filter" aria-pressed="' + (stage === key) + '" onclick="opsChange(\'opsStage\',\'' + key + '\')">' + label + ' <span>' + all.filter(r => r.stage === key).length + '</span></button>').join('');
+  const empty = { ready:'Nothing is ready for this workflow.', held:'Every matching patient has a consented contact channel.', deferred:'No items have been deferred.' };
+  const display = list.slice(page * 8, (page+1) * 8).map(r => '<div class="ops-row"><div class="ops-person"><strong>' + esc(r.patient.name) + '</strong><span>' + esc(r.detail) + '</span></div><div>' + opsTag(r.kind) + '</div><div class="ops-channel">' + esc(r.channel || 'Consent needed') + '</div>' + opsButton(stage === 'held' ? 'View hold' : stage === 'deferred' ? 'View item' : 'Review', "opsReview('" + r.key + "')") + '</div>').join('');
+  const pages = Math.ceil(list.length / 8);
+  const footer = list.length ? '<div class="ops-page"><span>' + (page * 8 + 1) + '–' + Math.min(list.length, (page + 1) * 8) + ' of ' + list.length + '</span>' + (pages > 1 ? '<div>' + opsButton('Previous',"opsChange('opsPage'," + (page-1) + ")",'',page === 0) + opsButton('Next',"opsChange('opsPage'," + (page+1) + ")",'',page+1 === pages) + '</div>' : '') + '</div>' : '';
+  return '<section class="ops-panel"><div class="ops-panel-head"><h2>Patient outreach</h2>' + opsFilterSelect(rules) + '</div><div class="ops-filterbar">' + tabs + '</div>' +
+    (list.length ? '<div class="ops-columns"><span>Patient &amp; context</span><span>Workflow</span><span>Channel</span><span></span></div>' + display : '<div class="ops-empty">' + empty[stage] + '</div>') + footer + '</section>';
+}
+function opsPauseRule(kind) {
+  if (!opsCanKind(kind)) return;
+  const book = opsBook();
+  book.paused[kind] = !book.paused[kind];
+  log((book.paused[kind] ? 'Paused' : 'Enabled') + ' batch review for ' + OPS_RULES[kind].name, 'workflows');
+  render(); toast(book.paused[kind] ? 'Batch review paused' : 'Batch review enabled');
+}
+function opsBatch(kind) {
+  if (!opsCanKind(kind) || opsBook().paused[kind]) return;
+  const preview = opsRows().filter(r => r.kind === kind && r.stage === 'ready').slice(0, OPS_BATCH_SIZE).map(r => ({...r,phoneAtReview:r.patient.phone}));
+  if (!preview.length) { toast('No eligible messages to review.'); render(); return; }
+  const markup = preview.map(r => '<div class="ops-batch-item"><label><input type="checkbox" name="selected[]" checked value="' + r.key + '"><strong>' + esc(r.patient.name) + '</strong><span>' + esc(r.channel) + '</span></label><p>' + esc(r.body) + '</p></div>').join('');
+  openModal({ title:'Review ' + OPS_RULES[kind].name.toLowerCase(), size:'lg', body:'<p class="ops-explain">Choose the drafts to approve for the simulated outbox. Unchecked items stay in the queue.</p><div class="ops-batch-list">' + markup + '</div>', submitLabel:'Approve selected',
+    onSubmit: d => {
+      if (!opsCanKind(kind) || opsBook().paused[kind]) { modalError('This rule is currently unavailable.'); return false; }
+      const ids = d.selected || [];
+      if (!ids.length) { modalError('Select at least one draft to approve.'); return false; }
+      const n = opsApprove(preview, ids);
+      render(); toast(n + ' of ' + ids.length + ' added to the simulated outbox' + (n < ids.length ? '. Changed items need a fresh review.' : ''));
+    }});
+}
+function opsRulesView(rows, rules) {
+  return '<div class="ops-rulegrid">' + rules.map(k => {
+    const rule = OPS_RULES[k], paused = !!opsBook().paused[k];
+    const count = rows.filter(r => r.kind === k && r.stage === 'ready').length;
+    return '<section class="ops-panel ops-rule"><div class="ops-rule-head"><span class="ops-rule-icon ops-' + k + '">' + ICON[rule.icon] + '</span><button type="button" class="ops-toggle" role="switch" aria-checked="' + !paused + '" aria-label="Enable batch review for ' + esc(rule.name) + '" onclick="opsPauseRule(\'' + k + '\')"></button></div><h2>' + esc(rule.name) + '</h2><p>' + esc(rule.description) + '</p><div class="ops-rule-count"><strong>' + count + '</strong> ready to review</div>' +
+      opsButton(paused ? 'Rule paused' : count ? 'Preview batch (' + Math.min(count, OPS_BATCH_SIZE) + ')' : 'Queue is clear', "opsBatch('" + k + "')",'ops-primary',paused || !count) + '</section>';
+  }).join('') + '</div><p class="ops-caption">Rules prepare up to ' + OPS_BATCH_SIZE + ' drafts per run. Your team reviews each batch before simulated delivery.</p>';
+}
+function opsActivity() {
+  const events = opsBook().history.filter(e => opsCanKind(e.kind));
+  const page = Math.max(0, Math.min(Number(ui.opsPage) || 0, Math.ceil(events.length / 12) - 1));
+  const messages = new Map(state.messages.map(m=>[m.id,m]));
+  const entries = events.slice(page * 12,(page+1)*12).map(e => {
+    const m = messages.get(e.messageId);
+    const detail = e.action === 'Approved' ? e.action + ' · ' + e.channel + (m ? ' · ' + m.status : '') : e.action;
+    return '<div class="ops-event"><div class="ops-event-marker">' + ICON[OPS_RULES[e.kind].icon] + '</div><div><strong>' + esc(e.name) + '</strong><span>' + esc(detail + ' · ' + OPS_RULES[e.kind].short) + '</span></div><div class="ops-event-by">' + esc(e.user) + '<span>' + esc(new Date(e.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})) + '</span></div></div>';
+  }).join('');
+  const pages = Math.ceil(events.length / 12);
+  return '<section class="ops-panel"><div class="ops-panel-head"><h2>Workflow activity</h2><span class="ops-caption">' + plural(events.length,'action') + '</span></div>' + (entries || '<div class="ops-empty">Approved, deferred and restored items will appear here.</div>') + (pages > 1 ? '<div class="ops-page"><span>Page ' + (page+1) + ' of ' + pages + '</span><div>' + opsButton('Previous',"opsChange('opsPage'," + (page-1) + ")",'',page===0) + opsButton('Next',"opsChange('opsPage'," + (page+1) + ")",'',page+1===pages) + '</div></div>' : '') + '</section>';
+}
+function renderWorkflows() {
+  if (!hasOpsWork()) return '';
+  const rows = opsRows(), rules = Object.keys(OPS_RULES).filter(opsCanKind);
+  const tab = ['queue','rules','activity'].includes(ui.opsTab) ? ui.opsTab : 'queue';
+  const nav = [['queue','Work queue'],['rules','Automation rules'],['activity','Activity']].map(([k,label]) =>
+    '<button type="button" class="ops-tab" aria-pressed="' + (tab === k) + '" onclick="opsChange(\'opsTab\',\'' + k + '\')">' + label + '</button>').join('');
+  return '<div class="ops-work"><div class="ops-tabs" role="group" aria-label="Workflow view">' + nav + '</div>' + (tab === 'rules' ? opsRulesView(rows,rules) : tab === 'activity' ? opsActivity() : opsList(rows,rules)) + '</div>';
+}
+
+
+/* CareDesk operations assistant. Structured facts always come from the current
+   workspace. The optional browser model receives only those aggregate facts. */
+const asstTopics = {
+  shift:     { title: 'Shift handoff', ask: 'Prepare my shift handoff', icon: 'list' },
+  schedule:  { title: 'Appointments', ask: 'How busy is the clinic today?', icon: 'calendar' },
+  missed:    { title: 'Missed visits', ask: 'How many visits were missed in the last 7 days?', icon: 'clock' },
+  reminders: { title: 'Reminders', ask: 'Which reminders need attention tomorrow?', icon: 'bell' },
+  finance:   { title: 'Billing', ask: 'How much did we collect this month?', icon: 'wallet' },
+  balance:   { title: 'Outstanding balances', ask: 'What is outstanding across open invoices?', icon: 'receipt' },
+  lab:       { title: 'Lab workload', ask: 'How many lab orders are waiting for samples?', icon: 'flask' },
+  stock:     { title: 'Stock levels', ask: 'How many items need reordering?', icon: 'box' },
+};
+const asstSpark = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m11 3 2.3 6.7L20 12l-6.7 2.3L11 21l-2.3-6.7L2 12l6.7-2.3L11 3Z"/><path d="m19 2 .9 2.1L22 5l-2.1.9L19 8l-.9-2.1L16 5l2.1-.9L19 2Z"/></svg>';
+const asstInputOptions = { expectedInputs: [{type:'text', languages:['en']}], expectedOutputs: [{type:'text', languages:['en']}] };
+let asstModelStatus = null;
+let asstView = {};
+
+function asstPermissions() {
+  const moneyAccess = can('billing') && hasFlag('finance');
+  return {
+    shift: true, schedule: can('appointments'), missed: can('appointments'),
+    reminders: can('messages') && can('appointments'), finance: moneyAccess,
+    balance: moneyAccess, lab: can('lab'), stock: can('inventory')
+  };
+}
+function asstIdentity() {
+  return [currentUser().id, currentUser().role, JSON.stringify(asstPermissions()), doctorForUser(currentUser())?.id ?? '', canClinical()].join('|');
+}
+function asstContext() {
+  const key = asstIdentity();
+  if (asstView.key !== key || asstView.seed !== state) {
+    asstView.control?.abort();
+    asstView = {key, seed: state, question:'', input:'', narrative:'', stamp:'', pending:false, notice:''};
+  }
+  return asstView;
+}
+function asstRange(q) {
+  const offset = n => iso(addDays(TODAY, n));
+  const range = (start, end, label) => ({start, end, label, explicit:true});
+  const weekStart = -((TODAY.getDay() + 6) % 7);
+  const nDays = q.match(/\b(last|past|next)\s+(\d{1,3})\s+days?\b/);
+  if (nDays && Number(nDays[2]) > 0) {
+    const n = Number(nDays[2]);
+    return nDays[1] === 'next' ? range(offset(1), offset(n), 'Next ' + n + ' days') : range(offset(1-n), TODAY_ISO, 'Last ' + n + ' days');
+  }
+  if (/last month/.test(q)) { const m = monthShift(THIS_MONTH, -1); return range(m+'-01',endOfMonth(m),'Last month'); }
+  if (/this month|month to date/.test(q)) return range(THIS_MONTH+'-01',TODAY_ISO,'Month to date');
+  if (/last week/.test(q)) return range(offset(weekStart-7),offset(weekStart-1),'Last week');
+  if (/next week/.test(q)) return range(offset(weekStart+7),offset(weekStart+13),'Next week');
+  if (/this week/.test(q)) return range(offset(weekStart),offset(weekStart+6),'This week');
+  if (/tomorrow/.test(q)) return range(offset(1),offset(1),'Tomorrow');
+  if (/yesterday/.test(q)) return range(offset(-1),offset(-1),'Yesterday');
+  if (/today|this shift|now/.test(q)) return range(TODAY_ISO,TODAY_ISO,'Today');
+  const dates = q.match(/\b\d{4}-\d{2}-\d{2}\b/g);
+  if (dates?.length) {
+    if (dates.length > 2 || dates.some(d => iso(fromISO(d)) !== d) || dates[0] > dates[dates.length-1]) return {invalid:true};
+    return range(dates[0],dates[dates.length-1],dates.length === 1 ? fmtDate(dates[0]) : fmtDate(dates[0]) + ' – ' + fmtDate(dates[1]));
+  }
+  if (/\b(year|quarter|month|week|days?|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d/.test(q)) return {invalid:true};
+  return {start:TODAY_ISO,end:TODAY_ISO,label:'Today',explicit:false};
+}
+function asstIntent(q) {
+  if (/handoff|hand.?over|brief|priorit|attention today|what.*(?:next|focus)|how.*clinic doing|shift/.test(q) && !/remind/.test(q)) return 'shift';
+  if (/remind|confirmations?|outreach/.test(q)) return 'reminders';
+  if (/no[ -]?shows?|missed|recall|rebook/.test(q)) return 'missed';
+  if (/outstanding|overdue|unpaid|balances?|owed|outstandings|receivable/.test(q)) return 'balance';
+  if (/billed|billing|collect|revenue|payments?|income/.test(q)) return 'finance';
+  if (/labs?|results?|specimen|samples?/.test(q)) return 'lab';
+  if (/stock|inventory|reorder|supplies/.test(q)) return 'stock';
+  if (/appointments?|busy|busier|visits?|schedule|check.?in|queue|waiting|bookings?|traffic/.test(q)) return 'schedule';
+  return '';
+}
+function asstBuild(question) {
+  const q = question.toLowerCase().trim();
+  const topic = asstIntent(q);
+  const access = asstPermissions();
+  const empty = detail => ({title:'Ask about clinic operations', detail, evidence:[], actions:[], question});
+  if (!topic) return empty('Try a question about one of the topics below. You can include a date or reporting period.');
+  if (!access[topic]) return empty('Your current role does not have access to these figures. Choose one of the available topics below.');
+  const range = asstRange(q);
+  if (range.invalid) return empty('Use today, tomorrow, last week, this month, the last 7 days, or a date in YYYY-MM-DD format.');
+  const inRange = d => d >= range.start && d <= range.end;
+  const doctor = doctorForUser(currentUser());
+  const myRecords = row => (!doctor || row.doctorId === doctor.id) && (currentUser().role !== 'Doctor' || !!doctor);
+  const restricted = doctor || currentUser().role === 'Doctor';
+  const recentVisits = () => state.appointments.filter(a => inRange(a.date) && myRecords(a));
+  const evidence = [], actions = [];
+  const fact = (source, label, value) => evidence.push({source, label, value});
+  const action = (label, dest) => actions.push({label, dest});
+  const scoped = restricted ? 'Your appointments' : 'Appointments';
+  let title = asstTopics[topic].title, detail = '', period = range.label;
+  const dateLabel = range.start === range.end ? fmtDate(range.start) : fmtDate(range.start) + ' – ' + fmtDate(range.end);
+  if (topic === 'schedule' || topic === 'shift' || topic === 'missed') {
+    if (access.schedule) {
+      const visits = recentVisits(), count = status => visits.filter(a => a.status === status).length;
+      const done = count('Completed'), missed = count('No show');
+      if (topic === 'missed') {
+        fact(scoped, 'Missed visits', missed);
+        fact(scoped, 'Completed visits', done);
+        fact(scoped, 'No-show rate¹', missed+done ? pct(missed,missed+done)+'%' : '—');
+        detail = '¹ Missed visits as a share of completed and missed visits. Cancelled and pending bookings are excluded.';
+        if (access.reminders && !restricted && typeof opsOpenQueue === 'function') action('Review eligible recalls','recall');
+      } else {
+        if (topic === 'schedule') fact(scoped, 'Total bookings', visits.length);
+        fact(scoped, 'Scheduled', count('Scheduled'));
+        fact(scoped, 'Checked in', count('Checked in'));
+        fact(scoped, 'Completed', done);
+        if (topic === 'schedule') {
+          fact(scoped,'Awaiting approval',count('Awaiting approval'));
+          fact(scoped,'Missed visits',missed);
+          fact(scoped,'Cancelled',count('Cancelled'));
+        }
+      }
+      action(range.start === range.end ? 'View appointments' : 'Open first day','appointments');
+    }
+  }
+  if (topic === 'reminders') {
+    const defaultDate = iso(addDays(TODAY,1));
+    const target = range.explicit ? range : {start:defaultDate,end:defaultDate,label:'Tomorrow'};
+    const appointments = state.appointments.filter(a => myRecords(a) && a.status === 'Scheduled' && a.date >= target.start && a.date <= target.end);
+    const sent = new Set(state.messages.filter(m => m.type === 'Reminder' && !['Blocked','Failed'].includes(m.status)).map(m => m.ref));
+    fact(scoped,'Scheduled visits',appointments.length);
+    fact('Messages','With a reminder logged',appointments.filter(a => sent.has('appt:'+a.id)).length);
+    fact('Messages','Without a logged reminder',appointments.filter(a => !sent.has('appt:'+a.id)).length);
+    period = target.label;
+    detail = 'Reminder coverage uses scheduled visits and the message log. The work queue checks contact consent and eligibility before preparing tomorrow’s reminders.';
+    if (!restricted && target.start === defaultDate && target.end === defaultDate && typeof opsOpenQueue === 'function') action('Review reminder queue','reminder');
+  }
+  if (topic === 'finance' || topic === 'balance' || (topic === 'shift' && access.finance)) {
+    if (topic === 'finance' || topic === 'shift') {
+      const billed = state.invoices.filter(i => inRange(i.date)).map(invTotal);
+      const paid = state.invoices.flatMap(i => i.payments || []).filter(p => inRange(p.date)).map(p => p.amount);
+      if (topic === 'finance') {
+        fact('Billing','Invoices issued',billed.length);
+        fact('Billing','Amount billed',money(sum(billed)));
+      }
+      fact('Billing','Payments collected',money(sum(paid)));
+      if (topic === 'finance') detail = 'Billing follows invoice dates. Collections follow payment dates, including payments against earlier invoices.';
+    } else {
+      const open = state.invoices.filter(i => invBalance(i) > 0 && (!range.explicit || inRange(i.date)));
+      const overdue = open.filter(i => daysBetween(i.date,TODAY_ISO) > state.settings.paymentTermsDays);
+      fact('Billing','Open invoices',open.length);
+      fact('Billing','Outstanding balance',money(sum(open.map(invBalance))));
+      fact('Billing','Past payment terms',money(sum(overdue.map(invBalance))));
+      period = range.explicit ? 'Invoice dates · '+range.label : 'All invoice dates';
+      detail = 'Balances are current. Past terms includes partially paid invoices older than '+state.settings.paymentTermsDays+' days.';
+      if (typeof opsOpenQueue === 'function' && typeof hasOpsWork === 'function' && hasOpsWork()) action('Review collections queue','balance');
+    }
+    action('Open billing','billing');
+  }
+  if (topic === 'lab' || (topic === 'shift' && access.lab)) {
+    const orders = state.labOrders.filter(o => myRecords(o) && (topic === 'shift' || !range.explicit || inRange(o.orderedOn)));
+    const awaiting = orders.filter(o => o.status === 'Ordered').length, processing = orders.filter(o => o.status === 'Sample collected').length;
+    const source = restricted ? 'Your lab orders' : 'Lab orders';
+    if (topic === 'lab') {
+      fact(source,'Awaiting sample',awaiting);
+      fact(source,'In processing',processing);
+      period = range.explicit ? 'Order dates · '+range.label : 'All order dates';
+      detail = 'The figures show each order’s current status.';
+    }
+    if (canClinical()) fact(source,'Ready for review'+(topic === 'shift' ? ' now' : ''),orders.filter(o => o.status === 'Result ready' && !o.seen).length);
+    else if (topic === 'shift') fact(source,'Samples in process now',processing);
+    action('Open lab orders','lab');
+  }
+  if (topic === 'stock' || (topic === 'shift' && access.stock)) {
+    if (topic === 'stock' && range.explicit && (range.start !== TODAY_ISO || range.end !== TODAY_ISO)) return empty('Inventory provides a current stock snapshot. Ask “Which items need reordering now?”');
+    const low = state.inventory.filter(i => i.stock <= i.reorderLevel);
+    fact('Inventory','At or below reorder level'+(topic === 'shift' ? ' now' : ''), low.length);
+    if (topic === 'stock') {
+      fact('Inventory','Out of stock',state.inventory.filter(i => i.stock <= 0).length);
+      fact('Inventory','Items tracked',state.inventory.length);
+      detail = 'An item reaches its reorder level when on-hand stock is at or below its configured minimum.';
+    }
+    action('Open inventory','inventory');
+  }
+  if (topic === 'shift') detail = 'Share these figures with the incoming team. Appointments and payments use the selected period. Queue and stock figures reflect the current workspace.';
+  if (!evidence.length) return empty('Your role currently has no operational data sources available here.');
+  return {title, question, detail, period, dateLabel, range, topic, evidence, actions};
+}
+function asstGo(index) {
+  const view = asstContext();
+  const result = asstBuild(view.question);
+  const dest = result.actions[index]?.dest;
+  const doctor = doctorForUser(currentUser());
+  if (['reminder','recall','balance'].includes(dest)) { if (typeof opsOpenQueue === 'function') opsOpenQueue(dest); }
+  else if (dest === 'appointments') go('appointments',{apptDate:result.range.start, apptDoctor:doctor ? String(doctor.id) : '', apptStatus:''});
+  else if (dest === 'lab') go('lab',{labQ:'', labStatus:'', labPage:1, labMine:!!doctor});
+  else if (dest === 'billing') go('billing',{invQ:'', invStatus:'', invPage:1});
+  else if (dest === 'inventory') go('inventory',{stockQ:'',stockCat:''});
+}
+function asstAsk(question) {
+  const q = String(question || '').trim().slice(0,240);
+  if (!q) { document.querySelector('#asst-question')?.focus(); return; }
+  const view = asstContext();
+  view.control?.abort();
+  Object.assign(view, {question:q, input:'', narrative:'', stamp:'', pending:false, notice:'', control:null});
+  renderView();
+  document.querySelector('#asst-answer')?.focus({preventScroll:true});
+}
+function asstEvidenceText(result) {
+  return [result.title + ' · ' + result.period,...result.evidence.map(f => f.label + ': ' + f.value + ' ('+ f.source +')')].join('\n');
+}
+async function asstCopy() {
+  const view = asstContext(), result = asstBuild(view.question);
+  if (!result.evidence.length) return;
+  const evidenceText = asstEvidenceText(result);
+  const text = view.stamp === evidenceText && view.narrative ? view.narrative+'\n\n'+evidenceText : evidenceText;
+  try { await navigator.clipboard.writeText(text); toast('Brief copied'); }
+  catch { openModal({title:'Copy brief', size:'sm', body:'<label class="asst-label" for="asst-copy">Select and copy the brief</label><textarea class="input" id="asst-copy" rows="9" readonly>'+esc(text)+'</textarea>', footer:'<button type="button" class="btn" onclick="closeModal()">Done</button>'}); document.querySelector('#asst-copy')?.select(); }
+}
+function asstModelAPI() { return globalThis.LanguageModel; }
+function asstDetectModel() {
+  if (asstModelStatus !== null) return;
+  const api = asstModelAPI();
+  if (!api?.availability || !api.create) { asstModelStatus = 'unavailable'; return; }
+  asstModelStatus = 'checking';
+  Promise.resolve().then(() => api.availability(asstInputOptions)).then(status => { asstModelStatus = status; }).catch(() => { asstModelStatus = 'unavailable'; }).finally(asstUpdateModelBox);
+}
+function asstModelBox(view) {
+  const mode = asstModelStatus;
+  if (view.pending) return '<span class="asst-ai-status" role="status">'+esc(view.notice || 'Writing the brief on this device…')+'</span><button type="button" class="asst-text" onclick="asstCancel()">Cancel</button>';
+  if (mode === 'unavailable' || !mode || mode === 'checking') return '<span class="asst-ai-status">'+(mode === 'checking' ? 'Checking on-device AI availability…' : 'Calculated locally. On-device AI writing is unavailable in this browser.')+'</span>';
+  const button = mode === 'downloadable' ? 'Set up on-device AI' : mode === 'downloading' ? 'Continue AI setup' : view.narrative ? 'Rewrite brief with AI' : 'Draft a brief with AI';
+  return '<button type="button" class="asst-text" onclick="asstGenerate()">'+asstSpark+esc(button)+'</button><span class="asst-ai-status">'+esc(view.notice || (mode === 'downloadable' ? 'The browser will download a local model.' : 'Uses aggregate figures on this device.'))+'</span>';
+}
+function asstUpdateModelBox() {
+  const box = document.querySelector('#asst-model-options');
+  if (ui.route === 'assistant' && box) box.innerHTML = asstModelBox(asstContext());
+}
+function asstCancel() {
+  const view = asstContext();
+  view.control?.abort();
+  Object.assign(view,{control:null,pending:false,notice:'Draft cancelled.'});
+  asstUpdateModelBox();
+}
+async function asstGenerate() {
+  const view = asstContext(), result = asstBuild(view.question);
+  const api = asstModelAPI();
+  if (view.pending || !result.evidence.length || !api?.create || asstModelStatus === 'unavailable') return;
+  const stamp = asstEvidenceText(result);
+  const control = new AbortController();
+  const current = () => asstView === view && view.control === control && asstIdentity() === view.key && state === view.seed && !control.signal.aborted;
+  Object.assign(view, {control,pending:true,notice:'Preparing the browser model…'});
+  asstUpdateModelBox();
+  let session;
+  try {
+    session = await api.create({...asstInputOptions,signal:control.signal, monitor(monitor){
+      monitor.addEventListener('downloadprogress', event => {
+        if (current()) { view.notice = 'Preparing on-device model · '+Math.round(event.loaded*100)+'%'; asstUpdateModelBox(); }
+      });
+    }});
+    if (!current()) return;
+    asstModelStatus = 'available';
+    view.notice = 'Writing the brief on this device…';
+    asstUpdateModelBox();
+    // Question text is deliberately excluded. Title, period and labels come from
+    // fixed application vocabulary. Only aggregated numbers are supplied below.
+    const prompt = 'Write a short plain-text operations handoff in English for clinic staff. Summarise only the supplied aggregate figures. Preserve their time periods and currency. Make no predictions, clinical judgments or claims about individuals. Use at most three sentences.\n'+stamp;
+    const summary = (await session.prompt(prompt,{signal:control.signal})).trim();
+    if (!current()) return;
+    if (!summary) throw new Error('Empty draft');
+    if (asstEvidenceText(asstBuild(view.question)) !== stamp) { view.notice = 'The figures changed. Generate a fresh draft.'; return; }
+    view.narrative = summary.slice(0,2000); view.stamp = stamp; view.notice = 'Review the wording against the figures below.';
+  } catch {
+    if (current()) view.notice = 'The model could not finish. Your calculated brief is ready to copy.';
+  } finally {
+    if (session) { try { session.destroy(); } catch {} }
+    if (current()) { view.pending = false; view.control = null; if (ui.route === 'assistant') renderView(); }
+  }
+}
+function asstResultMarkup(result, view) {
+  if (!result.evidence.length) return '<section class="asst-card asst-answer" id="asst-answer" tabindex="-1" aria-live="polite"><h2>'+esc(result.title)+'</h2><p>'+esc(result.detail)+'</p></section>';
+  const stamp = asstEvidenceText(result);
+  if (view.stamp && view.stamp !== stamp) { view.narrative = ''; view.stamp = ''; view.notice = 'Workspace figures changed.'; }
+  return '<section class="asst-card asst-answer" id="asst-answer" tabindex="-1" aria-live="polite"><div class="asst-answer-head"><div><div class="asst-kicker">'+esc(result.period)+' · Workspace calculation</div><h2>'+esc(result.title)+'</h2></div><button type="button" class="asst-neutral" onclick="asstCopy()">Copy brief</button></div>'+
+    (view.narrative ? '<div class="asst-narrative"><strong>On-device AI draft</strong><p>'+esc(view.narrative)+'</p></div>' : '')+
+    '<dl class="asst-facts">'+result.evidence.map(f=>'<div><dt>'+esc(f.label)+'</dt><dd>'+esc(f.value)+'</dd><small>'+esc(f.source)+'</small></div>').join('')+'</dl>'+
+    (result.detail ? '<p class="asst-note">'+esc(result.detail)+'</p>' : '')+
+    '<div class="asst-actions">'+result.actions.map((a,i)=>'<button type="button" class="asst-neutral" onclick="asstGo('+i+')">'+esc(a.label)+'</button>').join('')+'</div><div class="asst-model" id="asst-model-options">'+asstModelBox(view)+'</div></section>';
+}
+function renderAssistant() {
+  const view = asstContext(), allowed = asstPermissions();
+  asstDetectModel();
+  const starters = ['shift','missed','finance','reminders','lab','stock','schedule','balance'].filter(k => allowed[k]);
+  const suggestion = k => '<button type="button" class="asst-suggestion" onclick="asstAsk(asstTopics[\''+k+'\'].ask)">'+ICON[asstTopics[k].icon]+'<span>'+esc(asstTopics[k].ask)+'</span></button>';
+  return '<div class="asst-wrap"><section class="asst-intro"><div class="asst-mark">'+asstSpark+'</div><div><h2>Clinic assistant</h2><p>Ask about your clinic’s workload, or prepare a brief for the next shift.</p></div></section>'+
+    '<form class="asst-card asst-compose" onsubmit="event.preventDefault();asstAsk(this.elements.question.value)"><label class="asst-label" for="asst-question">Ask a question</label><div class="asst-entry"><input id="asst-question" name="question" type="text" maxlength="240" autocomplete="off" required placeholder="How busy is the clinic today?" value="'+esc(view.input)+'" oninput="asstContext().input=this.value"><button type="submit" class="asst-submit">Ask assistant</button></div></form>'+
+    (view.question ? asstResultMarkup(asstBuild(view.question),view) : '')+
+    '<section class="asst-starters"><h3>Suggested questions</h3><div class="asst-suggestions">'+starters.slice(0,4).map(suggestion).join('')+'</div>'+(starters.length > 4 ? '<details class="asst-more"><summary>More questions</summary><div class="asst-suggestions">'+starters.slice(4).map(suggestion).join('')+'</div></details>' : '')+'</section></div>';
+}
+
+
+// The shift workspace reads from the same records as appointments, billing, lab and the work queue.
+const todayFilters = ['All', 'Waiting', 'Scheduled', 'Completed'];
+const todaySparkIcon = ic('<path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/>');
+
+function todayScope() {
+  const user = currentUser();
+  const doctor = doctorForUser(user);
+  const personal = user.role === 'Doctor' || Boolean(doctor);
+  const inScope = row => !personal || row.doctorId === doctor?.id;
+  const appointments = can('appointments') ? state.appointments.filter(inScope) : [];
+  const invoices = can('billing') && hasFlag('finance') ? state.invoices.filter(inScope) : [];
+  const labs = can('lab') ? state.labOrders.filter(inScope) : [];
+  return { user, doctor, personal, appointments, invoices, labs };
+}
+
+function todayGoSchedule(status = '', date = TODAY_ISO) {
+  const scope = todayScope();
+  if (!can('appointments') || (scope.personal && !scope.doctor)) return;
+  go('appointments', { apptDate: date, apptStatus: status, apptDoctor: scope.doctor ? String(scope.doctor.id) : '' });
+}
+
+function todayRangeChart(scope) {
+  const days = Array.from({ length: 7 }, (_, index) => iso(addDays(TODAY, index - 6)));
+  let records, dateField, name;
+  if (can('appointments')) {
+    records = scope.appointments.filter(a => a.status !== 'Cancelled');
+    dateField = 'date';
+    name = scope.personal ? 'Your appointments' : 'Appointments';
+  } else if (can('billing') && hasFlag('finance')) {
+    records = scope.invoices;
+    dateField = 'date';
+    name = 'Invoices issued';
+  } else if (can('lab')) {
+    records = scope.labs;
+    dateField = 'orderedOn';
+    name = 'Lab orders';
+  } else {
+    return '';
+  }
+  const values = days.map(date => records.filter(r => r[dateField] === date).length);
+  const peak = Math.max(...values, 1);
+  const points = values.map((value, i) => [5 + i * 43, 78 - value / peak * 56]);
+  const line = points.map(([x, y], i) => (i ? 'L' : 'M') + x + ' ' + y).join(' ');
+  const accessible = days.map((d, i) => fmtDate(d) + ' ' + values[i]).join(', ');
+  const last = points[6];
+  const edge = d => { const date = fromISO(d); return date.getDate() + ' ' + MONTHS[date.getMonth()]; };
+  return `<figure class="today-chart" aria-label="${esc(name)} over the last seven days">
+    <figcaption><span>${esc(name)}</span><span>Last 7 days</span></figcaption>
+    <svg viewBox="0 0 269 90" preserveAspectRatio="none" role="img" aria-label="${esc(accessible)}">
+      <defs><linearGradient id="today-trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9ecd7" stop-opacity=".28"/><stop offset="1" stop-color="#a9ecd7" stop-opacity=".02"/></linearGradient></defs>
+      <path d="M5 23H263M5 50H263M5 78H263" stroke="#ffffff" stroke-opacity=".16" stroke-dasharray="2 5" fill="none"/>
+      <path d="${line} L263 78 L5 78 Z" fill="url(#today-trend-fill)"/>
+      <path d="${line}" fill="none" stroke="#a3ebcf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      ${points.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${i === 6 ? '3.7' : '2.5'}" fill="${i === 6 ? '#fae1a6' : '#a3ebcf'}"><title>${esc(fmtDate(days[i]))}, ${values[i]}</title></circle>`).join('')}
+      <text x="${last[0]}" y="${last[1] - 9}" fill="#fff1cf" text-anchor="end" font-size="12" font-weight="650">${values[6]}</text>
+    </svg><div class="today-chart-axis"><span>${edge(days[0])}</span><span>Today</span></div>
+  </figure>`;
+}
+
+function todayBrief(scope, visits, waiting, done) {
+  const first = scope.user.name.replace(/^Dr\.?\s+/i, '').split(/\s+/)[0];
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const closed = closedOn(TODAY_ISO);
+  const lower = text => text[0].toLowerCase() + text.slice(1);
+  let message;
+  if (can('appointments')) {
+    if (closed) {
+      message = 'The clinic is closed today (' + lower(closed.name) + ').' + (visits.length ? ' Review the ' + plural(visits.length, 'visit') + ' still on the schedule.' : '');
+    } else if (!visits.length) {
+      message = scope.personal ? 'You have no appointments booked for today.' : 'There are no appointments booked for today.';
+    } else {
+      const booked = scope.personal ? 'You have ' : 'The clinic has ';
+      message = booked + plural(visits.length, 'appointment') + ' today. ';
+      const scheduled = visits.filter(a => a.status === 'Scheduled').length;
+      if (waiting.length) message += plural(waiting.length, 'patient') + (waiting.length === 1 ? ' is' : ' are') + ' checked in and waiting.';
+      else if (scheduled) {
+        const next = visits.filter(a => a.status === 'Scheduled').sort(byTime)[0];
+        message += 'Next on the schedule: ' + fmtTime(next.time) + (scope.personal ? '.' : ' with ' + dname(next.doctorId) + '.');
+      }
+      else message += plural(done.length, 'visit') + (done.length === 1 ? ' is' : ' are') + ' complete.';
+    }
+  } else if (can('billing') && hasFlag('finance')) {
+    const overdue = scope.invoices.filter(i => invStatus(i) === 'Overdue');
+    message = overdue.length ? plural(overdue.length, 'overdue invoice') + ' with ' + money(sum(overdue.map(invBalance))) + ' left to collect.' : 'There are no overdue invoices to follow up.';
+  } else if (can('lab')) {
+    const samples = scope.labs.filter(l => l.status === 'Ordered').length;
+    message = samples ? plural(samples, 'lab order') + (samples === 1 ? ' is' : ' are') + ' waiting for sample collection.' : 'There are no samples waiting for collection.';
+  } else {
+    message = 'Your workspace for ' + state.settings.clinicName + '.';
+  }
+  return `<section class="today-hero" aria-labelledby="today-greeting"><div class="today-hero-copy">
+    <div class="today-date">${ICON.calendar}<span>${esc(fmtDay(TODAY_ISO))}</span></div>
+    <h2 id="today-greeting">${greeting}, ${esc(first)}.</h2><p>${esc(message)}</p>
+    <div class="today-hero-actions">
+    ${can('assistant') ? `<button class="today-hero-button" onclick="go('assistant')">${todaySparkIcon}Ask CareDesk</button>` : ''}
+    ${can('overview') ? `<button class="today-secondary-button" onclick="go('overview')">${ICON.chart}Detailed overview</button>` : ''}
+    </div></div>${todayRangeChart(scope)}</section>`;
+}
+
+function todayMetric(label, value, detail, icon, tone, action) {
+  return `<button type="button" class="today-metric" onclick="${action}">
+    <span class="today-metric-head"><span class="today-icon today-tone-${tone}">${ICON[icon]}</span>${esc(label)}</span>
+    <strong>${esc(value)}</strong><span class="today-metric-detail">${esc(detail)}</span></button>`;
+}
+
+function todayMetrics(scope, visits, waiting, done) {
+  const cards = [];
+  if (can('appointments')) {
+    cards.push(todayMetric(scope.personal ? 'Your appointments' : 'Appointments today', visits.length, plural(done.length, 'completed visit'), 'calendar', 'teal', 'todayGoSchedule()'));
+    cards.push(todayMetric('Waiting now', waiting.length, 'Checked in for a visit', 'clock', 'gold', "todaySetFilter('Waiting',true)"));
+  }
+  if (can('billing') && hasFlag('finance')) {
+    const receipts = scope.invoices.flatMap(i => i.payments).filter(p => p.date === TODAY_ISO);
+    cards.push(todayMetric('Collected today', money(sum(receipts.map(p => p.amount))), plural(receipts.length, 'payment') + ' recorded', 'wallet', 'mint', "go('billing',{invQ:'',invStatus:'',invPage:1})"));
+    if (!can('appointments')) {
+      const open = scope.invoices.filter(i => invStatus(i) === 'Overdue');
+      cards.push(todayMetric('Overdue balance', money(sum(open.map(invBalance))), plural(open.length, 'overdue invoice'), 'receipt', 'gold', "go('billing',{invQ:'',invStatus:'Overdue',invPage:1})"));
+    }
+  }
+  if (can('appointments')) {
+    const nextDate = iso(addDays(TODAY, 1));
+    const tomorrow = scope.appointments.filter(a => a.date === nextDate && a.status !== 'Cancelled');
+    cards.push(todayMetric('Tomorrow’s schedule', tomorrow.length, plural(new Set(tomorrow.map(a => a.doctorId)).size, 'doctor') + ' with bookings', 'users', 'blue', "todayGoSchedule('',iso(addDays(TODAY,1)))"));
+  }
+  if (can('lab') && cards.length < 4) {
+    const pending = scope.labs.filter(o => o.status === 'Ordered').length;
+    cards.push(todayMetric('Awaiting sample', pending, 'Lab orders to collect', 'flask', 'blue', "go('lab',{labStatus:'Ordered',labQ:'',labPage:1,labMine:!!doctorForUser(currentUser())})"));
+  }
+  if (can('inventory') && cards.length < 4) {
+    const low = state.inventory.filter(i => i.stock <= i.reorderLevel).length;
+    cards.push(todayMetric('Low stock', low, 'At or below reorder level', 'box', 'mint', "go('inventory',{stockQ:'',stockCat:''})"));
+  }
+  return cards.length ? `<section class="today-metrics" aria-label="Shift metrics">${cards.join('')}</section>` : '';
+}
+
+function todaySetFilter(filter, moveFocus = false) {
+  if (!todayFilters.includes(filter) || !can('appointments')) return;
+  ui.todayFilter = filter;
+  renderView();
+  const selected = document.querySelector('.today-filter[aria-pressed="true"]');
+  if (selected) selected.focus({preventScroll: !moveFocus});
+}
+
+function todayVisitAction(a) {
+  if (a.status === 'Scheduled') return ['Check in', "setApptStatus(" + a.id + ",'Checked in')"];
+  if (a.status === 'Checked in') {
+    if (canClinical()) return ['Consult', 'openConsult(' + a.id + ')'];
+    if (canVitals()) return [a.vitals ? 'Edit vitals' : 'Record vitals', 'openVitalsModal(' + a.id + ')'];
+  }
+  if (a.status === 'Completed' && canClinical()) return ['Visit record', 'openConsult(' + a.id + ')'];
+  if (a.status === 'No show' || a.status === 'Cancelled') return ['Rebook', 'openApptModal({patientId:' + a.patientId + ',doctorId:' + a.doctorId + '})'];
+  if (a.status === 'Awaiting approval') return ['Review booking', 'todayGoSchedule()'];
+  if (can('patients')) return ['Patient record', 'openPatient(' + a.patientId + ')'];
+  return null;
+}
+
+function todayAgenda(scope, visits) {
+  if (!can('appointments')) return '';
+  const filter = todayFilters.includes(ui.todayFilter) ? ui.todayFilter : 'All';
+  const status = filter === 'Waiting' ? 'Checked in' : filter;
+  const priority = { 'Checked in': 0, 'Scheduled': 1, 'Awaiting approval': 2, 'Completed': 3, 'No show': 4, 'Cancelled': 5 };
+  const entries = visits.filter(a => filter === 'All' || a.status === status)
+    .sort((a,b) => priority[a.status] - priority[b.status] || byTime(a,b));
+  const rows = entries.slice(0,5).map(a => {
+    const name = pname(a.patientId);
+    const tone = { 'Checked in': 'teal', 'Scheduled': 'blue', 'Completed': 'grey', 'No show': 'gold', 'Awaiting approval': 'gold' }[a.status] || 'grey';
+    const action = todayVisitAction(a);
+    return `<li class="today-visit">
+      <div class="today-time">${esc(fmtTime(a.time))}</div>
+      <div class="today-person"><strong>${esc(name)}</strong><span>${esc(dname(a.doctorId))}</span></div>
+      <span class="today-status today-tone-${tone}">${esc(a.status)}</span>
+      <div class="today-row-action">${action ? `<button class="today-link" onclick="${action[1]}" aria-label="${esc(action[0] + ' for ' + name)}">${action[0]}</button>` : ''}</div>
+    </li>`;
+  }).join('');
+  const closed = closedOn(TODAY_ISO);
+  let empty = 'No appointments match this view.';
+  if (closed && !visits.length) empty = 'Clinic closed today · ' + closed.name;
+  else if (filter === 'All') empty = scope.personal ? 'You have no appointments booked today.' : 'No appointments booked today.';
+  else if (filter === 'Waiting') empty = 'No patients are waiting to be seen.';
+  return `<section class="today-panel" aria-labelledby="today-agenda-title"><div class="today-panel-head"><div>
+      <h3 id="today-agenda-title">${scope.personal ? 'Your schedule' : 'Visit schedule'}</h3><p>Today · waiting patients first</p></div>
+      <button class="today-outline" onclick="openApptModal({date:TODAY_ISO${scope.doctor ? ',doctorId:'+scope.doctor.id : ''}})">${ICON.plus}Book visit</button></div>
+      <div class="today-filters" aria-label="Filter visit schedule">${todayFilters.map(f => `<button class="today-filter" aria-pressed="${f === filter}" onclick="todaySetFilter('${f}')">${f}</button>`).join('')}</div>
+      ${rows ? `<ul class="today-list">${rows}</ul>` : `<div class="today-empty">${ICON.calendar}<p>${esc(empty)}</p></div>`}
+      <div class="today-foot"><span>${entries.length > 5 ? 'Showing 5 of ' + entries.length + ' visits' : plural(entries.length, 'visit')}</span><button class="today-link" onclick="todayGoSchedule('${filter === 'All' ? '' : status}')">Full schedule</button></div>
+    </section>`;
+}
+
+function todayQueue(scope) {
+  const items = [];
+  if (hasOpsWork()) {
+    const counts = opsCounts();
+    const work = [
+      ['reminder', 'Appointment reminders', 'Tomorrow’s scheduled visits', 'bell', 'teal'],
+      ['recall', 'Missed-visit follow-ups', 'Patients to contact about rebooking', 'calendar', 'gold'],
+      ['balance', 'Balance follow-ups', 'Outstanding payments to review', 'receipt', 'blue']
+    ];
+    for (const [kind, label, detail, icon, tone] of work) {
+      if (opsCanKind(kind)) items.push({ label, detail, icon, tone, count: counts[kind], action: "opsOpenQueue('" + kind + "')" });
+    }
+  }
+  if (!items.length && can('lab')) {
+    const filters = [['Ordered','Awaiting collection','Samples to collect','flask','blue'],['Sample collected','In the lab','Orders awaiting results','clock','teal']];
+    for (const [status,label,detail,icon,tone] of filters) {
+      items.push({ label, detail, icon, tone, count: scope.labs.filter(o => o.status === status).length, action: "go('lab',{labStatus:'" + status + "',labPage:1,labQ:'',labMine:!!doctorForUser(currentUser())})" });
+    }
+  }
+  if (!items.length && can('inventory')) {
+    items.push({ label:'Low stock', detail:'Items at or below reorder level', icon:'box', tone:'gold', count:state.inventory.filter(i => i.stock <= i.reorderLevel).length, action:"go('inventory',{stockQ:'',stockCat:''})" });
+  }
+  if (!items.length) return '';
+  const rows = items.map(item => `<button type="button" class="today-work-row" onclick="${item.action}">
+    <span class="today-icon today-tone-${item.tone}">${ICON[item.icon]}</span><span class="today-work-copy"><strong>${esc(item.label)}</strong><span>${esc(item.detail)}</span></span>
+    <span class="today-work-count">${item.count}</span></button>`).join('');
+  return `<section class="today-panel" aria-labelledby="today-queue-title"><div class="today-panel-head"><div><h3 id="today-queue-title">Work queue</h3>
+    <p>${hasOpsWork() ? 'Outreach ready for staff review' : 'Open items for your team'}</p></div></div>
+    <div class="today-work-list">${rows}</div>
+    ${hasOpsWork() ? `<div class="today-foot"><button class="today-link" onclick="opsOpenQueue()">Open work queue</button></div>` : ''}
+  </section>`;
+}
+
+function todayRoleWork(scope) {
+  if (can('appointments')) return '';
+  let heading, sub, rows, empty, link, jump;
+  if (can('billing') && hasFlag('finance')) {
+    const overdue = scope.invoices.filter(i => invStatus(i) === 'Overdue').sort((a,b) => a.date.localeCompare(b.date));
+    heading = 'Overdue invoices'; sub = 'Oldest balances first'; empty = 'There are no overdue invoices.';
+    rows = overdue.slice(0,5).map(i => `<li class="today-work-row"><span class="today-work-copy"><strong>${esc(i.number)}</strong><span>${esc(fmtDate(i.date))}</span></span><b>${esc(money(invBalance(i)))}</b><button class="today-link" onclick="openInvoice(${i.id})">Review</button></li>`);
+    link = 'Open billing'; jump = "go('billing',{invQ:'',invStatus:'Overdue',invPage:1})";
+  } else if (can('lab')) {
+    const orders = scope.labs.filter(o => o.status !== 'Result ready').sort((a,b) => a.orderedOn.localeCompare(b.orderedOn));
+    heading = 'Active lab orders'; sub = 'Oldest orders first'; empty = 'There are no open lab orders.';
+    rows = orders.slice(0,5).map(o => `<li class="today-work-row"><span class="today-work-copy"><strong>${esc(o.test)}</strong><span>${esc(pname(o.patientId))} · ${esc(fmtDate(o.orderedOn))}</span></span><span class="today-status today-tone-blue">${esc(o.status)}</span></li>`);
+    link = 'Open lab'; jump = "go('lab',{labQ:'',labStatus:'',labPage:1})";
+  } else return '';
+  return `<section class="today-panel"><div class="today-panel-head"><div><h3>${heading}</h3><p>${sub}</p></div></div>
+    ${rows.length ? `<ul class="today-list">${rows.join('')}</ul>` : `<div class="today-empty">${empty}</div>`}
+    <div class="today-foot"><button class="today-link" onclick="${jump}">${link}</button></div></section>`;
+}
+
+function renderToday() {
+  const scope = todayScope();
+  const visits = scope.appointments.filter(a => a.date === TODAY_ISO && a.status !== 'Cancelled');
+  const waiting = visits.filter(a => a.status === 'Checked in');
+  const done = visits.filter(a => a.status === 'Completed');
+  return `<div class="today-workspace">${todayBrief(scope,visits,waiting,done)}
+    ${todayMetrics(scope,visits,waiting,done)}<div class="today-columns">
+    ${todayAgenda(scope,visits) || todayRoleWork(scope)}${todayQueue(scope)}</div></div>`;
+}
+
+
+/* Capacity planning uses the same appointment records, hours and leave as the booking desk. */
+function plannerDoctors() {
+  const clinician = doctorForUser(currentUser());
+  return state.doctors.filter(doc => doc.status === 'Active' && (currentUser().role !== 'Doctor' || clinician) && (!clinician || doc.id === clinician.id));
+}
+
+function scheduleSlotFits(doc, date, time, duration, ignoreId, bookings) {
+  if (!doc || !date || !time || !Number.isFinite(duration) || duration <= 0 || closedOn(date) || onLeave(doc, date)) return false;
+  const day = DOW[fromISO(date).getDay()];
+  const session = sessionAt(doc, day, time);
+  const hours = state.settings.hours[day];
+  const start = toMin(time), end = start + duration;
+  if (!session || end > toMin(session.end) || (hours && (start < toMin(hours.open) || end > toMin(hours.close)))) return false;
+  return !bookings.some(a => a.id !== ignoreId && a.doctorId === doc.id && a.date === date &&
+    a.status !== 'Cancelled' && start < toMin(a.time) + (+a.duration || 30) && toMin(a.time) < end);
+}
+
+function plannerDay(date, doctors, byDate) {
+  const dow = DOW[fromISO(date).getDay()];
+  const closed = closedOn(date);
+  const all = byDate.get(date) || [];
+  const onDuty = closed ? [] : doctors.filter(doc => worksOn(doc, dow) && !onLeave(doc, date));
+  const appointments = all.filter(a => a.status !== 'Cancelled');
+  const slots = onDuty.map(doc => ({
+    doc, slots: slotsFor(doc, dow).filter(s => scheduleSlotFits(doc, date, s.time, 30, null, all))
+  }));
+  return { date, closed, appointments, slots, openings: sum(slots.map(s => s.slots.length)) };
+
+}
+
+function plannerBook(docId, date, time) {
+  if (!can('capacity')) return;
+  const doc = plannerDoctors().find(d => d.id === docId);
+  if (!doc || date <= TODAY_ISO || !scheduleSlotFits(doc, date, time, 30, null, apptsOn(date))) {
+    toast('That time is no longer available. Choose another opening.', 'warn');
+    renderView(); return;
+  }
+  openApptModal({doctorId: doc.id, date, time});
+}
+
+function renderCapacity() {
+  if (!can('capacity')) return '';
+  const doctors = plannerDoctors();
+  if (!doctors.some(d => d.id === +ui.planDoctor)) ui.planDoctor = '';
+  const selected = ui.planDoctor ? doctors.filter(d => d.id === +ui.planDoctor) : doctors;
+  const ids = new Set(selected.map(d => d.id)), byDate = new Map();
+  for (const a of state.appointments) {
+    if (!ids.has(a.doctorId)) continue;
+    if (!byDate.has(a.date)) byDate.set(a.date, []);
+    byDate.get(a.date).push(a);
+  }
+  const week = Array.from({length:7}, (_, i) => plannerDay(iso(addDays(TODAY, i + 1)), selected, byDate));
+  const day = week.find(d => d.date === ui.planDate) || week.find(d => d.openings) || week[0];
+  const max = Math.max(1, ...week.map(d => d.appointments.length));
+  const dateLabel = date => fromISO(date).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+  const days = week.map(d => `<button class="plan-day" type="button" aria-pressed="${d === day}" onclick="go('capacity',{planDate:'${d.date}'})"><span>${esc(dateLabel(d.date))}</span>
+    <strong>${d.closed ? 'Closed' : d.appointments.length}</strong><small>${d.closed ? esc(d.closed.name) : 'booked'}</small>
+    <i aria-hidden="true"><b style="width:${Math.round(d.appointments.length / max * 100)}%"></b></i>
+    <small>${d.closed ? 'No slots' : d.openings + ' openings'}</small></button>`).join('');
+  const rows = day.slots.map(({doc, slots}) => {
+    const times = slots.slice(0, 4).map(s => `<button type="button" class="plan-slot" onclick="plannerBook(${doc.id},'${day.date}','${s.time}')">${fmtTime(s.time)}</button>`).join('');
+    return `<div class="plan-row"><div>${avatar(doc.name, specOf(doc).color)}<div><b>${esc(doc.name)}</b><small>${esc(specName(doc.specialtyId))}</small></div></div><div class="plan-times">${times || '<small>Fully booked</small>'}</div><button class="plan-link" type="button" onclick="go('appointments',{apptDate:'${day.date}',apptDoctor:'${doc.id}',apptStatus:''})">View day</button></div>`;
+  }).join('');
+  const forecast = plannerForecast(day.date, byDate, day.appointments.length, selected);
+  const estimate = forecast
+    ? `<div class="plan-estimate"><div>${ICON.chart}<span>Projected final bookings</span><strong>${forecast.estimate}</strong></div>
+        <p>Based on booking pace across ${forecast.n} comparable weekdays.${forecast.mae !== null ? ' Earlier forecasts missed by ' + forecast.mae + ' bookings on average.' : ''}</p></div>`
+    : '<div class="plan-history">A forecast appears after six comparable weekdays of complete booking history.</div>';
+  return `<div class="planner"><div class="plan-heading"><div><h2>Capacity planner</h2><p>Find a free consultation slot across the next seven days.</p></div><label>Doctor<select class="input" onchange="go('capacity',{planDoctor:this.value})">${opts(doctors,ui.planDoctor,{empty:'All available doctors'})}</select></label></div>
+    <section class="plan-panel"><div class="plan-title"><h3>Next seven days</h3><span>${esc(dateLabel(week[0].date))} – ${esc(dateLabel(week[6].date))}</span></div>
+    <div class="plan-week">${days}</div></section>
+    <section class="plan-panel"><div class="plan-title"><div><h3>${esc(dateLabel(day.date))}</h3><p>${day.closed ? esc(day.closed.name) : `${day.openings} open 30-minute slots · ${plural(day.slots.length,'doctor')} on duty`}</p></div></div>
+    ${day.closed ? '' : estimate}
+    ${rows || '<p class="plan-empty">No consulting sessions on this day. Select another day above.</p>'}</section></div>`;
+}
+
+
+/* Same-weekday workload forecast. Booking creation dates reconstruct the pace
+   visible at the chosen lead time. Final statuses are training outcomes only. */
+function plannerForecast(date, byDate, existingCount, doctors) {
+  const lead = daysBetween(TODAY_ISO, date);
+  if (!(lead >= 1 && lead <= 7) || closedOn(date) || !Number.isFinite(existingCount) || existingCount < 0) return null;
+  const target = fromISO(date);
+  const dow = DOW[target.getDay()];
+  const openForRoster = day => !doctors || doctors.some(doc => worksOn(doc, dow) && !onLeave(doc, day));
+  if (!openForRoster(date)) return null;
+
+  let first = TODAY_ISO, last = '';
+  for (const day of byDate.keys()) {
+    if (day < TODAY_ISO && byDate.get(day).length) {
+      if (day < first) first = day;
+      if (day > last) last = day;
+    }
+  }
+  const dated = (a, day) => typeof a.bookedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.bookedAt) && a.bookedAt <= day && iso(fromISO(a.bookedAt)) === a.bookedAt;
+  const countAt = (rows, cutoff) => rows.filter(a => a.bookedAt <= cutoff).length;
+  const observed = [];
+  for (let weeks = 26; weeks >= 1; weeks--) {
+    const day = iso(addDays(target, -weeks * 7));
+    if (day < first || day > last || day >= TODAY_ISO || closedOn(day) || !openForRoster(day)) continue;
+    const rows = byDate.get(day) || [];
+    // Without a supplied duty roster, an empty date may mean the doctor was off.
+    if (!rows.length && !doctors) continue;
+    if (rows.some(a => !dated(a, day) || !['Completed','No show','Cancelled'].includes(a.status))) continue;
+    const cutoff = iso(addDays(fromISO(day), -lead));
+    observed.push({day, cutoff, early:countAt(rows, cutoff), final:rows.filter(a => a.status !== 'Cancelled').length});
+  }
+  const minimumSamples = 6;
+  if (observed.length < minimumSamples) return null;
+  const upcoming = byDate.get(date) || [];
+  if (upcoming.some(a => !dated(a, TODAY_ISO))) return null;
+  // Fit an intercept and a ridge-regularized slope. A nearly constant booking
+  // pace naturally gives a forecast near the average final weekday volume.
+  const predict = (rows, early) => {
+    const avg = field => rows.reduce((total, r) => total + r[field], 0) / rows.length;
+    const meanX = avg('early'), meanY = avg('final');
+    let variance = 0, covariance = 0;
+    for (const row of rows) {
+      variance += (row.early - meanX) ** 2;
+      covariance += (row.early - meanX) * (row.final - meanY);
+    }
+    const slope = Math.max(0, covariance / (variance + rows.length));
+    return Math.max(0, Math.round(meanY + slope * (early - meanX)));
+  };
+  const errors = [];
+  for (const test of observed) {
+    const past = observed.filter(train => train.day < test.cutoff);
+    if (past.length >= minimumSamples) errors.push(Math.abs(predict(past, test.early) - test.final));
+  }
+  return {
+    estimate: Math.max(existingCount, predict(observed, countAt(upcoming, TODAY_ISO))),
+    n: observed.length,
+    mae: errors.length >= 3 ? Math.round(10 * sum(errors) / errors.length) / 10 : null
+  };
+}
+
+
+/* Workspace navigation. All destinations share one route and permission registry. */
+Object.assign(ICON, {
+  grid: ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  spark: ic('<path d="m11 4 1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9L11 4ZM19 3v4m-2-2h4"/>'),
+  inbox: ic('<path d="m4.5 5-2 9v5h19v-5l-2-9z"/><path d="M3 14h5l1.5 2h5l1.5-2h5"/>'),
+  capacity: ic('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18m-13 5h3m3 3h3"/>'),
+  external: ic('<path d="M14 4h6v6m-1-5-8 8"/><path d="M10 5H5a1 1 0 0 0-1 1v13h14v-5"/>'),
+  clinic: ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M10 21v-5h4v5m-2-15v6m-3-3h6"/>')
+});
+const NAV_GROUPS = [
+  ['Workspace', ['dashboard','workflows','assistant']],
+  ['Patient care', ['appointments','patients','messages','lab','doctors']],
+  ['Clinic operations', ['capacity','billing','inventory','expenses','reports']],
+  ['Administration', ['staff','specialties','audit','settings']]
+];
+const navExpanded = new Map(NAV_GROUPS.map(([name]) => [name, name !== 'Administration']));
+const TAB_ORDER = ['dashboard','workflows','appointments','assistant','patients','billing'];
+const mobileLabels = {dashboard:'Today',workflows:'Work queue',assistant:'Assistant'};
+function navGroupFor(route) {
+  return NAV_GROUPS.find(([,keys]) => keys.includes(route))?.[0] || (route === 'overview' ? 'Workspace' : 'Patient access');
+}
+function setPageRoute(route, params) {
+  if (params) Object.assign(ui, params);
+  ui.route = ROUTES[route] && can(route) ? route : 'dashboard';
+  navExpanded.set(navGroupFor(ui.route), true);
+  toggleNav(false);
+  render();
+  $('#view').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+function go(route, params) {
+  setPageRoute(route || ui.route, params);
+  if (location.hash.slice(1) !== ui.route) {
+    try { history.pushState(null, '', '#' + ui.route); } catch (_) {}
+  }
+}
+window.addEventListener('hashchange', () => {
+  closeModal();
+  setPageRoute(location.hash.slice(1) || 'dashboard');
+});
+function toggleNav(force) {
+  const on = force === undefined ? !document.body.classList.contains('nav-open') : !!force;
+  document.body.classList.toggle('nav-open', on);
+  $('#navBtn')?.setAttribute('aria-expanded', String(on));
+}
+function renderNav() {
+  const groupHTML = NAV_GROUPS.map(([name,keys]) => {
+    const routes = keys.filter(k => can(k));
+    if (!routes.length) return '';
+    return `<details class="cd-group" ${navExpanded.get(name) ? 'open' : ''} ontoggle="navExpanded.set('${name}',this.open)"><summary>${name}</summary>
+      ${routes.map(k => {
+        const r = ROUTES[k], active = ui.route === k || (k === 'dashboard' && ui.route === 'overview');
+        return `<a href="#${k}" ${active ? 'aria-current="page" class="on"' : ''} onclick="event.preventDefault();go('${k}')">${ICON[r.icon]}<span>${r.title}</span></a>`;
+      }).join('')}</details>`;
+  }).join('');
+  $('#sidebar').innerHTML = `<div class="cd-brand"><div class="cd-brandmark" aria-hidden="true">${ICON.heart}</div><b>CareDesk</b>
+    <button class="sb-close" type="button" aria-label="Close menu" onclick="toggleNav(false)">${ICON.x}</button></div>
+    <div class="clinic-switch">${ICON.clinic}<span>${esc(state.settings.clinicName)}</span></div>
+    <nav class="nav cd-navigation" aria-label="Workspace sections">${groupHTML}</nav>
+    <div class="cd-foot"><div class="cd-public"><a href="#portal" onclick="event.preventDefault();go('portal')">${ICON.external}Patient booking</a><a href="#queue" onclick="event.preventDefault();go('queue')">${ICON.clock}Waiting room</a></div>
+    <div class="cd-demo" title="Sample clinic records. Reloading resets this demo."><b></b>Sample data <span>·</span> Session only</div></div>`;
+  const tabs = TAB_ORDER.filter(k => can(k)).slice(0,4);
+  $('#tabbar').innerHTML = tabs.map(k => `<a href="#${k}" class="${ui.route===k?'on':''}" ${ui.route===k?'aria-current="page"':''} onclick="event.preventDefault();go('${k}')">${ICON[ROUTES[k].icon]}<span>${mobileLabels[k] || ROUTES[k].title}</span></a>`).join('') +
+    `<a role="button" tabindex="0" onclick="toggleNav()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNav()}">${ICON.more}<span>More</span></a>`;
+}
+function renderTop() {
+  const r = ROUTES[ui.route], u = currentUser();
+  const chord = /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+  $('#topbar').innerHTML = `<button type="button" class="btn btn-ghost nav-btn" id="navBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleNav()">${ICON.menu}</button>
+    <div class="cd-crumb"><span>${navGroupFor(ui.route)}</span>${ICON.right}<h1>${r.title}</h1></div><div class="grow"></div>
+    <div class="search cd-search">${ICON.search}<input type="search" role="combobox" aria-autocomplete="list" aria-controls="searchDd" aria-expanded="false" class="input" id="globalSearch" autocomplete="off" placeholder="Search workspace" onkeydown="searchKeys(event)" oninput="globalSearch(this.value)" onfocus="globalSearch(this.value)" onblur="setTimeout(hideSearch,130)" aria-label="Search workspace"><kbd>${chord}</kbd><div class="search-dd" id="searchDd" role="listbox" aria-label="Search results" hidden></div></div>
+    <div class="user-sel cd-user">${avatar(u.name, '#dfefe7')}<select aria-label="Switch demo user" onchange="switchUser(this.value)">${opts(state.users.filter(x=>x.status==='Active'),u.id,{label:x=>x.name+' · '+x.role})}</select></div>`;
+}
+function switchUser(id) {
+  closeModal();
+  ui.userId = +id;
+  const u = currentUser(), me = doctorForUser(u);
+  ui.apptDoctor = me ? String(me.id) : '';
+  ui.labMine = !!me;
+  ui.planDoctor = '';
+  ui.pendingWaitlist = null;
+  toast(`Viewing as ${u.name}, ${u.role}`);
+  go(ui.route);
+}
+function renderView() { $('#view').innerHTML = ROUTES[ui.route].render(); }
+function render() { renderNav(); renderTop(); renderView(); }
+
+let currentHits = [], activeHit = -1;
+function globalSearch(input) {
+  const q = input.trim().toLowerCase(), inputEl = $('#globalSearch'), dd = $('#searchDd');
+  if (!inputEl || !dd) return;
+  const result = [];
+  const match = (...terms) => terms.some(t => String(t || '').toLowerCase().includes(q));
+  const add = (group,title,sub,run) => result.push({group,title,sub,run});
+  for (const [route,r] of Object.entries(ROUTES)) {
+    if (can(route) && ((!q && ['dashboard','workflows','capacity','assistant'].includes(route)) || (q && match(r.title)))) add('Page',r.title,navGroupFor(route),()=>go(route));
+  }
+  if (can('appointments') && match('book appointment new visit')) add('Action','Book appointment','Front desk',()=>openApptModal());
+  if (can('patients') && match('register patient new')) add('Action','Register patient','Front desk',()=>openPatientModal());
+  if (can('workflows') && match('automations rules reminders')) add('Page','Automation rules','Work queue',()=>opsOpenRules());
+  if (q.length >= 2) {
+    if (can('patients')) state.patients.filter(p=>match(p.name,p.code,p.phone.replace(/\s/g,'')) || (q.replace(/\s/g,'') && p.phone.replace(/\s/g,'').includes(q.replace(/\s/g,'')))).slice(0,5).forEach(p=>add('Patient',p.name,p.code,()=>openPatient(p.id)));
+    if (can('doctors')) state.doctors.filter(d=>match(d.name,specName(d.specialtyId))).slice(0,4).forEach(d=>add('Doctor',d.name,specName(d.specialtyId),()=>go('doctors',{docSpec:String(d.specialtyId),docStatus:''})));
+    if (can('billing')) state.invoices.filter(i=>match(i.number)).slice(0,3).forEach(i=>add('Invoice',i.number,pname(i.patientId),()=>openInvoice(i.id)));
+    if (can('inventory')) state.inventory.filter(i=>match(i.name)).slice(0,3).forEach(i=>add('Stock',i.name,i.stock+' '+i.unit,()=>go('inventory',{stockQ:i.name})));
+  }
+  currentHits = result.slice(0,14); activeHit = -1;
+  inputEl.removeAttribute('aria-activedescendant'); inputEl.setAttribute('aria-expanded','true');
+  dd.innerHTML = currentHits.length ? currentHits.map((hit,i)=>`<button type="button" tabindex="-1" role="option" aria-selected="false" id="cd-hit-${i}" onmousedown="event.preventDefault()" onclick="pickHit(${i})"><small>${esc(hit.group)}</small><b>${esc(hit.title)}</b><span>${esc(hit.sub)}</span></button>`).join('') : '<div class="none">No matching records or pages.</div>';
   dd.hidden = false;
 }
-function hideSearch(){ const dd = $('#searchDd'); if (dd) dd.hidden = true; }
+function pickHit(i) {
+  const hit = currentHits[i]; if (!hit) return;
+  $('#globalSearch')?.blur(); hideSearch(); hit.run();
+}
+function hideSearch() {
+  if (document.activeElement === $('#globalSearch') && !$('#searchDd')?.hidden) return;
+  const dd = $('#searchDd'); if (dd) dd.hidden=true;
+  const s = $('#globalSearch'); s?.setAttribute('aria-expanded','false'); s?.removeAttribute('aria-activedescendant');
+}
+function searchKeys(e) {
+  if (e.key === 'Escape') { e.stopPropagation(); e.currentTarget.blur(); hideSearch(); return; }
+  if (e.key === 'Enter' && currentHits.length) { e.preventDefault(); pickHit(Math.max(0,activeHit)); return; }
+  if (!['ArrowUp','ArrowDown'].includes(e.key) || !currentHits.length) return;
+  e.preventDefault();
+  activeHit = e.key === 'ArrowDown' ? (activeHit+1) % currentHits.length : (activeHit <= 0 ? currentHits.length-1 : activeHit-1);
+  $('#searchDd').querySelectorAll('[role="option"]').forEach((el,i)=>el.setAttribute('aria-selected',String(i===activeHit)));
+  const el = $('#cd-hit-'+activeHit); e.currentTarget.setAttribute('aria-activedescendant',el.id); el.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('keydown', e=>{
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k' && !document.body.classList.contains('modal-open')) {
+    e.preventDefault(); $('#globalSearch')?.focus(); $('#globalSearch')?.select();
+  }
+});
+
 
 seedAll();
-render();
+setPageRoute(location.hash.slice(1) || 'dashboard');
 </script>
 </body>
 </html>
