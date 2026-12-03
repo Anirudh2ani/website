@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the CareDesk WhatsApp demo handles test messages and how to ask for access or deletion.">
+  <title>WhatsApp demo privacy policy | CareDesk</title>
+  <style>
+    :root { color-scheme: light; --ink: #172c36; --muted: #455e68; --teal: #075d54; --line: #d7e3df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; background: #fbfdfc; color: var(--ink); }
+    header { border-bottom: 1px solid var(--line); }
+    .wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+    header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding-block: 1rem; }
+    .brand { color: var(--teal); font-weight: 750; font-size: 1.25rem; }
+    header a { font-size: .95rem; }
+    main { padding-block: clamp(2rem, 6vw, 4rem) 3.5rem; }
+    h1, h2 { line-height: 1.2; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.15rem, 6vw, 3.45rem); margin: 0 0 .55rem; max-width: 18ch; }
+    h2 { margin: 0 0 .7rem; font-size: 1.4rem; }
+    p { margin: .55rem 0; }
+    .date { color: var(--muted); font-size: .95rem; }
+    .intro { margin: 1.4rem 0; font-size: 1.15rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; padding-block: .6rem 1.5rem; }
+    a { color: var(--teal); text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #09635b; outline-offset: 3px; }
+    section { border-top: 1px solid var(--line); padding: 1.5rem 0; scroll-margin-top: 1rem; }
+    li + li { margin-top: .45rem; }
+    ul { padding-left: 1.35rem; margin: .6rem 0 0; }
+    @media print { nav, header a { display: none; } body { background: white; } .wrap { width: 100%; } section { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><span class="brand">CareDesk</span><a href="https://caredesk-preview-o27g.onrender.com/">Open the demo</a></div></header>
+  <main class="wrap">
+    <h1>WhatsApp demo privacy policy</h1>
+    <p class="date">Effective <time datetime="2026-12-03">3 December 2026</time></p>
+    <p class="intro">This policy covers messages sent to the CareDesk WhatsApp test number and the enquiries they create in the demo inbox. Use fictional details. Please keep patient names, medical histories, prescriptions and payment details out of test messages.</p>
+    <nav aria-label="Policy sections"><a href="#information">Information we use</a><a href="#retention">Retention</a><a href="#deletion">Contact and deletion</a></nav>
+    <section id="information">
+      <h2>What happens when you send a message</h2>
+      <p>WhatsApp, operated by Meta, handles delivery. When Meta forwards a text addressed to the configured test number to CareDesk, the demo reads the message and creates an enquiry for reception staff to review.</p>
+      <ul>
+        <li>CareDesk stores the text, the time the enquiry reached the inbox, and a hash of Meta’s message ID. The hash helps the inbox recognise duplicate deliveries.</li>
+        <li>The enquiry shows the sender as “WhatsApp contact”. CareDesk does not copy the sender’s profile name or phone number into the enquiry. Any identifying details you type in the text itself are stored with it.</li>
+        <li>Reception staff with demo access can read the enquiry, save a draft reply and link a demo appointment. Photos, audio and delivery receipts do not create inbox enquiries.</li>
+      </ul>
+    </section>
+    <section id="providers">
+      <h2>Who processes the information</h2>
+      <p>Meta handles WhatsApp messages and their delivery information. Render hosts the CareDesk preview and its PostgreSQL database, where the app stores enquiries. The CareDesk project maintainer operates the demo. GitHub Pages hosts this policy.</p>
+    </section>
+    <section id="retention">
+      <h2>How long test enquiries stay in CareDesk</h2>
+      <p>The demo inbox keeps enquiries between sessions. It has no automatic expiry for individual messages. A record can remain in the demo database until a maintainer removes it or the demo database is reset.</p>
+    </section>
+    <section id="deletion">
+      <h2>Contact and data deletion</h2>
+      <p>To ask about a message, request a copy or ask for its deletion, contact the person who invited you to test CareDesk through the same private channel. Mention the approximate date and time and, if available, a fictional test reference so the maintainer can locate the enquiry.</p>
+      <p>If you do not have that contact, use the <a href="https://github.com/Anirudh2ani/website/issues/new">CareDesk maintainer’s issue tracker</a> to ask for a private follow-up. You can simply write “CareDesk privacy request”. Issues are public. Please keep your phone number, message text and any personal or medical details out of the issue.</p>
+      <p>A removal request through CareDesk concerns the demo’s copy. WhatsApp and the devices involved manage their own copies separately.</p>
+    </section>
+  </main>
+</body>
+</html>
